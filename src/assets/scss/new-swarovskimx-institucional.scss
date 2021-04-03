@@ -1,0 +1,265 @@
+@import "config";
+
+.institucional {
+    .fullbanner {
+        img {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    section {
+        background: #fff;
+        @extend %container-main;
+        @include propVw('padding-top', 20);
+        @include propVw('padding-bottom', 60);
+
+        @include mobile {
+            background: transparent;
+            padding: 30px 20px;
+        }
+    }
+
+    &__container {
+        @extend %container-compact;
+        @include mobile {
+            background: #fff;
+            padding: 20px 0 15px;
+        }
+    }
+
+    &__super-title {
+        @include propVw('margin-top', 30);
+        @include propVw('margin-bottom', 30);
+
+        h2 {
+            color: $swan_black;
+            font-family: $custom-font;
+            @include propVw('font-size', 32);
+            @include propVw('line-height', 44);
+            text-align: center;
+        }
+
+        h4{
+            color: $swan_black;
+            font-family: $main-font;
+            @include propVw('font-size', 18);
+            @include propVw('line-height', 22);
+            @include propVw('margin-top', 15);
+            @include propVw('margin-bottom', 15);
+            text-align: center;
+        }
+    }
+
+    &__nav {
+
+        ul {
+            @include propVw('margin-bottom', 15);
+            padding: 15px 15px 20px;
+            min-height: 64px;
+            overflow: hidden;
+
+            li {
+                @extend %reset-list;
+                padding: 5px 0;
+                border-bottom: 2px solid #fff;
+                text-align: center;
+                display: inline-block;
+
+                a {
+                    color: $swan_grey;
+                    @extend %reset-link;
+                    @include propVw('font-size', 12);
+                }
+
+                +li {
+                    @include propVw('margin-left', 25);
+                }
+
+                &.active {
+                    border-bottom: 2px solid $swan_black;
+                }
+            }
+        }
+
+    }
+
+    &__content {
+        .secondary-container{
+            @include propVw('font-size', 13);
+            @include propVw('line-height', 21);
+            
+            >p {
+                @include propVw('font-size', 13);
+                @include propVw('line-height', 21);
+                @include propVw('margin-bottom', 15);
+            }
+
+            h4{
+                color: $swan_black;
+                font-family: $main-font;
+                @include propVw('font-size', 18);
+                @include propVw('line-height', 22);
+                @include propVw('margin-top', 15);
+                @include propVw('margin-bottom', 15);
+                text-align: center;
+            }
+
+            .tab-pagination{
+                h5{
+                    color: $swan_black;
+                    font-family: $main-font-bold;
+                    @include propVw('font-size', 18);
+                    @include propVw('line-height', 22);
+                    @include propVw('margin-top', 40);
+                    @include propVw('margin-bottom', 0);
+                    text-align: left;
+                    text-transform: capitalize;
+                }
+            }
+
+        }
+
+        .assistencia-tienda{
+            padding: 15px 20px 0;
+            text-align: center;
+
+            img{
+                width: 100%;
+                max-width: 100px;
+                height: auto;
+            }
+
+            h2{
+                color: $swan_black;
+                font-family: $main-font-bold;
+                @include propVw('font-size', 18);
+                @include propVw('line-height', 22);
+                @include propVw('margin-top', 15);
+                @include propVw('margin-bottom', 0);
+                text-align: center;
+                text-transform: capitalize;
+            }
+        }
+
+        .atencion-cliente{
+            margin: 0 0 60px;
+            padding: 0 20px;
+            text-align: center;
+            h2{
+                color: $swan_black;
+                font-family: $main-font-bold;
+                @include propVw('font-size', 13);
+                @include propVw('line-height', 17);
+                @include propVw('margin-top', 15);
+                @include propVw('margin-bottom', 0);
+                text-align: center;
+                text-transform: capitalize;
+            }
+        }
+    }
+
+    .accordion {
+        @include propVw('padding-top', 20);
+
+        &-item {
+            @include propVw('margin-top', 20);
+            @include propVw('padding-bottom', 10);
+            position: relative;
+
+            border: {
+                width: 0 0 1px;
+                style: solid;
+                color: #E7E7E4;
+            }
+        }
+
+        &-title {
+            font-family: $main-font-bold;
+            @include propVw('font-size', 18);
+            @include propVw('line-height', 22);
+            @include propVw('margin-bottom', 10);
+            @include propVw('max-width', 750);
+            width: 100%;
+            cursor: pointer;
+
+            @include mobile {
+                @include propVw('max-width', 300);
+                @include propVw('font-size', 14);
+                @include propVw('line-height', 18);
+                padding-right: 15px;
+            }
+
+            &:after {
+                content: '';
+                background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='12' y='5' width='2' height='12' transform='rotate(90 12 5)' fill='%23757982'/%3e%3crect x='5' width='2' height='12' fill='%23757982'/%3e%3c/svg%3e ");
+                background-repeat: no-repeat;
+                background-size: 100%;
+                width: 14px;
+                height: 14px;
+                display: inline-block;
+                position: absolute;
+                right: 20px;
+                top: 8px;
+
+                @include mobile {
+                    right: -5px;
+                }
+            }
+
+            &.active {
+                &:after {
+                    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='12' height='2' viewBox='0 0 12 2' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='12' width='2' height='12' transform='rotate(90 12 0)' fill='%23757982'/%3e%3c/svg%3e ");
+                    background-repeat: no-repeat;
+                    background-size: 100%;
+                    width: 14px;
+                    height: 4px;
+                    display: inline-block;
+                    position: absolute;
+                    right: 20px;
+                    top: 12px;
+
+                    @include mobile {
+                        right: 0;
+                    }
+                }
+            }
+        }
+
+        &-text {
+            display: none;
+
+            p {
+                @include propVw('font-size', 13);
+                @include propVw('line-height', 17);
+                @include propVw('margin-bottom', 15);
+                @include propVw('max-width', 750);
+                width: 100%;
+
+                @include mobile {
+                    @include propVw('max-width', 300);
+                    @include propVw('font-size', 12);
+                    @include propVw('line-height', 15);
+                }
+            }
+
+            ul{
+                padding-left: 15px;
+                @include propVw('margin-bottom', 15);
+                li{
+                    @extend %reset-list;
+                    padding: 10px 0;
+                    @include propVw('font-size', 12);
+                    
+                }
+            }
+        }
+    }
+
+}
+
+@include mobile {
+    .tab-pagination {
+        padding: 0 20px;
+    }
+}

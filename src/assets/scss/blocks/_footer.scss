@@ -1,0 +1,196 @@
+.footer {
+    width: 100%;
+    background: $branco;
+    margin: 0;
+    @include mobile {
+        padding: 0 0 30px;
+    }
+    &-pit-bar {
+        width: 100%;
+        // max-width: 1440px;
+        margin: 0 auto;
+        padding: 40px 0;
+        border-top: 1px #e7e7e4 solid;
+        border-bottom: 1px #e7e7e4 solid;
+        ul {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: flex-start;
+            li {
+                list-style: none;
+                div {
+                    display: flex;
+                    justify-content: flex-start;
+                    align-items: center;
+                    font-size: 11px;
+                    @include mobile {
+                        width: 100%;
+                        max-width: 250px;
+                        margin: 0 auto;
+                    }
+                    p {
+                        display: flex;
+                        justify-content: flex-start;
+                        align-items: flex-start;
+                        flex-direction: column;
+                        margin: 0 3px;
+                        strong {
+                            font-weight: 700;
+                        }
+                    }
+                }
+            }
+        }
+        @include mobile {
+            .slick-arrow {
+                background: none;
+                font-size: 0;
+                border: 0;
+                width: 12px;
+                height: 12px;
+                cursor: pointer;
+                position: absolute;
+                top: 50%;
+                margin-top: -6px;
+            }
+            .slick-prev {
+                background: url("/arquivos/seta-esquerda-footer.svg") center center no-repeat;
+                left: 15px;
+            }
+            .slick-next {
+                background: url("/arquivos/seta-direita-footer.svg") center center no-repeat;
+                right: 15px;
+            }
+        }
+    }
+    &-maplinks {
+        width: 100%;
+        border-bottom: 1px #e7e7e4 solid;
+        @include desktop {
+            @include propVw("padding-top", 40);
+            @include propVw("padding-bottom", 80);
+        }
+        > div {
+            @include desktop {
+                @include propVw("max-width", 1100);
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                nav {
+                    h3 {
+                        font-family: "Noto Sans";
+                        color: $swan_black;
+                        font-weight: 600;
+                        @include propVw("font-size", 10);
+                    }
+                    li {
+                        a {
+                            font-family: "Noto Sans";
+                            color: $swan_grey;
+                            font-weight: 400;
+                            text-decoration: none;
+                            @include propVw("font-size", 10);
+                        }
+                        list-style: none;
+                        margin: 14px 0;
+                    }
+                }
+            }
+            @include mobile {
+                margin: 0 20px;
+                nav {
+                    border-bottom: 1px #e7e7e4 solid;
+                    padding: 25px 0;
+                    h3 {
+                        text-transform: uppercase;
+                        font-size: 12px;
+                        color: #757982;
+                        letter-spacing: 0.3px;
+                        font-weight: 600;
+                        font-family: "Noto Sans";
+                        background: url("/arquivos/plus.svg") center right no-repeat;
+                        &.atv {
+                            background: url("/arquivos/minus.svg") center right no-repeat;
+                            + ul {
+                                display: block;
+                                height: auto;
+                                overflow: auto;
+                            }
+                        }
+                    }
+                    ul {
+                        margin: 10px 0 0 0;
+                        padding: 0;
+                        display: none;
+                        li {
+                            list-style: none;
+                            a {
+                                text-decoration: none;
+                                color: $swan_black;
+                                font-size: 12px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &-infos {
+        @include desktop {
+            @include propVw("max-width", 1100);
+            @include propVw("padding-top", 40);
+            @include propVw("padding-bottom", 40);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            p {
+                @include propVw("font-size", 10);
+                color: $swan_grey;
+                font-weight: 400;
+            }
+            > div {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                a {
+                    @include propVw("margin-left", 50);
+                }
+            }
+        }
+        @include mobile {
+            > div {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-direction: column;
+                > div {
+                    &:nth-child(1) {
+                        order: 2;
+                        margin: 0 15px;
+                        p {
+                            color: #757982;
+                            font-size: 11px;
+                            font-weight: 400;
+                            text-align: center;
+                            margin: 0 auto 5px;
+                        }
+                    }
+                    &:nth-child(2) {
+                        order: 1;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        padding: 30px 0;
+                        svg {
+                            margin: 0 25px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

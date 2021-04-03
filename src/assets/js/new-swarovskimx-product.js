@@ -1,0 +1,192 @@
+var $doc = $(document);
+var $win = $(window);
+
+var newSwarovskiProduct = {
+  init: function () {
+    this.toggleAvailable();
+    this.thumbImg();
+    this.addCart();
+    this.menuClone();
+    this.filterFadeInFadeOut();
+    this.tab();
+    this.toggleSpecification();
+    this.CopyPaste();
+    this.guiadeMedidas();
+  },
+  toggleAvailable: function () {
+    if ($(window).width() > 767) {
+      $(document).on('click', '.title-selection', function () {
+        $('.produto-container--info--color-selection-box-item').slideToggle();
+      })
+    }
+  },
+  thumbImg: function () {
+    if ($(window).width() < 768) {
+      var _this = this;
+      var initialSlide;
+      $('.thumbs').find('li').last().remove();
+      $('.thumbs li').each(function () {
+        //image link
+        var newImage = $(this).find('img').attr('src').replace('-120-120', '-600-600');
+        $(this).find('img').attr('src', newImage)
+        //zoom link
+        var newZoom = $(this).find('a').attr('zoom').replace('-1000-1000', '-1200-1200');
+        $(this).find('a').attr('zoom', newZoom)
+      })
+      setTimeout(() => {
+        var _imgSingle = $('.image-zoom').attr('href').replace('-1000-1000', '-1200-1200');
+        var _imgSingle900 = $('.image-zoom').attr('href').replace('-1000-1000', '-900-900');
+        var _imgMain = $('#image-main').attr('src')
+        if ($('ul.thumbs-cloned li').length == 0) {
+          $('.thumbs-cloned')
+            .html('<li><a id="botaoZoom" href="javascript:void(0);" title="Zoom"rel="' + _imgMain + '"zoom="' + _imgSingle + '" class="ON"><img src="' + _imgSingle900 + '"></a></li>')
+        }
+      }, 1000);
+      $('.thumbs').clone().insertAfter('.thumbs').addClass('thumbs-cloned').removeClass('thumbs');
+      $('.thumbs').remove();
+      $('.thumbs-cloned').fadeIn();
+      $('#show > .thumbs-cloned').find('li').each(function (i, item) {
+        $(this).attr('data-index', i);
+      });
+      $('body').on('click', '#show > .thumbs-cloned li', function () {
+        var zoomImage = $(this).find('#botaoZoom').attr('zoom');
+        initialSlide = $(this).attr('data-index');
+        if (zoomImage.length > 0) {
+          _this.newZoom(zoomImage, $(this), initialSlide);
+        }
+      });
+      _this.removeZoom();
+      //carrega carrossel
+      $('.thumbs-cloned').each(function () {
+        $(this).not('.slick-initialized').slick({
+          dots: true,
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: false,
+          infinite: false,
+        });
+      })
+      $('body').on('click', '.slick-active img', function () {
+        var linkZoom = $(this).parent().attr('zoom');
+        $(`<div class="zoomMobile"><img src='${linkZoom}'/></div><span class="closeZoomMobile"></span>`).insertAfter('.thumbs-cloned');
+        $('.zoomMobile').css('opacity', '0');
+        setTimeout(function () {
+          $('.zoomMobile').scrollLeft($('.zoomMobile').width() / 2)
+          $('.zoomMobile').css('opacity', '1');
+        }, 400)
+      });
+      $('body').on('click', '.closeZoomMobile', function () {
+        $(this).remove();
+        $('.zoomMobile').remove();
+      });
+    }
+  },
+  removeZoom: function () {
+    $('body').on('click', '.closeBox', function (e) {
+      e.preventDefault();
+      $('.boxZoom').remove();
+    });
+  },
+  addCart: function () {
+    $('.buy-button.buy-button-ref').click(function (event) {
+      event.preventDefault();
+
+      console.log('clicou')
+      var skuAttr = document.querySelector('.buy-button.buy-button-ref').getAttribute('href').indexOf('sku=');
+      var hasSku = skuAttr != -1;
+
+      if (hasSku) {
+        var btnLink = document.querySelector('.buy-button.buy-button-ref').getAttribute('href');
+        btnLink = btnLink.split('&qty');
+        btnLink = btnLink[0].split('sku=');
+
+        var skuId = parseInt(btnLink[1]);
+
+        console.log(skuId)
+        // console.log(_this.id)
+
+        //controle adiciona no carrinho
+        App.$refs.cart.addSkuToCart({
+          'idSKU': skuId,
+          'qnty': '1',
+          'seller': '1'
+        }, function (response) {
+
+          Swal.fire({
+            icon: 'success',
+            text: 'Produto adicionado a sacola!',
+            timer: 2000
+          });
+
+        });
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Oops...',
+          text: 'Você precisa selecionar um tamanho.',
+          timer: 2000
+        });
+      }
+    });
+  },
+  tab: function () {
+    $(".tab").on("click", function (evt) {
+      evt.preventDefault();
+      $(this).toggleClass("active");
+      $(this).siblings().removeClass("active");
+      var sel = this.getAttribute("data-toggle-target");
+      $(".tab-content").removeClass("active").filter(sel).addClass("active");
+    });
+  },
+  menuClone: function () {
+    $('.sy-header').append('<div class="header-menu--filtros"></div>')
+    $('.produto-container--descricao').detach().appendTo('.header-menu--filtros');
+  },
+  filterFadeInFadeOut: function () {
+    $(document).on('click', '.produto-container--info--size-selection-links p + p', function () {
+      $('.produto-container--descricao, .overlay').fadeToggle();
+    })
+    $(document).on('click', '.produto-container--descricao--button p + p', function () {
+      $('.produto-container--descricao, .overlay').fadeToggle();
+    })
+  },
+  toggleSpecification: function(){
+    $('.produto-description-shipping h2').click(function(){
+      $(this).closest('div').siblings().find('h2').removeClass('atv');
+      $(this).toggleClass('atv');
+    })
+  },
+  CopyPaste:function(){
+    // var copyShipping = $('td.value-field.Frete-e-Devolucao').text();
+    // var copyCare = $('.value-field.Garantia-e-Cuidados').text();
+    
+    $.ajax({
+      url: '/api/catalog_system/pub/products/search/?fq=productId:' + skuJson_0.productId
+    }).then(function (data) {
+      var copyShipping = data[0]["Frete e Devolução"][0];
+      var copyCare = data[0]["Garantia e Cuidados"][0];
+
+      console.log(data[0]);
+      var copyEspc =  `<br /><br/>Referência: ${data[0].productReference}<br /><br/>Cor: ${data[0].Cor}<br /><br/>Material: ${data[0].Material}`;
+
+      $('.produto-description-shipping-frete').html(copyShipping);
+      $('.produto-description-shipping-garantia').html(copyCare);
+
+      $('.productDescription').each(function(){
+        $(this).append(copyEspc);
+      })
+        
+    })
+  },
+  guiadeMedidas: function(){
+    if((vtxctx.categoryName ==  "Anéis") || (vtxctx.categoryName == "Colares e Pendentes") || (vtxctx.categoryName == "Pulseiras")) {
+      $('.produto-container--info--size-selection-links p+p').show();
+    } else {
+      $('.produto-container--info--size-selection-links p+p').hide();
+    }
+  }
+}
+
+$doc.ready(function () {
+  newSwarovskiProduct.init();
+})

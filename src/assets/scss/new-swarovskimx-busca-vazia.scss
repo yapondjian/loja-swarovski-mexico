@@ -1,0 +1,53 @@
+@import "config";
+
+.resultado-busca {
+    section {
+        background: #fff;
+        @extend %container-main;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+
+        @include propVw('padding-left', 20);
+        @include propVw('padding-right', 20);
+        @include propVw('margin-top', 30);
+        @include propVw('min-height', 520);
+    }
+
+    .title-category {
+        h2 {
+            color: $swan-black;
+            font-family: $main-font-bold;
+            font-size: 40px;
+            @include propVw('font-size', 42);
+            @include propVw('line-height', 52);
+            @include propVw('margin-bottom', 40);
+            text-transform: uppercase;
+            text-align: center;
+        }
+    }
+
+    .empty-search-container{
+        h3{
+            color: $swan-black;
+            @include propVw('font-size', 24);
+            @include propVw('line-height', 32);
+            @include propVw('margin-bottom', 25);
+            text-align: center;
+        }
+
+        p{
+            color: $swan-grey;
+            @include propVw('font-size', 24);
+            @include propVw('line-height', 32);
+            text-align: center;
+
+            span{
+                color: $swan-black;
+                @include propVw('font-size', 24);
+                @include propVw('line-height', 32);
+            }
+        }
+    }
+}

@@ -1,0 +1,214 @@
+.render-search {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #b8b7b6;
+    @include propVw ('height', 80);
+    @include propVw ('padding', 15);
+    transition: all .3s ease;
+
+    @include mobile {
+        @include propVw ('padding', 20);
+    }
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+        height: auto;
+        transform: translateY(0);
+
+        @include mobile {
+            @include propVw ('top', 50);
+            position: fixed;
+            height: 100%;
+        }
+    }
+
+    .close-search {
+        position: absolute;
+        @include propVw ('top', 15);
+        @include propVw ('right', 20);
+        cursor: pointer;
+        z-index: 1;
+
+        &::before {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+
+            background: {
+                image: $icon-close;
+                repeat: no-repeat;
+            }
+        }
+
+    }
+
+    form {
+        @extend %container-compact;
+
+        @include mobile {
+            padding: 0;
+        }
+    }
+
+    .header-search--group {
+        position: relative;
+        display: flex;
+        align-content: center;
+
+        &-input {
+            color: $swan_grey;
+            font-family: $main-font;
+            @include propVw ('font-size', 17);
+            @include propVw ('line-height', 23);
+            border-width: 0 0 0 2px;
+            border-color: $swan_grey;
+            padding-left: 5px;
+            width: 100%;
+            height: 30px;
+            @include placeholder(#757982, 1);
+            outline: none;
+        }
+
+        &-button {
+            color: $swan_black;
+            font-family: $main-font;
+            @include propVw ('font-size', 15);
+            @include propVw ('line-height', 20);
+            background: none;
+            border: none;
+
+            &.glass {
+                display: none;
+                opacity: 0;
+                visibility: hidden;
+                // background-image: $icon-lupa;
+                // background-repeat: no-repeat;
+                width: 25px;
+                height: 25px;
+                display: inline-block;
+                position: relative;
+                top: 5px;
+
+                &:hover {
+                    background-image: $icon-lupa;
+                    background-repeat: no-repeat;
+                }
+            }
+
+            &.see-all {
+                @include propVw ('margin-top', 15);
+            }
+
+            &:hover {
+                background: none;
+            }
+        }
+    }
+
+    .search__tooltip {
+        .feature {
+            &__not-found {
+                @include propVw ('margin-top', 30);
+
+                span {
+                    color: $swan_grey;
+                    font-family: $main-font;
+                    @include propVw ('font-size', 14);
+                    @include propVw ('line-height', 20);
+                }
+            }
+        }
+    }
+
+    .content_box-search {
+        @include propVw ('margin-top', 20);
+
+        h5 {
+            color: $swan_black;
+            font-family: $main-font;
+            @extend %reset-link;
+            @include propVw ('font-size', 14);
+            @include propVw ('line-height', 20);
+            @include propVw ('margin-bottom', 10);
+        }
+
+        ul.list-results {
+            @include propVw ('margin-bottom', 10);
+            @include propVw ('padding-left', 10);
+
+            li {
+                @extend %reset-list;
+                @include propVw ('padding-bottom', 10);
+
+                a {
+                    color: $swan_black;
+                    font-family: $main-font;
+                    @extend %reset-link;
+                    @include propVw ('font-size', 17);
+                    @include propVw ('line-height', 23);
+                }
+            }
+
+        }
+
+        .features {
+            &-primary {
+                @include propVw ('max-height', 140);
+                @include propVw ('padding-left', 10);
+                overflow: auto;
+                scrollbar-color: $swan_black $grey;
+                scrollbar-width: thin;
+                @include scrollbar(6px, $swan_black, $grey);
+
+                @include mobile {
+                    @include propVw ('max-height', 240);
+                }
+            }
+
+            &__head {
+                display: none;
+                @include propVw ('margin-top', 15);
+
+                h5 {
+                    color: $swan_black;
+                    font-family: $main-font;
+                    @include propVw ('font-size', 14);
+                    @include propVw ('line-height', 19);
+                }
+            }
+        }
+
+        .feature {
+            &-primary {
+                @include propVw ('padding-bottom', 10);
+                @include propVw ('padding-top', 10);
+
+                &:hover {
+                    background: #F9F9F9;
+                }
+            }
+
+            &__image,
+            &__bottom {
+                display: none;
+            }
+
+            &__info {
+                a {
+                    color: $swan_grey;
+                    font-family: $main-font;
+                    @extend %reset-link;
+                    @include propVw ('font-size', 14);
+                    @include propVw ('line-height', 19);
+                }
+            }
+        }
+    }
+}

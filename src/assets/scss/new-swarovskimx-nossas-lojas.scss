@@ -1,0 +1,258 @@
+@import "config";
+
+.store-locator {
+    #content {
+        width: 100%;
+    }
+
+    .container-center {
+        @extend %container-main;
+        @include propVw('margin-top', 35);
+        @include propVw('margin-bottom', 35);
+        @include propVw('padding', 20);
+        background: #fff;
+    }
+
+    .institucionalPage {
+        font-family: $main-font;
+        margin: 0 0 60px 0;
+        padding: 0;
+        padding: 0;
+        width: 100%;
+
+        .cont-estado {
+            @include propVw('margin-bottom', 80);
+            position: relative;
+            width: 100%;
+
+            @include mobile {
+                padding: 0 5%;
+            }
+
+            .cont-lojas-ul {
+                display: flex;
+                flex-wrap: wrap;
+                margin: 0;
+                padding: 0;
+                position: relative;
+                width: 100%;
+            }
+
+            .cont-lojas-li {
+                margin-right: 30px;
+                position: relative;
+                width: calc(100% / 3 - 30px);
+                position: relative;
+                width: 30%;
+                @include propVw('height', 170);
+                @include propVw('margin-right', 30);
+                @include propVw('margin-bottom', 90);
+
+                @include mobile {
+                    margin: 0;
+                    text-align: center;
+                    width: 100%;
+                    margin-bottom: 70px;
+                }
+            }
+
+            h2.lined {
+                font-size: 14px;
+                letter-spacing: 0;
+            }
+
+            p {
+                color: $swan-grey;
+                font-family: $main-font;
+                @include propVw('font-size', 15);
+
+                &.status {
+                    span {
+                        font-family: $main-font-bold;
+                    }
+                }
+
+                &.telefone {
+                    @include propVw(' margin-top', 10);
+                    @include propVw(' margin-bottom', 10);
+                    margin-top: 10px;
+                }
+
+                .bairro::after {
+                    content: ", ";
+                }
+            }
+
+            span.status {
+                font-family: $main-font-bold;
+            }
+        }
+
+        h1 {
+            display: inline-block;
+            color: $swan-black;
+            font-family: $main-font-bold;
+            @include propVw('font-size', 22);
+            letter-spacing: .02em;
+            margin: 7px 0 15px 0;
+            text-transform: uppercase;
+        }
+
+        li {
+            @extend %reset-list;
+        }
+
+        div.lined {
+            border-bottom: 1px solid $grey_lines;
+            clear: both;
+            @include propVw('font-size', 15);
+            @include propVw('line-height', 19);
+            margin: 30px 0 16px 0;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            span {
+                color: $swan-black;
+                font-family: $main-font;
+                background-color: #fff;
+                bottom: -4px;
+                @include propVw('padding-right', 5);
+                position: relative;
+            }
+        }
+
+    }
+
+    a.print {
+        @extend %reset-link;
+        color: $swan-black;
+        font-family: $main-font-bold;
+        @include propVw('font-size', 10);
+        background: url(../../img/basics/icons.png) 0 -563px no-repeat;
+        border: none;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        text-decoration: underline;
+        position: absolute;
+        @include propVw('top', 20);
+        @include propVw('right', 20);
+        cursor: pointer;
+
+        &::before {
+            content: "";
+            background: url(/arquivos/sw-sprite-01.png) no-repeat transparent -93px -247px;
+            display: inline-block;
+            margin: 0 4px 0 0;
+            height: 15px;
+            width: 17px;
+        }
+    }
+
+    .cont-lojas-li {
+        span {
+            color: $swan-grey;
+            font-family: $main-font;
+            @include propVw('font-size', 11);
+            @include propVw('line-height', 17);
+            letter-spacing: .03em;
+        }
+    }
+}
+
+.col-left {
+    h1 {
+        color: $swan-grey;
+        font-family: $main-font;
+        font-size: 22px;
+        font-weight: bolder;
+        letter-spacing: .02em;
+        line-height: 100%;
+        margin: 7px 0 15px 0;
+        text-transform: uppercase;
+    }
+}
+
+.institucionalPage {
+    h1.lined {
+        border-bottom: 1px solid $grey_lines;
+        clear: both;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 18px;
+        margin: 30px 0 16px 0;
+        position: relative;
+        text-transform: uppercase;
+    }
+
+    h2.lined {
+        border-bottom: 1px solid $grey_lines;
+        clear: both;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 18px;
+        margin: 30px 0 16px 0;
+        position: relative;
+        text-transform: uppercase;
+    }
+
+    h3.lined {
+        border-bottom: 1px solid $grey_lines;
+        clear: both;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 18px;
+        margin: 30px 0 16px 0;
+        position: relative;
+        text-transform: uppercase;
+    }
+
+    legend {
+        border-bottom: 1px solid $grey_lines;
+        clear: both;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 18px;
+        margin: 30px 0 16px 0;
+        position: relative;
+        text-transform: uppercase;
+    }
+
+    .cont-estado {
+        p .cidade {
+            &::after {
+                content: ", ";
+            }
+        }
+    }
+}
+
+.cont-lojas-ul {
+    .cont-lojas-li {
+        .btn-wpp {
+            background-color: #fff;
+            background-image: url(/arquivos/Icon-awesome-whatsapp.png);
+            background-repeat: no-repeat;
+            background-size: 24px;
+            background-position: 17px center;
+            width: 100%;
+            max-width: 130px;
+            height: 40px;
+            color: #66aa60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid #66aa60;
+            box-sizing: border-box;
+            padding-left: 30px;
+            cursor: pointer;
+
+            @include mobile {
+                margin: 0 auto;
+            }
+        }
+    }
+}

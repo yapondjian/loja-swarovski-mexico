@@ -1,0 +1,33 @@
+
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('/arquivos/NotoSans1.woff2.css') format('woff2'),
+  url('/arquivos/NotoSans1.woff.css') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Bold';
+  src: url('/arquivos/NotoSans-Bold1.woff2.css') format('woff2'),
+      url('/arquivos/NotoSans-Bold1.woff.css') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  src: url('/arquivos/NotoSerif1.woff2.css') format('woff2'),
+      url('/arquivos/NotoSerif1.woff.css') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif Bold';
+  src: url('/arquivos/NotoSerif-Bold1.woff2.css') format('woff2'),
+      url('/arquivos/NotoSerif-Bold1.woff.css') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}

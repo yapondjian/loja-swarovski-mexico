@@ -1,0 +1,515 @@
+@import "config";
+
+body {
+    background: #fff;
+}
+.ext.breadcrumb {
+    background: #fff;
+}
+
+.wrap {
+    margin: 0 auto;
+    // max-width: 1366px;
+    width: 100%;
+}
+
+.all-account {
+    width: 100%;
+    background: #fff;
+}
+
+.breadcrumb .wrap,
+.all-account .wrap {
+    margin: 0 auto;
+    max-width: 1366px;
+    width: 100%;
+}
+
+footer {
+    margin: 0 !important;
+}
+
+.all-account .wrap {
+    background: #fff;
+}
+@media only screen and (min-width: 1081px) and (max-width: 5000px) {
+    .ext.breadcrumb {
+        padding-top: 0.18125vw;
+    }
+    .bread-crumb {
+        margin-top: 0.78125vw;
+        // margin-bottom: 0.78125vw;
+        padding-bottom: 0.78125vw;
+        border-bottom: 1px #f2f2f2 solid;
+    }
+}
+@media only screen and (min-width: 100px) and (max-width: 1080px) {
+    .bread-crumb {
+        padding: 20px 10px;
+    }
+}
+
+@media only screen and (min-width: 521px) and (max-width: 1366px) {
+    .ext.all-account {
+        @include propVw("padding-left", 40);
+        @include propVw("padding-right", 40);
+    }
+}
+
+
+.bread-crumb ul {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: start;
+    -webkit-justify-content: flex-start;
+    -moz-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+.bread-crumb ul li {
+    list-style: none;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: start;
+    -webkit-justify-content: flex-start;
+    -moz-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin: 0 3px 0 0;
+    font-size: 0.625vw;
+}
+.bread-crumb ul li:after {
+    // content: "";
+    // margin: 0 0 0 3px;
+    // background: url(/arquivos/seta-bread.svg) center center no-repeat;
+    // width: 6px;
+    // height: 6px;
+}
+.bread-crumb ul li:last-child:after {
+    content: "";
+    background: 0 0;
+}
+.bread-crumb ul li:first-child a {
+    font-size: 0;
+    display: flex;
+}
+.bread-crumb ul li:first-child a:after {
+    content: "Home";
+    text-decoration: underline;
+    color: #616060;
+}
+@media only screen and (min-width: 100px) and (max-width: 1080px) {
+    .bread-crumb ul li:first-child a:after {
+        font-size: 12px;
+    }
+}
+.bread-crumb ul li a {
+    color: #616060;
+    text-decoration: none;
+    font-weight: 400;
+}
+@media only screen and (min-width: 1081px) and (max-width: 5000px) {
+    .bread-crumb ul li a,
+    .bread-crumb ul li:first-child a:after {
+        font-size: 0.625vw;
+    }
+}
+@media only screen and (min-width: 100px) and (max-width: 1080px) {
+    .bread-crumb ul li a {
+        font-size: 12px;
+    }
+}
+.bread-crumb ul li a span {
+    color: #616060;
+}
+@media only screen and (min-width: 1081px) and (max-width: 5000px) {
+    .bread-crumb ul li a span {
+        font-size: 0.625vw;
+    }
+}
+@media only screen and (min-width: 100px) and (max-width: 1080px) {
+    .bread-crumb ul li a span {
+        font-size: 12px;
+    }
+}
+
+@media only screen and (min-width: 100px) and (max-width: 520px) {
+    .bread-crumb ul li {
+        font-size: 12px;
+    }
+}
+#root .render-provider .fw-4,
+#root .render-provider b,
+#root .render-provider h1,
+#root .render-provider h2,
+#root .render-provider h3,
+#root .render-provider h4,
+#root .render-provider h5,
+#root .render-provider h6,
+#root .render-provider strong,
+#root .vtex-account__profile label,
+.custom .post table thead th,
+body.client-account .render-provider .fw-4,
+body.client-account .render-provider b,
+body.client-account .render-provider h1,
+body.client-account .render-provider h2,
+body.client-account .render-provider h3,
+body.client-account .render-provider h4,
+body.client-account .render-provider h5,
+body.client-account .render-provider h6,
+body.client-account .render-provider strong,
+body.client-account .vtex-account__profile label {
+    font-weight: 400;
+}
+#root .c-action-primary,
+#root .c-link,
+#root .c-on-action-secondary,
+.nav-custom li a:hover,
+body.client-account .c-action-primary,
+body.client-account .c-link,
+body.client-account .c-on-action-secondary {
+    color: #000;
+}
+#root #header .utilities .mini-cart .open-minicart,
+#root .header .btn-search .btn-link,
+#root .header .mini-cart .btn-link,
+#root .header .nav-user .btn-link,
+#root .header .nav-user .drop ul,
+body.client-account #header .utilities .mini-cart .open-minicart,
+body.client-account .header .btn-search .btn-link,
+body.client-account .header .mini-cart .btn-link,
+body.client-account .header .nav-user .btn-link,
+body.client-account .header .nav-user .drop ul {
+    -webkit-box-sizing: initial;
+    -moz-box-sizing: initial;
+    box-sizing: initial;
+}
+#root,
+body.client-account {
+    font-size: 14px;
+}
+#root .logo h1,
+body.client-account .logo h1 {
+    margin: 0;
+}
+#root .vtex-account__password-box .b--action-primary,
+body.client-account .vtex-account__password-box .b--action-primary {
+    background: #333;
+    border-color: #333;
+}
+#root .vtex-account__page-body,
+#root .vtex-pageHeader__container,
+body.client-account .vtex-account__page-body,
+body.client-account .vtex-pageHeader__container {
+    padding: 0;
+}
+#root .vtex-pageHeader__title,
+body.client-account .vtex-pageHeader__title {
+    font-size: 28px;
+}
+#root .vtex-account__menu,
+body.client-account .vtex-account__menu {
+    padding: 10px 30px 0 0;
+}
+#root .vtex-account__menu .vtex-account__user-info,
+body.client-account .vtex-account__menu .vtex-account__user-info {
+    border-bottom: 1px solid #ddd;
+    margin: 0;
+    padding-bottom: 0;
+    display: block;
+    min-height: 84px;
+}
+#root .vtex-account__menu .vtex-account__user-image,
+body.client-account .vtex-account__menu .vtex-account__user-image {
+    display: none;
+}
+#root .vtex-account__address-create .address-summary,
+#root .vtex-account__address-create .vtex-button,
+body.client-account .vtex-account__address-create .address-summary,
+body.client-account .vtex-account__address-create .vtex-button {
+    margin-top: 20px;
+}
+#root .vtex-address-form__postalCode .c-link,
+body.client-account .vtex-address-form__postalCode .c-link {
+    text-decoration: underline !important;
+}
+#root .vtex-profile-form__business-fields,
+#root .vtex-profile-form__toggle-business-btn__wrapper,
+body.client-account .vtex-profile-form__business-fields,
+body.client-account .vtex-profile-form__toggle-business-btn__wrapper {
+    display: none !important;
+}
+#root .vtex-account__order-details article .input-reset svg,
+#root hr.bt-0,
+body.client-account .vtex-account__order-details article .input-reset svg,
+body.client-account hr.bt-0 {
+    display: none;
+}
+#root .bg-action-primary,
+body.client-account .bg-action-primary {
+    background-color: #333;
+}
+#root .b--action-primary,
+body.client-account .b--action-primary {
+    border-color: #333;
+}
+#root .vtex-account_menu-link.b--action-primary,
+body.client-account .vtex-account_menu-link.b--action-primary {
+    border-color: #333;
+    color: #fff;
+    background: #333;
+    padding-right: 15px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+}
+#root .w-100.mw9.pv7-m.pv9-l.flex,
+body.client-account .w-100.mw9.pv7-m.pv9-l.flex {
+    padding-top: 0;
+}
+#root .tracked-mega,
+body.client-account .tracked-mega {
+    letter-spacing: normal;
+}
+#root .fw5,
+body.client-account .fw5 {
+    font-weight: 600;
+}
+#root .f6,
+body.client-account .f6 {
+    font-size: 13px;
+}
+#root .bw1,
+body.client-account .bw1 {
+    border-width: 2px;
+}
+#root .mw9,
+body.client-account .mw9 {
+    max-width: inherit;
+}
+#root .vtex-button,
+body.client-account .vtex-button {
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+    background-color: #000 !important;
+    color: #fff;
+    border: none;
+}
+#root .vtex-pageHeader-link__container .vtex-button,
+body.client-account .vtex-pageHeader-link__container .vtex-button {
+    background-color: transparent !important;
+    color: #cfcfcf;
+}
+#root .bg-warning,
+body.client-account .bg-warning {
+    background-color: #333;
+    color: #fff;
+}
+#root .bg-warning .c-on-base,
+body.client-account .bg-warning .c-on-base {
+    color: #fff;
+}
+#root .bg-success,
+body.client-account .bg-success {
+    background-color: #333;
+}
+#root .b--success,
+body.client-account .b--success {
+    border-color: #333;
+}
+#root .c-success,
+body.client-account .c-success {
+    color: #333;
+}
+#root .vtex-account__orders-list .myo-cancel-btn,
+#root .vtex-account__orders-list .myo-cancel-btn span,
+#root .vtex-account__orders-list .myo-invoice-btn,
+#root .vtex-account__orders-list .myo-invoice-btn span,
+body.client-account .vtex-account__orders-list .myo-cancel-btn,
+body.client-account .vtex-account__orders-list .myo-cancel-btn span,
+body.client-account .vtex-account__orders-list .myo-invoice-btn,
+body.client-account .vtex-account__orders-list .myo-invoice-btn span {
+    color: #616060;
+}
+#root .vtex-account__orders-list .myo-cancel-btn svg,
+#root .vtex-account__orders-list .myo-invoice-btn svg,
+body.client-account .vtex-account__orders-list .myo-cancel-btn svg,
+body.client-account .vtex-account__orders-list .myo-invoice-btn svg {
+    fill: #616060;
+}
+#root .vtex-account__orders-list .myo-details-btn,
+body.client-account .vtex-account__orders-list .myo-details-btn {
+    color: #fff !important;
+    background: #333;
+    font-weight: 500;
+}
+#root .vtex-account__orders-list .myo-order-id,
+body.client-account .vtex-account__orders-list .myo-order-id {
+    text-align: left;
+    padding-top: 15px;
+}
+#root .vtex-account__orders-list .myo-order-card,
+body.client-account .vtex-account__orders-list .myo-order-card {
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+    border: 2px solid #e3e4e6;
+}
+#root .vtex-account__order-details .w-100.fl.w-60-ns.pv3-ns.pr0 .list a svg,
+body.client-account .vtex-account__order-details .w-100.fl.w-60-ns.pv3-ns.pr0 .list a svg {
+    fill: #616060;
+}
+#root .vtex-account__order-details .w-100.fl.w-60-ns.pv3-ns.pr0 .list a span,
+body.client-account .vtex-account__order-details .w-100.fl.w-60-ns.pv3-ns.pr0 .list a span {
+    text-decoration: underline;
+}
+#root .vtex-account__order-details article + article + article .w-100 + .w-100,
+body.client-account .vtex-account__order-details article + article + article .w-100 + .w-100 {
+    padding-top: 6px;
+    margin-top: 6px;
+    border-top: 1px solid #ddd;
+}
+#root .vtex-account__order-details article + article + article div.cf.w-100 .w-60:before,
+body.client-account .vtex-account__order-details article + article + article div.cf.w-100 .w-60:before {
+    content: "Subtotal";
+}
+#root .vtex-account__order-details article + article + article div.cf.w-100 + div.cf.w-100 .w-60:before,
+body.client-account .vtex-account__order-details article + article + article div.cf.w-100 + div.cf.w-100 .w-60:before {
+    content: "Frete";
+}
+#root .vtex-account__order-details article + article + article div.cf.w-100 + div.cf.w-100 + div.cf.w-100 .w-60:before,
+body.client-account
+    .vtex-account__order-details
+    article
+    + article
+    + article
+    div.cf.w-100
+    + div.cf.w-100
+    + div.cf.w-100
+    .w-60:before {
+    content: "Desconto";
+}
+#root .vtex-account__order-details article .input-reset,
+body.client-account .vtex-account__order-details article .input-reset {
+    color: #333;
+    text-decoration: underline;
+}
+#root .vtex-account__order-details article .myo-invoice-btn,
+body.client-account .vtex-account__order-details article .myo-invoice-btn {
+    background: #616060;
+    display: inline-block;
+    width: auto;
+    float: none;
+    clear: both;
+}
+#root .vtex-account__order-details article .myo-invoice-btn .c-link,
+body.client-account .vtex-account__order-details article .myo-invoice-btn .c-link {
+    color: #fff !important;
+    padding: 0 15px;
+}
+#root .vtex-account__order-details article .myo-invoice-btn button,
+body.client-account .vtex-account__order-details article .myo-invoice-btn button {
+    display: none;
+}
+#root .render-container .w-10,
+#root .render-container .w-12,
+#root .render-container .w-14,
+#root .render-container .w-15,
+#root .render-container .w-16,
+#root .render-container .w-18,
+#root .render-container .w-20,
+#root .render-container .w-25,
+#root .render-container .w-28,
+#root .render-container .w-30,
+#root .render-container .w-33,
+#root .render-container .w-35,
+#root .render-container .w-40,
+#root .render-container .w-45,
+#root .render-container .w-50,
+#root .render-container .w-55,
+#root .render-container .w-60,
+#root .render-container .w-65,
+#root .render-container .w-66,
+#root .render-container .w-70,
+#root .render-container .w-75,
+#root .render-container .w-80,
+#root .render-container .w-90,
+body.client-account .render-container .w-10,
+body.client-account .render-container .w-12,
+body.client-account .render-container .w-14,
+body.client-account .render-container .w-15,
+body.client-account .render-container .w-16,
+body.client-account .render-container .w-18,
+body.client-account .render-container .w-20,
+body.client-account .render-container .w-25,
+body.client-account .render-container .w-28,
+body.client-account .render-container .w-30,
+body.client-account .render-container .w-33,
+body.client-account .render-container .w-35,
+body.client-account .render-container .w-40,
+body.client-account .render-container .w-45,
+body.client-account .render-container .w-50,
+body.client-account .render-container .w-55,
+body.client-account .render-container .w-60,
+body.client-account .render-container .w-65,
+body.client-account .render-container .w-66,
+body.client-account .render-container .w-70,
+body.client-account .render-container .w-75,
+body.client-account .render-container .w-80,
+body.client-account .render-container .w-90 {
+    float: none;
+}
+@media only screen and (max-width: 768px) {
+    .ph7 {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    body.client-account .vtex-pageHeader__container {
+        padding-bottom: 15px;
+    }
+    body.client-account .vtex-pageHeader__container .lh-copy.mv5 {
+        margin: 0;
+    }
+    body.client-account .vtex-account__menu {
+        padding: 0;
+        text-align: center;
+    }
+    body.client-account .vtex-account__menu .vtex-account__user-info {
+        border: none;
+        min-height: inherit;
+        padding: 20px 0;
+        background: #e1e1e6;
+    }
+    body.client-account .vtex-account__menu .vtex-account_menu-link {
+        border-left: none !important;
+        border-bottom: 1px solid #e1e1e6;
+        font-weight: 600;
+    }
+    body.client-account .vtex-pageHeader__children {
+        margin: 0 auto;
+    }
+    body.client-account .vtex-pageHeader__title {
+        font-size: 24px;
+        text-align: center;
+        padding-bottom: 10px;
+    }
+}

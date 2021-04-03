@@ -1,0 +1,126 @@
+.filtro-faixa-de-preco .sub-titulo h3 {
+    font-size: 0px !important;
+}
+.filtro-faixa-de-preco .sub-titulo h3:before {
+    content: "PRECIO";
+    font-size: 20px;
+}
+
+upper-value.powerRange {
+    max-width: 300px;
+    margin-top: 15px;
+    width: 98%;
+    margin-left: 1%;
+    margin-right: 1%;
+    display: block;
+}
+
+.noUi-handle.noUi-handle-lower {
+    right: -20px !important;
+    top: -9px;
+}
+
+.noUi-handle.noUi-handle-upper {
+    right: 0 !important;
+    top: -9px !important;
+}
+
+.noUi-connect {
+    background: #000;
+}
+
+.noUi-horizontal {
+    height: 3px;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    border: none;
+    background: #fff;
+    border-radius: 0;
+    clear: both;
+    border: 1px #d3d3d3 solid;
+    border-radius: 50px;
+    width: 80%;
+    margin: 25px auto 15px;
+}
+
+.noUi-handle {
+    border: 1px solid #000;
+    background: #fff;
+    box-shadow: none;
+    border-radius: 0;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 40px;
+}
+
+.noUi-handle:after,
+.noUi-handle:before {
+    display: none;
+}
+
+#lower-value:before {
+    content: "R$ ";
+}
+
+#upper-value:before {
+    content: "R$ ";
+}
+
+#lower-value,
+#upper-value {
+    display: block;
+    margin-top: 0;
+    font-weight: lighter;
+    color: #727272;
+}
+
+.rangePrice {
+    clear: both;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    margin: 0 auto 15px;
+}
+
+.filtro-faixa-de-preco li a {
+    font-size: 0 !important;
+}
+.filtro-faixa-de-preco {
+    height: 1px;
+}
+
+.powerRange + ul .filtro-ativo {
+    display: none;
+    margin-top: 20px;
+    font-size: 12px;
+    font-style: initial;
+    font-weight: 400;
+}
+
+.ver-filtros {
+    // top: 10px;
+    // position: relative;
+    // text-align: center;
+    font-size: 0px !important;
+    color: #000;
+    font-family: "Noto Sans", serif;
+    font-weight: 700;
+}
+.ver-filtros:before {
+    content: "Limpar Filtro";
+    font-size: 12px;
+    color: #000;
+    font-family: "Noto Sans", serif;
+    font-weight: 700;
+}
+
+.powerRange + ul .filtro-ativo:before {
+    content: "Usted ha seleccionado:";
+    display: block;
+    margin-bottom: 5px;
+}
+
+.filtro-preço .opcoes ul {
+    display: none;
+}

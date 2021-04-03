@@ -1,0 +1,22 @@
+//GENERIC
+@import 'generic/reset';
+@import 'generic/normalize';
+@import 'generic/initialize';
+
+//BASE
+@import 'base/font';
+@import 'base/variables';
+@import 'base/breakpoints';
+@import 'base/mixins';
+@import 'base/snippets';
+
+//BLOCKS
+@import 'blocks/header';
+@import 'blocks/nav';
+@import 'blocks/header-home';
+@import 'blocks/search';
+@import 'blocks/minicart';
+@import 'blocks/shelf';
+@import 'blocks/footer';
+@import 'blocks/newsletter';
+

@@ -1,0 +1,52 @@
+@import "config";
+
+.resultado-404 {
+    section {
+        background: #fff;
+        @extend %container-main;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+
+        @include propVw('padding-left', 20);
+        @include propVw('padding-right', 20);
+        @include propVw('margin-top', 30);
+        @include propVw('min-height', 520);
+
+        h1 {
+            color: $swan-black;
+            font-family: $main-font-bold;
+            font-size: 40px;
+            @include propVw('font-size', 60);
+            @include propVw('margin-bottom', 20);
+            margin-top: 0;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 1.75px;
+        }
+        
+        p {
+            color: $swan-grey;
+            @include propVw('font-size', 32);
+            @include propVw('line-height', 39);
+            @include propVw('margin-bottom', 40);
+            @include propVw('max-width', 400);
+            text-align: center;
+        }
+    
+        a{
+            @extend %reset-link;
+            @include propVw('font-size', 21);
+            width: 250px;
+            height: 48px;
+            background: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+        }
+    }
+
+}

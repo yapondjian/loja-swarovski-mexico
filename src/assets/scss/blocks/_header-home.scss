@@ -1,0 +1,230 @@
+.home .sy-header {
+    background: $bgShadow;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    &__image {
+        display: block;
+        position: absolute;
+        top: 0;
+        z-index: -1;
+
+        .box-banner {
+            img {
+                @include mobile {
+                    width: 100vw;
+                    height: 900px;
+                }
+
+                display: block;
+                width: 100vw;
+                height: 720px;
+            }
+        }
+    }
+
+    .sy-icon {
+        &--logo {
+            width: 94vw;
+            max-width: 1622px;
+            height: 100%;
+            min-height: 2.69125rem;
+            display: inline-block;
+            display: block;
+            margin: 0 auto;
+
+            @include mobile {
+                width: 90vw;
+                max-width: 700px;
+                height: 100%;
+            }
+
+            svg {
+                outline: none;
+                width: 100%;
+
+                path {
+                    fill: #fff;
+                }
+            }
+        }
+
+        &--globo {
+            svg path {
+                stroke: white;
+            }
+        }
+
+        &--location {
+            svg path {
+                fill: white;
+            }
+        }
+
+        &--user {
+            svg path {
+                stroke: white;
+            }
+        }
+
+        &--wishlist {
+            svg path {
+                fill: white;
+            }
+        }
+
+        &--cart {
+            svg path {
+                stroke: white;
+            }
+        }
+
+        &--search {
+            svg path {
+                stroke: white;
+            }
+        }
+
+        &--menu {
+            svg path {
+                stroke: white;
+            }
+        }
+    }
+    
+    @include mobile{
+        min-height: 145px;
+    }
+}
+
+.home .sy-header.active{
+    @include mobile {
+        background: #fff;
+
+        .sy-icon{
+            &--menu {
+                svg path {
+                    stroke: black;
+                }
+            }
+            &--cart {
+                svg path {
+                    stroke: black;
+                }
+            }
+
+            &--search {
+                svg path {
+                    stroke: black;
+                }
+            }
+        }
+    }
+}
+
+.home .sy-header:hover,
+.home .sy-header.active {
+
+    @include desktop{
+        background: $swan_white;
+    
+
+        .sy-icon {
+            &--logo {
+                svg path {
+                    fill: #1A1818;
+                }
+            }
+
+            &--globo {
+                svg path {
+                    stroke: #757982;
+                }
+            }
+
+            &--location {
+                svg path {
+                    fill: #757982;
+                }
+            }
+
+            &--user {
+                svg path {
+                    stroke: #757982;
+                }
+            }
+
+            &--wishlist {
+                svg path {
+                    fill: #757982;
+                }
+            }
+
+            &--cart {
+                svg path {
+                    stroke: black;
+                }
+            }
+
+            &--search {
+                svg path {
+                    stroke: black;
+                }
+            }
+        }
+
+        .sy-header__top-bar>div {
+
+            a,
+            span {
+                color: $swan_grey;
+            }
+        }
+
+        .sy-header__nav--menu {
+            ul li {
+                a {
+                    color: $swan_black;
+                }
+
+                .menu-item__second-level {
+                    a {
+                        color: $swan_grey;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.home .sy-header__top-bar>div {
+
+    a,
+    span {
+        color: $branco;
+    }
+}
+
+.home .sy-header__nav--menu {
+    @include desktop {
+        ul li {
+            a {
+                color: $branco;
+            }
+        }
+    }
+}
+
+.home .sy-header .sy-header__logo {
+    @include mobile {
+        display: block;
+    }
+}
+
+.home .sy-header__mobile {
+    &--logo {
+        display: none;
+    }
+}
