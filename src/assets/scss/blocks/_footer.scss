@@ -157,6 +157,7 @@
                 align-items: center;
                 a {
                     @include propVw("margin-left", 50);
+                    text-decoration: none;
                 }
             }
         }

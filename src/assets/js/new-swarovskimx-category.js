@@ -106,7 +106,7 @@ var newSwarovskiCategory = {
   },
   coresThumb: function () {
     window.setTimeout(function () {
-      var filterList = document.querySelectorAll('.filtro-cor .opcoes ul li');
+      var filterList = document.querySelectorAll('.filtro-color .opcoes ul li');
       for (let i = 0; i < filterList.length; i++) {
         let image = '/arquivos/';
         let text = filterList[i].innerText;

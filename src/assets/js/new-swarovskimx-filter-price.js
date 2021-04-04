@@ -11,17 +11,17 @@ $(document).ready(function () {
 
 
 //Valida se a página pode ou não receber o filtro
-if ($('.HideFaixa-de-preco').length != 0 || $('.Faixa-de-preco').length != 0) {
+if ($('.HideRango-de-precios').length != 0 || $('.Faixa-de-preco').length != 0) {
 
-  $('h5.HideFaixa-de-preco').text('Preço')
+  $('.HideRango-de-precios').text('Precio')
   //verifica o link atual e coleta o preço mais barato e mais caro
   function verificaOrdenacao() {
     if (window.location.href.indexOf('OrderByPriceASC') > 0) {
-      var menorPrecoOrdenado = $('.prateleira li').first().find('span + span').html().replace('R$ ', '');
+      var menorPrecoOrdenado = $('.prateleira li').first().find('span + span').html().replace('$ ', '');
       var valorInicial = menorPrecoOrdenado
     }
     if (window.location.href.indexOf('OrderByPriceDESC') > 0) {
-      var maiorPrecoOrdenado = $('.prateleira li').first().find('span + span').html().replace('R$ ', '');
+      var maiorPrecoOrdenado = $('.prateleira li').first().find('span + span').html().replace('$ ', '');
       var valorFinal = maiorPrecoOrdenado
     }
   }
@@ -30,15 +30,15 @@ if ($('.HideFaixa-de-preco').length != 0 || $('.Faixa-de-preco').length != 0) {
   function getPrice() {
 
     //verifica se a pagina tem faixa de preço
-    if ($('.Faixa.de.preço li').length == 0) {
+    if ($('.Rango.de.precios  li').length == 0) {
       //coleta o valor do cookie
       var valorInicial = localStorage.getItem('valorInicial');
       var valorFinal = localStorage.getItem('valorFinal');
     } else {
       //coleta o title da lista de preços inicial e final. CADASTRO DEVE SER REALIZADO COM O NOME DESTA FORMA: 10,00 - 50,00
-      var valorInicial = $('.Faixa.de.preço li').first().find('a').attr('title');
+      var valorInicial = $('.Rango.de.precios  li').first().find('a').attr('title');
       var valorInicial = valorInicial.replace(/ -.*/, '')
-      var valorFinal = $('.Faixa.de.preço li').last().find('a').attr('title');
+      var valorFinal = $('.Rango.de.precios  li').last().find('a').attr('title');
       var valorFinal = valorFinal.replace(/.*- /, '')
 
       verificaOrdenacao()
@@ -64,20 +64,20 @@ if ($('.HideFaixa-de-preco').length != 0 || $('.Faixa-de-preco').length != 0) {
   <a href="#" class="button-filtrar">Filtrar Preço</a>
   </div>`)
 
-    filterCode.appendTo('.filtro-preço .opcoes');
+    filterCode.appendTo('.filtro-precio .opcoes');
     filterCode.appendTo('.filtro-faixaadeapreço .opcoes');
 
     //faz a verificação e consulta se tem preço cadastrado ou não
     getPrice();
-    if ($('.Faixa.de.preço li').length == 0) {
+    if ($('.Rango.de.precios  li').length == 0) {
       //coleta o valor do cookie
       var valorInicial = localStorage.getItem('valorInicial');
       var valorFinal = localStorage.getItem('valorFinal');
     } else {
       //coleta o title da lista de preços inicial e final. CADASTRO DEVE SER REALIZADO COM O NOME DESTA FORMA: 10,00 - 50,00
-      var valorInicial = $('.Faixa.de.preço li').first().find('a').attr('title');
+      var valorInicial = $('.Rango.de.precios  li').first().find('a').attr('title');
       var valorInicial = valorInicial.replace(/ -.*/, '')
-      var valorFinal = $('.Faixa.de.preço li').last().find('a').attr('title');
+      var valorFinal = $('.Rango.de.precios  li').last().find('a').attr('title');
       var valorFinal = valorFinal.replace(/.*- /, '')
 
       verificaOrdenacao()
@@ -88,10 +88,14 @@ if ($('.HideFaixa-de-preco').length != 0 || $('.Faixa-de-preco').length != 0) {
     }
     
     //adiciona o valor na faixa de preço
-    console.log('valorInicial', valorInicial)
+
     $('#lower-value').html(valorInicial)
     $('#upper-value').html(valorFinal)
 
+    var valorInicial = valorInicial.replace(/\./g,'');
+    var valorFinal = valorFinal.replace(/\./g,'');
+
+    console.log('valorInicial', valorInicial, valorFinal)
     //cria o range com o plugin nouslider.js
     
     var slider = document.getElementById('slider');
@@ -102,8 +106,8 @@ if ($('.HideFaixa-de-preco').length != 0 || $('.Faixa-de-preco').length != 0) {
       behaviour: 'drag',
       range: {
         //define valor inicial e final e a quantidade de cada passo
-        'min': [parseFloat(valorInicial), 5], // do valor inicial até R$99,00 - steps de R$5,00
-        // '50%': [ 30, 10 ], // de R$99,00 em diante - steps de R$50,00
+        'min': [parseFloat(valorInicial), 5], // do valor inicial até $99,00 - steps de $5,00
+        // '50%': [ 30, 10 ], // de $99,00 em diante - steps de $50,00
         'max': [parseFloat(valorFinal)]
       }
     });
@@ -159,7 +163,7 @@ if ($('.HideFaixa-de-preco').length != 0 || $('.Faixa-de-preco').length != 0) {
       maxAtivo = currentPrice;
       maxAtivo = parseFloat(maxAtivo.replace(/.*-/, ''));
       //trata a informação e exibe na tela
-      currentPrice = currentPrice.replace('-', ' R$').replace('-a-', ' a R$');
+      currentPrice = currentPrice.replace('-', ' $').replace('-a-', ' a $');
       //elemenro filtro ativo esta com display none no css
       $('.powerRange + ul .filtro-ativo').html(currentPrice);
 
