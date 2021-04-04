@@ -163,8 +163,8 @@ var newSwarovskiProduct = {
     $.ajax({
       url: '/api/catalog_system/pub/products/search/?fq=productId:' + skuJson_0.productId
     }).then(function (data) {
-      var copyShipping = data[0]["Frete e Devolução"][0];
-      var copyCare = data[0]["Garantia e Cuidados"][0];
+      var copyShipping = data[0]["Envíos y devoluciones"][0];
+      var copyCare = data[0]["Cuidados con los produtos"][0];
 
       console.log(data[0]);
       var copyEspc =  `<br /><br/>Referência: ${data[0].productReference}<br /><br/>Cor: ${data[0].Cor}<br /><br/>Material: ${data[0].Material}`;
@@ -179,7 +179,7 @@ var newSwarovskiProduct = {
     })
   },
   guiadeMedidas: function(){
-    if((vtxctx.categoryName ==  "Anéis") || (vtxctx.categoryName == "Colares e Pendentes") || (vtxctx.categoryName == "Pulseiras")) {
+    if((vtxctx.categoryName ==  "Anillos") || (vtxctx.categoryName == "Collares y Colgantes") || (vtxctx.categoryName == "Pulseras")) {
       $('.produto-container--info--size-selection-links p+p').show();
     } else {
       $('.produto-container--info--size-selection-links p+p').hide();
