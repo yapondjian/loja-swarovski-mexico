@@ -27,7 +27,7 @@ var newSwarovskiProduct = {
       $('.thumbs').find('li').last().remove();
       $('.thumbs li').each(function () {
         //image link
-        var newImage = $(this).find('img').attr('src').replace('-120-120', '-600-600');
+        var newImage = $(this).find('img').attr('src').replace('-80-80', '-600-600');
         $(this).find('img').attr('src', newImage)
         //zoom link
         var newZoom = $(this).find('a').attr('zoom').replace('-1000-1000', '-1200-1200');

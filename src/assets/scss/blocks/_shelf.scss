@@ -1,4 +1,7 @@
 .prateleira-categoria {
+    h2 {
+        display: none;
+    }
     ul {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr 1fr;

@@ -10,7 +10,7 @@ var newSwarovskiMain = {
     this.submitForm()
     this.handleUTM();
     this.enableButton()
-    if (window.location.host === "newswarovski.vtexcommercestable.com.br" || window.location.host === "newswarovski.myvtex.com") {
+    if (window.location.host === "newswarovskimexico.vtexcommercestable.com.br" || window.location.host === "newswarovskimexico.myvtex.com") {
       this.pluginJira();
     }
   },
@@ -99,7 +99,7 @@ var newSwarovskiMain = {
   newsletter: function () {
     $("#footer-news-submit").val("enviando");
 
-    $.post("https://gtwdev.synapcom.com.br/newsletter/newsletter_swabra.php", {
+    $.post("https://gtwdev.synapcom.com.br/newsletter/newsletter_swamex.php", {
       apiemail: $("#footer-news-email").val()
     }).done(function (response) {
       var r = response.trim();

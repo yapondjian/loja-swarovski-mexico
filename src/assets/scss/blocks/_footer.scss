@@ -27,6 +27,7 @@
                         width: 100%;
                         max-width: 250px;
                         margin: 0 auto;
+                        justify-content: center;
                     }
                     p {
                         display: flex;
@@ -52,6 +53,7 @@
                 position: absolute;
                 top: 50%;
                 margin-top: -6px;
+                z-index: 99;
             }
             .slick-prev {
                 background: url("/arquivos/seta-esquerda-footer.svg") center center no-repeat;
@@ -186,7 +188,7 @@
                         justify-content: space-between;
                         align-items: center;
                         padding: 30px 0;
-                        svg {
+                        svg, img {
                             margin: 0 25px;
                         }
                     }
@@ -194,4 +196,9 @@
             }
         }
     }
+}
+
+
+img[src*="arkeero"] {
+    display: none;
 }

@@ -67,7 +67,7 @@
                 text-decoration: none;
                 @include desktop {
                     @include propVw("font-size", 16);
-                    @include propVw("line-height", 32);
+                    @include propVw("line-height", 53);
                     @include propVw("height", 40);
                     @include propVw("max-width", 230);
                 }
