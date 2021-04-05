@@ -5,6 +5,9 @@ var newSwarovskiInstitucional = {
   init: function () {
     this.toggleAccordion();
     this.slideNav();
+    if ( $('body').hasClass('fatura')){
+      this.fatura()
+    }
   },
 
   toggleAccordion: function () {
@@ -59,7 +62,48 @@ var newSwarovskiInstitucional = {
     $('.institucional__nav ul').slick('slickGoTo', index);
   },
 
+  fatura: function (){
+    if($('body').hasClass('fatura')){
+      $("#form-fatura").on("submit", function(e) {
+        e.preventDefault();
+        $("#form-fatura input[type='submit']").val("Enviando").removeClass('btn-error');;
 
+        cont = 0
+        $('.input-content input').each(function(){
+          if($(this).attr('value') != "Enviando"){
+            if($(this).val() == ""){
+              cont ++
+            }  
+          }
+        })
+        
+        if(cont > 0){
+          $("#form-fatura input[type='submit']").val("ingrese sus datos para continuar").addClass('btn-error');
+        }else{
+          var dataForm = {
+            dataPedido: $('#dataPedido').val(),
+            dataRazon: $('#dataRazon').val(),
+            dataRFC: $('#dataRFC').val(),
+            dataDireccion: $('#dataDireccion').val(),
+            dataTelefono: $('#dataTelefono').val(),
+            dataPago: $('#dataPago').val(),
+            dataCFDI: $('#dataCFDI').val()
+          }
+
+          please.masterData.get({store: "swarovskimexico", entity: "SF", filter: "_where=dataPedido="+dataForm.dataPedido +"&_fields=_all"}, function(response){
+              if(response[0] != undefined){
+                  $("#form-fatura input[type='submit']").val("Factura ya solicitada").addClass('btn-error');
+              }else{
+                  please.masterData.post({store: "swarovskimexico", entity: "SF", data: dataForm}, function(response){
+                      $("#form-fatura input[type='submit']").val("Solicitud enviada").addClass('btn-success');
+                  })
+              }
+              console.log(response, 'response')
+          })
+        }
+      });
+    }
+  }
 }
 
 $doc.ready(function () {
