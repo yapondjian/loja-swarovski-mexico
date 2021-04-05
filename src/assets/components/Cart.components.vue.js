@@ -4,7 +4,7 @@ var cartTemplate = `
         <div class="overlay-minicart"></div>    
         <div class="cart__content">            
             <div class="cart__header">
-                <h2>Sua sacola de compras</h2>
+                <h2>Carrito de Compras</h2>
                 <span class="close__cart" @click.stop.prevent="closeCart()"></span>
             </div><!-- /.block-header -->
             <div class="cart__group">
