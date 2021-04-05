@@ -155,6 +155,10 @@
                     padding: 0 30px;
                 }
             }
+            img {
+                width: 100%;
+                height: auto;
+            }
             .slick-dots {
                 display: flex;
                 justify-content: center;
@@ -236,7 +240,7 @@
                     height: auto;
                 }
                 a {
-                    display: flex;
+                    display: grid;
                     img {
                         @include desktop {
                             @include propVw("width", 680);
@@ -277,6 +281,7 @@
                     @include desktop {
                         @include propVw("font-size", 12);
                         @include propVw("margin-bottom", 65);
+                        @include propVw("min-height", 100);
                     }
                     @include mobile {
                         font-size: 12px;
@@ -402,3 +407,14 @@
 }
 
 
+
+
+.pre-order-stories--content--img a {
+    display: grid !important;
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
+    .pre-order-boxes--content--txt p {
+        min-height: 100px;
+    }
+}

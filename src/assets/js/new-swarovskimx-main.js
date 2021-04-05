@@ -74,10 +74,10 @@ var newSwarovskiMain = {
 
     if ($('#footer-news-email').val() === '') {
       isFormValidate = false;
-      Swal.fire("Por favor, insira seu email");
+      Swal.fire("Ingresa tu mail para continuar la compra");
     } else if (!newSwarovskiMain.validateEmail($('#footer-news-email').val())) {
       isFormValidate = false;
-      Swal.fire("Por favor, preencha o campo corretamente");
+      Swal.fire("Por favor, complete este campo correctamente");
     }
 
     if (isFormValidate) {
@@ -105,9 +105,9 @@ var newSwarovskiMain = {
       var r = response.trim();
       console.log(r)
       if (r == "200") {
-        Swal.fire("Cadastro realizado com sucesso.");
+        Swal.fire("Registro hecho con éxito.");
       } else if (r == "existent") {
-        Swal.fire("E-mail já cadastrado.");
+        Swal.fire("Correo electrónico ya registrado anteriormente.");
       } else {
         console.log('erro', r)
       }
