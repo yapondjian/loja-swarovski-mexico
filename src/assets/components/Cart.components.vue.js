@@ -226,7 +226,7 @@ Vue.component("minicart-component", {
 
         return _this.cart.products.push({
           "sku": product.id,
-          "image": product.imageUrl.replace("-120-120/", "-300-300/"),
+          "image": product.imageUrl.replace("-80-80/", "-140-140/"),
           "listPrice": _this.formatMoney(product.listPrice / 100, 2, ",", ".", "$"),
           "price": _this.formatMoney(product.sellingPrice / 100, 2, ",", ".", "$"),
           "discount": (100 - (product.sellingPrice * 100) / product.listPrice).toFixed(0).toString(),

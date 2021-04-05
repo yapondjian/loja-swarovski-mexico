@@ -224,8 +224,9 @@ if ($('.HideRango-de-precios').length != 0 || $('.Faixa-de-preco').length != 0) 
         if (hrefAtual.indexOf('specificationFilter') > 0) {
           textHref = hrefAtual.replace(/\?.*/, '');
           arrayUrl = hrefAtual.split('/');
-          parametro = arrayUrl[arrayUrl.length - 1];
-          parametro = '?' + parametro.replace(/.*\?/, '');
+          console.log(arrayUrl, 'array');
+          var parametro = arrayUrl[arrayUrl.length - 1];
+          var parametro = '?' + parametro.replace(/.*\?/, '');
           novoFiltro = '/de-' + lower + '-a-' + upper;
           //adiciona o Parametro de Preço
           novoHref = textHref + novoFiltro + parametro + ',priceFrom';
