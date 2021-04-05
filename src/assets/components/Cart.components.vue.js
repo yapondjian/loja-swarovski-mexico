@@ -22,8 +22,8 @@ var cartTemplate = `
                         <path d="M4.47598 7.78472C4.4813 7.70887 3.38293 0.905311 8.84299 1.28828C8.91784 1.29353 13.3884 1.39949 12.2784 8.33098" stroke="black" stroke-width="1.20054" stroke-linecap="round"></path>
                         </svg>
                         <div>
-                          <h4>Sacola vazia</h4>
-                          <p>Escolha seus produtos<br />e finalize sua compra</p>
+                          <h4>Su carrito está vacío.</h4>
+                          <p>No hay artículos en tu cesta<br />Mímate con algo de brillo</p>
                         </div>
                     </div>
                 </div>
@@ -69,7 +69,7 @@ var cartTemplate = `
                           </div><!-- /.product__infos -->
                                                   
                           <div class="product--quantity">
-                              <span>Quantidade:</span>
+                              <span>Cantidad:</span>
                               <div>
                                 <a href="javascript:void(0)" class="minus" @click.stop.prevent="handleMinusToCart(item, index)">&#45;</a>
                               
@@ -128,7 +128,7 @@ var cartTemplate = `
                         <h4 v-if="cart.discount != null">Desconto: <span>{{cart.discount}}</span></h4>
                         
                         <!-- <h4 v-if="cart.shippingValue != null">Frete: {{ cart.shippingValue }}</h4> -->
-                        <!-- <h4 v-else>Frete: R$ 0, 00</h4> -->
+                        <!-- <h4 v-else>Frete: $ 0, 00</h4> -->
                         
                         <h4 v-if="cart.shippingValue != null || cart.discount != null">Total: <span>{{ cart.totalPrice }}</span></h4>
                         <h4 v-else>Total: <span>{{ cart.subTotalPrice }}</span></h4>
@@ -138,8 +138,8 @@ var cartTemplate = `
                     
                 </div><!-- /.cart__foot-inner -->
                 
-                <a href="javascript:void(0)" class="cart__foot-btn btn-close"  @click.stop.prevent="closeCart()">Continuar compra</a>
-                <a href="/checkout" class="cart__foot-btn btn-go-checkout">Finalizar sua compra</a>                
+                <a href="javascript:void(0)" class="cart__foot-btn btn-close"  @click.stop.prevent="closeCart()">Seguir comprando</a>
+                <a href="/checkout" class="cart__foot-btn btn-go-checkout">Finalizar compra</a>                
               </div><!-- /.cart__foot -->
 
             </div>
@@ -227,8 +227,8 @@ Vue.component("minicart-component", {
         return _this.cart.products.push({
           "sku": product.id,
           "image": product.imageUrl.replace("-120-120/", "-300-300/"),
-          "listPrice": _this.formatMoney(product.listPrice / 100, 2, ",", ".", "R$"),
-          "price": _this.formatMoney(product.sellingPrice / 100, 2, ",", ".", "R$"),
+          "listPrice": _this.formatMoney(product.listPrice / 100, 2, ",", ".", "$"),
+          "price": _this.formatMoney(product.sellingPrice / 100, 2, ",", ".", "$"),
           "discount": (100 - (product.sellingPrice * 100) / product.listPrice).toFixed(0).toString(),
           "name": product.name,
           "quantity": product.quantity,
@@ -250,7 +250,7 @@ Vue.component("minicart-component", {
         }
 
         if (vtexjs.checkout.orderForm.items.length > 0)
-          _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ",", ".", "R$");
+          _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ",", ".", "$");
 
         for (var i = 0; i < orderForm.totalizers.length; i++) {
 
@@ -265,13 +265,13 @@ Vue.component("minicart-component", {
         }
 
         if (_this.cart.shippingValue != null) {
-          _this.cart.shippingValue = _this.formatMoney(_this.cart.shippingValue / 100, 2, ",", ".", "R$");
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ",", ".", "R$");
+          _this.cart.shippingValue = _this.formatMoney(_this.cart.shippingValue / 100, 2, ",", ".", "$");
+          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ",", ".", "$");
         }
 
         if (_this.cart.discount != null) {
-          _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ",", ".", "- R$");
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ",", ".", "R$");
+          _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ",", ".", "- $");
+          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ",", ".", "$");
         }
 
       });
@@ -490,8 +490,8 @@ Vue.component("minicart-component", {
 
         }
 
-        _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ",", ".", "R$");
-        _this.cart.totalPrice = _this.formatMoney(orderForm.value / 100, 2, ",", ".", "R$");
+        _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ",", ".", "$");
+        _this.cart.totalPrice = _this.formatMoney(orderForm.value / 100, 2, ",", ".", "$");
 
       });
 

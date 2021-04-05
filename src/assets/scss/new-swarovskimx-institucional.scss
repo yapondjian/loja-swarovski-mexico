@@ -263,3 +263,39 @@
         padding: 0 20px;
     }
 }
+
+/**********************************/
+/********** form-fatura ***********/
+/**********************************/
+form#form-fatura{
+    text-align: center;
+    max-width: 630px;
+    margin: 0 auto;
+    padding: 0 5px;
+}
+
+form#form-fatura input {
+    width: 96%;
+    padding: 15px 5px;
+    margin-bottom: 10px;
+    text-align: center;
+    margin-top: 5px;
+    border: 1px solid #000;
+    border-radius: 0;
+    background-color: #fff;
+    font-size: 14px;
+    min-height: 34px;
+    vertical-align: middle;
+    border-radius: 0;
+}
+
+form#form-fatura  div#btnid input {
+    padding: 15px 5px;
+    width: 96%;
+    font-weight: 700;
+    border: none;
+    background: #000;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}

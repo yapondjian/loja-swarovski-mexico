@@ -114,7 +114,7 @@ var newSwarovskiProduct = {
 
           Swal.fire({
             icon: 'success',
-            text: 'Produto adicionado a sacola!',
+            text: 'Producto agregado al carrito',
             timer: 2000
           });
 
@@ -123,7 +123,7 @@ var newSwarovskiProduct = {
         Swal.fire({
           icon: 'error',
           title: 'Oops...',
-          text: 'Você precisa selecionar um tamanho.',
+          text: 'Por favor, seleccione el tamaño',
           timer: 2000
         });
       }

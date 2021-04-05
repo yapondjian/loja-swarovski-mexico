@@ -9,7 +9,7 @@ let searchTemplate = `
 
         <div class="header-search--group">
         
-            <input type="text" id="searchtyped" class="header-search--group-input " placeholder="Procure por um produto..." autocomplete="off" v-model="search" v-on:keypress="beforeSearch()" />
+            <input type="text" id="searchtyped" class="header-search--group-input " placeholder="Buscar un producto ..." autocomplete="off" v-model="search" v-on:keypress="beforeSearch()" />
             
             <input type="submit" class="header-search--group-button glass" id="searchsubmit" value="" />
 
@@ -19,7 +19,7 @@ let searchTemplate = `
 
             <div class="content_box-search" :rel="products.length" v-if="products.length">
 
-                <h5>Você está pesquisando:</h5>
+                <h5>Estas buscando:</h5>
                 
                 <ul class="list-results">
                     
@@ -27,7 +27,7 @@ let searchTemplate = `
                         
                         <a :href="item.link" :title="item.name">
                             
-                            <strong> {{ search }} </strong> em <strong> {{ item.name }} </strong>
+                            <strong> {{ search }} </strong> en <strong> {{ item.name }} </strong>
                             
                         </a>
                         
@@ -106,14 +106,14 @@ let searchTemplate = `
                 </div><!-- /.features-primary -->
                
                 <div>
-                    <input type="submit" value="Ver todos os resultados" class="header-search--group-button see-all" id="" />
+                    <input type="submit" value="Ver todos los resultados" class="header-search--group-button see-all" id="" />
                 </div>
                 
             </div>
 
             <div class="feature__not-found" v-else>
                 
-                <span>Por enquanto, não achamos nenhum produto.</span>
+                <span>Por ahora, no hemos encontrado ningún producto.</span>
 
             </div>
 
