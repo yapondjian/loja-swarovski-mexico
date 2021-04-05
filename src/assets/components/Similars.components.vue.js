@@ -1,7 +1,7 @@
 var element = `
 <div class="produto-container--info--color-selection-box">
     <div> 
-        <div v-show="disponibilidade" class="title-selection"><p>Disponível em mais {{disponibilidade}} {{ disponibilidade > 1 ? 'cores' : 'cor' }}</p></div>
+        <div v-show="disponibilidade" class="title-selection"><p>Disponible en más de {{disponibilidade}} {{ disponibilidade > 1 ? 'colors' : 'color' }}</p></div>
         <div style="display: none;" class="produto-container--info--color-selection-box-item">
             <div v-for="item in prodSimilar">
                 <p>

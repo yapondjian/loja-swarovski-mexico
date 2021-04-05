@@ -17,11 +17,11 @@ if ($('.HideRango-de-precios').length != 0 || $('.Faixa-de-preco').length != 0) 
   //verifica o link atual e coleta o preço mais barato e mais caro
   function verificaOrdenacao() {
     if (window.location.href.indexOf('OrderByPriceASC') > 0) {
-      var menorPrecoOrdenado = $('.prateleira li').first().find('span + span').html().replace('$ ', '');
+      var menorPrecoOrdenado = $('.prateleira-categoria li').first().find('span + span').html().replace('$ ', '');
       var valorInicial = menorPrecoOrdenado
     }
     if (window.location.href.indexOf('OrderByPriceDESC') > 0) {
-      var maiorPrecoOrdenado = $('.prateleira li').first().find('span + span').html().replace('$ ', '');
+      var maiorPrecoOrdenado = $('.prateleira-categoria li').first().find('span + span').html().replace('$ ', '');
       var valorFinal = maiorPrecoOrdenado
     }
   }

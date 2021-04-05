@@ -59,11 +59,11 @@ upper-value.powerRange {
 }
 
 #lower-value:before {
-    content: "R$ ";
+    content: "$ ";
 }
 
 #upper-value:before {
-    content: "R$ ";
+    content: "$ ";
 }
 
 #lower-value,
@@ -123,4 +123,10 @@ upper-value.powerRange {
 
 .filtro-preço .opcoes ul {
     display: none;
+}
+
+.sub-titulo {
+    h2, h3, h4, h5 {
+        text-transform: capitalize;
+    }
 }
