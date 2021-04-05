@@ -49,5 +49,18 @@
                 @include propVw('line-height', 32);
             }
         }
+
+        a{
+            @extend %reset-link;
+            @include propVw('font-size', 21);
+            width: 250px;
+            height: 48px;
+            background: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+        }
     }
 }

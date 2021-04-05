@@ -180,6 +180,12 @@
                     @include propVw('width', 180);
                     padding: 15px 0;
 
+                    @include desktop {
+                        +.sub-title {
+                            @include propVw('margin-top', 15);
+                        }
+                    }
+
                     @include mobile {
                         padding: 10px 20px !important;
                         width: 100% !important;
@@ -412,7 +418,7 @@
 
         .menu-third-level-drop {
             @include desktop {
-                &+.sub-title {
+                +.sub-title {
                     @include propVw('margin-top', 15);
                 }
             }

@@ -249,7 +249,7 @@
         width: 100%;
 
         @include desktop {
-            @include propVw("margin-bottom", 50);
+            @include propVw("margin-bottom", 35);
         }
 
         @include mobile {

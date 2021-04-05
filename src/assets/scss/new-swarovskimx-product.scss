@@ -386,6 +386,7 @@ header {
             
                                             &.item_unavailable {
                                                 opacity: .5;
+                                                pointer-events: none;
                                             }
                                         }
                                     }
