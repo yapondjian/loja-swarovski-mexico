@@ -453,6 +453,12 @@ header {
                 .preco-a-vista, .economia-de {
                     display: none !important;
                 }
+                .valor-por.atv {
+                    font-size: 0;
+                    strong {
+                        font-size: 18px;
+                    }
+                }
             }
         }
         &--info-comprar {

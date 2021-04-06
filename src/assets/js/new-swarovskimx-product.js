@@ -12,6 +12,7 @@ var newSwarovskiProduct = {
     this.toggleSpecification();
     this.CopyPaste();
     this.guiadeMedidas();
+    this.produtoDe();
   },
   toggleAvailable: function () {
     if ($(window).width() > 767) {
@@ -183,6 +184,11 @@ var newSwarovskiProduct = {
       $('.produto-container--info--size-selection-links p+p').show();
     } else {
       $('.produto-container--info--size-selection-links p+p').hide();
+    }
+  },
+  produtoDe: function(){
+    if($('.valor-de').length == 0) {
+      $('.valor-por').addClass('atv');
     }
   }
 }
