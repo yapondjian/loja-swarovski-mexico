@@ -18,6 +18,20 @@
         &-banner--principal {
             position: relative;
 
+            @include mobile{
+                overflow: hidden;
+            }
+            
+            video{
+                @include desktop{
+                    width: 100%;
+                }
+                @include mobile{
+                    width: auto;
+                    height: 100vh;
+                }
+            }
+
             .box-banner{
                 img{
                     width: 100%;
@@ -52,7 +66,7 @@
                     height: 40px;
                     font-size: 16px;
                     line-height: 20px;
-                    width: 300px;
+                    width: 90%;
                     margin: 10px 0 30px;
                     text-align: center;
                 }
@@ -68,10 +82,12 @@
                 align-items: center;
                 width: 100%;
                 position: absolute;
-                @include propVw("bottom", 70);
+                @include desktop{
+                    top: 45%;
+                }
 
                 @include mobile{
-                    @include propVw("bottom", 35);
+                    top: 45%;
                 }
 
                 a {
