@@ -107,7 +107,9 @@
         color: #fff;
         display: flex;
         justify-content: flex-start;
-
+        @include desktop {
+            @include propVw("height", 25);
+        }
         span {
             background: #757575;
             padding: 1px 5px;

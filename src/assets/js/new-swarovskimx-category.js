@@ -28,7 +28,7 @@ var newSwarovskiCategory = {
         success: (data) => {
           if (data.length > 1) {
             if ($(this).find('.prateleira-categoria--colors span').length == 0) {
-              $(this).find('.prateleira-categoria--colors').append('<span>' + data.length + ' cores</span>');
+              $(this).find('.prateleira-categoria--colors').append('<span>' + data.length + ' colores</span>');
             }
           }
         },

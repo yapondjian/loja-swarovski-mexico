@@ -372,7 +372,7 @@ let newSwarovskiLogin = {
           vtexid.start({
             returnUrl: "/account",
             userEmail: "",
-            locale: "pt-BR",
+            locale: "es-MX",
             forceReload: false
           });
         } else {

@@ -160,28 +160,28 @@
     }
 
     .accordion {
-        @include propVw('padding-top', 20);
+        // @include propVw('padding-top', 20);
 
         &-item {
             @include propVw('margin-top', 20);
-            @include propVw('padding-bottom', 10);
+            // @include propVw('padding-bottom', 10);
             position: relative;
 
-            border: {
-                width: 0 0 1px;
-                style: solid;
-                color: #E7E7E4;
-            }
+            // border: {
+            //     width: 0 0 1px;
+            //     style: solid;
+            //     color: #E7E7E4;
+            // }
         }
 
         &-title {
             font-family: $main-font-bold;
-            @include propVw('font-size', 18);
+            @include propVw('font-size', 14);
             @include propVw('line-height', 22);
             @include propVw('margin-bottom', 10);
             @include propVw('max-width', 750);
             width: 100%;
-            cursor: pointer;
+            // cursor: pointer;
 
             @include mobile {
                 @include propVw('max-width', 300);
@@ -191,43 +191,43 @@
             }
 
             &:after {
-                content: '';
-                background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='12' y='5' width='2' height='12' transform='rotate(90 12 5)' fill='%23757982'/%3e%3crect x='5' width='2' height='12' fill='%23757982'/%3e%3c/svg%3e ");
-                background-repeat: no-repeat;
-                background-size: 100%;
-                width: 14px;
-                height: 14px;
-                display: inline-block;
-                position: absolute;
-                right: 20px;
-                top: 8px;
+                // content: '';
+                // background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='12' y='5' width='2' height='12' transform='rotate(90 12 5)' fill='%23757982'/%3e%3crect x='5' width='2' height='12' fill='%23757982'/%3e%3c/svg%3e ");
+                // background-repeat: no-repeat;
+                // background-size: 100%;
+                // width: 14px;
+                // height: 14px;
+                // display: inline-block;
+                // position: absolute;
+                // right: 20px;
+                // top: 8px;
 
-                @include mobile {
-                    right: -5px;
-                }
+                // @include mobile {
+                //     right: -5px;
+                // }
             }
 
             &.active {
-                &:after {
-                    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='12' height='2' viewBox='0 0 12 2' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='12' width='2' height='12' transform='rotate(90 12 0)' fill='%23757982'/%3e%3c/svg%3e ");
-                    background-repeat: no-repeat;
-                    background-size: 100%;
-                    width: 14px;
-                    height: 4px;
-                    display: inline-block;
-                    position: absolute;
-                    right: 20px;
-                    top: 12px;
+                // &:after {
+                //     background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='12' height='2' viewBox='0 0 12 2' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3crect x='12' width='2' height='12' transform='rotate(90 12 0)' fill='%23757982'/%3e%3c/svg%3e ");
+                //     background-repeat: no-repeat;
+                //     background-size: 100%;
+                //     width: 14px;
+                //     height: 4px;
+                //     display: inline-block;
+                //     position: absolute;
+                //     right: 20px;
+                //     top: 12px;
 
-                    @include mobile {
-                        right: 0;
-                    }
-                }
+                //     @include mobile {
+                //         right: 0;
+                //     }
+                // }
             }
         }
 
         &-text {
-            display: none;
+            // display: none;
 
             p {
                 @include propVw('font-size', 13);
@@ -252,6 +252,9 @@
                     @include propVw('font-size', 12);
                     
                 }
+            }
+            u, a {
+                color: #000;
             }
         }
     }

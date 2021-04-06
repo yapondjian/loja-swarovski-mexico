@@ -3,7 +3,7 @@ var $win = $(window);
 
 var newSwarovskiInstitucional = {
   init: function () {
-    this.toggleAccordion();
+    // this.toggleAccordion();
     this.slideNav();
     if ( $('body').hasClass('fatura')){
       this.fatura()
