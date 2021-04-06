@@ -66,6 +66,9 @@ var newSwarovskiCategory = {
         var t = $(this).text()
           , e = $(this).val()
           , s = $(this).text();
+          if (s === "Melhor Desconto"){
+            s = s.replace('Melhor Desconto', 'Mejor descuento');
+          }
         $(this).is(":selected") && (t = "current-order",
           $(".btn-orderby .selected").text('Ordenar por')),
           i += '<li><a href="' + o[0] + "O=" + e + '" class="' + t + '">' + s + "</a></li>"
