@@ -61,7 +61,7 @@ if ($('.HideRango-de-precios').length != 0 || $('.Faixa-de-preco').length != 0) 
               <span class="example-val" id="upper-value"></span>
           </div>
       </div>
-  <a href="#" class="button-filtrar">Filtrar Preço</a>
+  <a href="#" class="button-filtrar">Filtrar Precio</a>
   </div>`)
 
     filterCode.appendTo('.filtro-precio .opcoes');
