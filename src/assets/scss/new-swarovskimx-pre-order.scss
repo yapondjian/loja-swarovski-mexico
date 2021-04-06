@@ -21,7 +21,7 @@
         }
         h2 {
             @include desktop {
-                @include propVw("font-size", 42);
+                @include propVw("font-size", 35);
             }
             @include mobile {
                 font-size: 36px;
@@ -35,7 +35,7 @@
         }
         h3 {
             @include desktop {
-                @include propVw("font-size", 18);
+                @include propVw("font-size", 15);
                 @include propVw("margin-bottom", 35);
                 max-width: 700px;
             }
