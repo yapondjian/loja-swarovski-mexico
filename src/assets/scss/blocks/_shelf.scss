@@ -212,6 +212,10 @@
 
             .bestPrice {
                 display: inline-block;
+                margin-right: 10px;
+                +.oldPrice {
+                    color: #A30000;
+                }
             }
         }
     }
