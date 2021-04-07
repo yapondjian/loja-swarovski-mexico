@@ -450,9 +450,20 @@ header {
                 strong {
                     font-weight: 600 !important;
                 }
-                .preco-a-vista, .economia-de {
+                .preco-a-vista, .economia-de, .valor-dividido {
                     display: none !important;
                 }
+
+                .valor-de{
+                    font-size: 0;
+                    strong {
+                        font-size: 14px;
+                        font-weight: 400 !important;
+                        color: $red-dark;
+                        text-decoration: line-through;
+                    }
+                }
+
                 .valor-por.atv {
                     font-size: 0;
                     strong {
