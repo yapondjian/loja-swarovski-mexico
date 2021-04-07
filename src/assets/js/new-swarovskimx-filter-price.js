@@ -51,6 +51,12 @@ if ($('.HideRango-de-precios').length != 0 || $('.Faixa-de-preco').length != 0) 
 
   $(document).ready(function () {
 
+    if ($.fn.ADMAKEadvancedFilter) {
+      $(document).ADMAKEadvancedFilter({
+        tipoFiltros: {}
+      });
+    }
+    
     //Adiciona o controle personalizado.	
     var filterCode = $(`<div class="powerRange">
       

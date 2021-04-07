@@ -12,7 +12,6 @@ var newSwarovskiProduct = {
     this.toggleSpecification();
     this.CopyPaste();
     this.guiadeMedidas();
-    this.produtoDe();
   },
   toggleAvailable: function () {
     if ($(window).width() > 767) {
@@ -92,7 +91,6 @@ var newSwarovskiProduct = {
     $('.buy-button.buy-button-ref').click(function (event) {
       event.preventDefault();
 
-      console.log('clicou')
       var skuAttr = document.querySelector('.buy-button.buy-button-ref').getAttribute('href').indexOf('sku=');
       var hasSku = skuAttr != -1;
 
@@ -103,7 +101,7 @@ var newSwarovskiProduct = {
 
         var skuId = parseInt(btnLink[1]);
 
-        console.log(skuId)
+        // console.log(skuId)
         // console.log(_this.id)
 
         //controle adiciona no carrinho
@@ -167,7 +165,6 @@ var newSwarovskiProduct = {
       var copyShipping = data[0]["Envíos y devoluciones"][0];
       var copyCare = data[0]["Cuidados con los produtos"][0];
 
-      console.log(data[0]);
       var copyEspc =  `<br /><br/>Referência: ${data[0].productReference}<br /><br/>Cor: ${data[0].Cor}<br /><br/>Material: ${data[0].Material}`;
 
       $('.produto-description-shipping-frete').html(copyShipping);
@@ -186,13 +183,36 @@ var newSwarovskiProduct = {
       $('.produto-container--info--size-selection-links p+p').hide();
     }
   },
-  produtoDe: function(){
-    if($('.valor-de').length == 0) {
-      $('.valor-por').addClass('atv');
-    }
+  discount: function() {
+    $('.skuListPrice').each(function() {
+      let oldPrice = parseFloat($(this).text().replace(',','').trim().split('$')[1]);
+      let newPrice = parseFloat($(this).parents('.descricao-preco').find('.skuBestPrice').text().replace(',','').trim().split('$')[1]);
+      let percentage = parseFloat(((oldPrice - newPrice) / oldPrice) * 100);
+          percentage = Math.round(percentage);
+      $('<div class="percentage">-' + percentage + '% |</div>').insertBefore($(this));
+    });
+  },
+  changeFormatPrice: function(element){
+    var element = element.first().text();
+	  var priceFormat = element;
+	  priceFormat = priceFormat.replace(/\..*/g, "");
+	  return priceFormat;
+  },
+  ganttEach: function() {
+    $(".productPrice").each(function () {
+      $(this).find(".skuListPrice").html(newSwarovskiProduct.changeFormatPrice($(this).find(".skuListPrice")));
+    });
   }
 }
 
 $doc.ready(function () {
   newSwarovskiProduct.init();
+})
+
+$doc.ajaxStop(function(){
+	newSwarovskiProduct.ganttEach();	
+});
+
+$win.load(function(){
+  newSwarovskiProduct.discount();
 })
