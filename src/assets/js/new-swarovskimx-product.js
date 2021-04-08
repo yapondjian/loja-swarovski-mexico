@@ -201,6 +201,7 @@ var newSwarovskiProduct = {
   ganttEach: function() {
     $(".productPrice").each(function () {
       $(this).find(".skuListPrice").html(newSwarovskiProduct.changeFormatPrice($(this).find(".skuListPrice")));
+      $(this).find(".skuBestPrice").html(newSwarovskiProduct.changeFormatPrice($(this).find(".skuBestPrice")));
     });
   }
 }
