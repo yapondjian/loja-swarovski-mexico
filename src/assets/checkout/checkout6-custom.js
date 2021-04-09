@@ -69,407 +69,409 @@ $doc.ajaxStop(function () {
 /***************************************************** */
 /****************** CHECKOUT ANTIGO ****************** */
 /***************************************************** */
-var removeDone = function(){
-	var allDone = document.querySelectorAll('.checkout-progression__step--done');      
-	if(allDone.length > 0){
-		for(var i=0; i < allDone.length; i++){
+var removeDone = function () {
+	var allDone = document.querySelectorAll('.checkout-progression__step--done');
+	if (allDone.length > 0) {
+		for (var i = 0; i < allDone.length; i++) {
 			document.querySelectorAll('.checkout-progression__step')[i]
-			.classList.remove('checkout-progression__step--done');  
+				.classList.remove('checkout-progression__step--done');
 		}
 	}
 };
 
-var getCurrentStep = function(){
-var pageHref = document.location.href;
+var getCurrentStep = function () {
+	var pageHref = document.location.href;
 
-	if(pageHref.indexOf('cart') < 0 ){
+	if (pageHref.indexOf('cart') < 0) {
 		document.querySelector('.checkout-progression').style.display = 'block';
-	}else{
+	} else {
 		document.querySelector('.checkout-progression').style.display = 'none';
-		
-			//agreement
-			$('#cart-to-orderform').css({
-						pointerEvents : 'none',
-						opacity       : '0.5'
-			})
-			$('.btn-place-order-wrapper').css('cursor','notAllowed');
-		
-			var aHtml = '<div class="agreementContainer">';
-				 aHtml += ' <div class="agreementCheck"><input type="checkbox" id="cartAgreement"></div>';
-				 aHtml += ' <div class="agreementText">He leído y acepto los <a target="_blank"  href="/institucional/terminos-y-condiciones">términos y condiciones</a> y la <a target="_blank" href="/institucional/privacidad">política de privacidad</a></div>';
-				 aHtml += '</div>';
-				 //  aHtml += '<div class="text-desc" style="text-align: right;"><br>Obtén un 5% de descuento adicional pagando con Tarjeta de crédito, <br>débito o Paypal</div>';
-			
-		if($('.agreementContainer').length <= 0){
+
+		//agreement
+		$('#cart-to-orderform').css({
+			pointerEvents: 'none',
+			opacity: '0.5'
+		})
+		$('.btn-place-order-wrapper').css('cursor', 'notAllowed');
+
+		var aHtml = '<div class="agreementContainer">';
+		aHtml += ' <div class="agreementCheck"><input type="checkbox" id="cartAgreement"></div>';
+		aHtml += ' <div class="agreementText">He leído y acepto los <a target="_blank"  href="/institucional/terminos-y-condiciones">términos y condiciones</a> y la <a target="_blank" href="/institucional/privacidad">política de privacidad</a></div>';
+		aHtml += '</div>';
+		//  aHtml += '<div class="text-desc" style="text-align: right;"><br>Obtén un 5% de descuento adicional pagando con Tarjeta de crédito, <br>débito o Paypal</div>';
+
+		if ($('.agreementContainer').length <= 0) {
 			$('.btn-place-order-wrapper').after(aHtml);
-			$('#cartAgreement').click(function(){
-				if($('#cartAgreement').attr('checked')){
+			$('#cartAgreement').click(function () {
+				if ($('#cartAgreement').attr('checked')) {
 					$('#cart-to-orderform').css({
-						pointerEvents : 'all',
-						opacity       : '1'
+						pointerEvents: 'all',
+						opacity: '1'
 					})
-					$('.btn-place-order-wrapper').css('cursor','default');
-				}else{
+					$('.btn-place-order-wrapper').css('cursor', 'default');
+				} else {
 					$('#cart-to-orderform').css({
-						pointerEvents : 'none',
-						opacity       : '0.5'
+						pointerEvents: 'none',
+						opacity: '0.5'
 					})
-					$('.btn-place-order-wrapper').css('cursor','notAllowed');
+					$('.btn-place-order-wrapper').css('cursor', 'notAllowed');
 				}
 			});
 		}
 	}
 
-	if(pageHref.indexOf('profile') >= 0){
-		
-		if(document.querySelectorAll('.checkout-progression__step--current').length > 0){
-			document.querySelector('.checkout-progression__step--current').classList.remove('checkout-progression__step--current');  
-			}
-		
-		document.querySelector('#checkout-step1')
-		.classList.add('checkout-progression__step--current'); 
-			
-		removeDone();
-		
-	}else if(pageHref.indexOf('shipping') >= 0){
-		
-		if(document.querySelectorAll('.checkout-progression__step--current').length > 0){
-			document.querySelector('.checkout-progression__step--current').classList.remove('checkout-progression__step--current');  
+	if (pageHref.indexOf('profile') >= 0) {
+
+		if (document.querySelectorAll('.checkout-progression__step--current').length > 0) {
+			document.querySelector('.checkout-progression__step--current').classList.remove('checkout-progression__step--current');
 		}
-		
+
+		document.querySelector('#checkout-step1')
+			.classList.add('checkout-progression__step--current');
+
 		removeDone();
-		
+
+	} else if (pageHref.indexOf('shipping') >= 0) {
+
+		if (document.querySelectorAll('.checkout-progression__step--current').length > 0) {
+			document.querySelector('.checkout-progression__step--current').classList.remove('checkout-progression__step--current');
+		}
+
+		removeDone();
+
 		document.querySelector('#checkout-step2')
-		.classList.add('checkout-progression__step--current');
-		
+			.classList.add('checkout-progression__step--current');
+
 		document.querySelector('#checkout-step1')
-		.classList.add('checkout-progression__step--done');
-		
-		
-	}else if(pageHref.indexOf('payment') >= 0){
-		
-		if(document.querySelectorAll('.checkout-progression__step--current').length > 0){
-			document.querySelector('.checkout-progression__step--current').classList.remove('checkout-progression__step--current');  
+			.classList.add('checkout-progression__step--done');
+
+
+	} else if (pageHref.indexOf('payment') >= 0) {
+
+		if (document.querySelectorAll('.checkout-progression__step--current').length > 0) {
+			document.querySelector('.checkout-progression__step--current').classList.remove('checkout-progression__step--current');
 		}
-		
+
 		document.querySelector('#checkout-step3')
-		.classList.add('checkout-progression__step--current');
-		
+			.classList.add('checkout-progression__step--current');
+
 		document.querySelector('#checkout-step1')
-		.classList.add('checkout-progression__step--done');
-		
+			.classList.add('checkout-progression__step--done');
+
 		document.querySelector('#checkout-step2')
-		.classList.add('checkout-progression__step--done');
+			.classList.add('checkout-progression__step--done');
 	}
 };
 
-document.addEventListener('DOMContentLoaded',(e) => {
-getCurrentStep();	
+document.addEventListener('DOMContentLoaded', (e) => {
+	getCurrentStep();
 })
 
-window.addEventListener('hashchange', (e) =>{
-getCurrentStep();	
+window.addEventListener('hashchange', (e) => {
+	getCurrentStep();
 })
 
 
 $('body').append('<form><input type="hidden" id="deviceId" name="deviceId" /></form>');
-$.getScript("https://secure.mlstatic.com/org-img/checkout/custom/0.6/threat_metrix.js", function(){});
-function startTimer () {
-setTimeout(stopTimer,2000);
+$.getScript("https://secure.mlstatic.com/org-img/checkout/custom/0.6/threat_metrix.js", function () {});
+
+function startTimer() {
+	setTimeout(stopTimer, 2000);
 }
-function stopTimer () {
-window.vtex.deviceFingerprint = document.getElementById('deviceId').value;
-console.log("MP-deviceId : " + document.getElementById('deviceId').value)
+
+function stopTimer() {
+	window.vtex.deviceFingerprint = document.getElementById('deviceId').value;
+	console.log("MP-deviceId : " + document.getElementById('deviceId').value)
 }
 window.onload = startTimer;
 
 function decimals() {
-$(".total-selling-price").each(function(i, e){
-	$(e).html($(e).html().replace(".00", ""));
-});
+	$(".total-selling-price").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
 
-$(".monetary").each(function(i, e){
-	$(e).html($(e).html().replace(".00", ""));
-});
+	$(".monetary").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
 
-$(".new-product-price").each(function(i, e){
-	$(e).html($(e).html().replace(".00", ""));
-});
+	$(".new-product-price").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
 
-$(".old-product-price").each(function(i, e){
-	$(e).html($(e).html().replace(".00", ""));
-});
+	$(".old-product-price").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
 
-$(".sla-value").each(function(i, e){
-	$(e).html($(e).html().replace(".00", ""));
-});
+	$(".sla-value").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
 
-$(".sight").each(function(i, e){
-	$(e).html($(e).html().replace(".00", ""));
-});
+	$(".sight").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
 
-$(".description .price.pull-right").each(function(i, e){
-	$(e).html($(e).html().replace(".00", ""));
-});
+	$(".description .price.pull-right").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
 
-$(".shipping-option-item-value").each(function(i, e){
-	$(e).html($(e).html().replace(".00", ""));
-});
-$(".product-name span").each(function(i, e){
-	$(e).html($(e).html().replace("Embalagem para presente", "Con embalaje de regalo"));
-});
-//document.querySelector('#payment-group-creditCardPaymentGroup > span').innerText = 'Tarjeta de crédito o débito'
-document.querySelector('#payment-group-bankInvoicePaymentGroup > span').innerText = 'Pago en efectivo'
+	$(".shipping-option-item-value").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+	$(".product-name span").each(function (i, e) {
+		$(e).html($(e).html().replace("Embalagem para presente", "Con embalaje de regalo"));
+	});
+	//document.querySelector('#payment-group-creditCardPaymentGroup > span').innerText = 'Tarjeta de crédito o débito'
+	document.querySelector('#payment-group-bankInvoicePaymentGroup > span').innerText = 'Pago en efectivo'
 };
 
-setInterval(function(){
+setInterval(function () {
 	decimals();
-
 }, 600);
 
-	$(document).ajaxComplete(function(){
- 
+$(document).ajaxComplete(function () {
+
 })
 
-window.addEventListener('hashchange', (e) =>{
+window.addEventListener('hashchange', (e) => {
 
 	var pageHref = document.location.href;
 
-	if(pageHref.indexOf('shipping') >= 0 || pageHref.indexOf('profile') >= 0){
+	if (pageHref.indexOf('shipping') >= 0 || pageHref.indexOf('profile') >= 0) {
 		$('.btn-go-to-payment').text('REALIZAR PAGO')
 	}
 })
 
-$('body').on('click','.postal-code-value',function(){
-	if($('.postal-code-value').text().indexOf('*') >=0){
-			vtexid.start()
+$('body').on('click', '.postal-code-value', function () {
+	if ($('.postal-code-value').text().indexOf('*') >= 0) {
+		vtexid.start()
 	}
 })
 
 //checkout v6
 
-$('body').on('click','.srp-address-title',function(){
-	if($('.srp-address-title').text().indexOf('*') >=0){
-			vtexid.start()
+$('body').on('click', '.srp-address-title', function () {
+	if ($('.srp-address-title').text().indexOf('*') >= 0) {
+		vtexid.start()
 	}
 })
 
 
-$(document).ajaxStop(function() {
-//$('.link-coupon-add').click();
+$(document).ajaxStop(function () {
+	//$('.link-coupon-add').click();
 });
 
-	
+
 const _headers = {
-Accept: 'application/vnd.vtex.ds.v10+json',
-'Content-Type': 'application/json',
+	Accept: 'application/vnd.vtex.ds.v10+json',
+	'Content-Type': 'application/json',
 };
 
 console.log('checkout working');
 
 const funcsBirthDate = {
-init: function init() {
-	var userData = vtexjs.checkout.orderForm.clientProfileData;
-	//EXISTE DUAS POSSIBILIDADES DE USUÁRIOS LOGADOS
-	//1° TEM DADOS SALVOS MAS NÃO ESTÁ CONECTADO
-	//2° TEM DADOS SALVOS E ESTÁ CONECTADO
-	//3° NÃO TEM DADOS SALVOS
+	init: function init() {
+		var userData = vtexjs.checkout.orderForm.clientProfileData;
+		//EXISTE DUAS POSSIBILIDADES DE USUÁRIOS LOGADOS
+		//1° TEM DADOS SALVOS MAS NÃO ESTÁ CONECTADO
+		//2° TEM DADOS SALVOS E ESTÁ CONECTADO
+		//3° NÃO TEM DADOS SALVOS
 
-	//VERIFICAÇÃO SE EXISTE DADOS DO USUÁRIO
-	if (userData !== null) {
-		if (
-			(userData.document !== null &&
-				userData.document.split('*').length > 1) ||
-			(userData.firstName !== null &&
-				userData.firstName.split('*').length > 1) ||
-			(userData.phone !== null && userData.phone.split('*').length > 1)
-		) {
-			//1°
-			funcsBirthDate.checKIfHaveBirthDate(1);
+		//VERIFICAÇÃO SE EXISTE DADOS DO USUÁRIO
+		if (userData !== null) {
+			if (
+				(userData.document !== null &&
+					userData.document.split('*').length > 1) ||
+				(userData.firstName !== null &&
+					userData.firstName.split('*').length > 1) ||
+				(userData.phone !== null && userData.phone.split('*').length > 1)
+			) {
+				//1°
+				funcsBirthDate.checKIfHaveBirthDate(1);
+			} else {
+				//2°
+				funcsBirthDate.checKIfHaveBirthDate(2);
+			}
 		} else {
-			//2°
-			funcsBirthDate.checKIfHaveBirthDate(2);
+			//3°
+			funcsBirthDate.checKIfHaveBirthDate(3);
 		}
-	} else {
-		//3°
-		funcsBirthDate.checKIfHaveBirthDate(3);
-	}
-},
-checKIfHaveBirthDate: function checKIfHaveBirthDate(option) {
-	vtexjs.checkout.getOrderForm().done(function (orderForm) {
-		var _email = '';
-		switch (option) {
-			case 1:
-				_email = $('#client-email').val();
-				break;
-			case 2:
-				_email = orderForm.clientProfileData.email;
-				break;
-			case 3:
-				_email = $('#client-email').val();
-				break;
-		}
+	},
+	checKIfHaveBirthDate: function checKIfHaveBirthDate(option) {
+		vtexjs.checkout.getOrderForm().done(function (orderForm) {
+			var _email = '';
+			switch (option) {
+				case 1:
+					_email = $('#client-email').val();
+					break;
+				case 2:
+					_email = orderForm.clientProfileData.email;
+					break;
+				case 3:
+					_email = $('#client-email').val();
+					break;
+			}
 
-		$.ajax({
-			headers: _headers,
-			url:
-				'/api/dataentities/CL/search?email=' +
-				_email +
-				'&_fields=id,birthdayDate',
-			success: function success(user) {
-				console.log('success getting API', user);
+			$.ajax({
+				headers: _headers,
+				url: '/api/dataentities/CL/search?email=' +
+					_email +
+					'&_fields=id,birthdayDate',
+				success: function success(user) {
+					console.log('success getting API', user);
 
-				if (user.length > 0) {
-					//EMAIL CADASTRADO
-					var _user_id = user[0].id;
+					if (user.length > 0) {
+						//EMAIL CADASTRADO
+						var _user_id = user[0].id;
 
-					var _date =
-						user[0].birthdayDate !== null &&
-						user[0].birthdayDate !== undefined
-							? user[0].birthdayDate.split('T')[0]
-							: $('.box-step #client-birthDate').val();
+						var _date =
+							user[0].birthdayDate !== null &&
+							user[0].birthdayDate !== undefined ?
+							user[0].birthdayDate.split('T')[0] :
+							$('.box-step #client-birthDate').val();
 
-					funcsBirthDate.addFieldBirthDate(_date, _user_id);
-					console.log('Email está cadastrado');
+						funcsBirthDate.addFieldBirthDate(_date, _user_id);
+						console.log('Email está cadastrado');
 
-					if (_date === '') {
-						//NÃO POSSUI DATA DE NASCIMENTO
-						//FORÇA USUÁRIO PREENCHER DATA DE NASCIMENTO
-						if (option === 1) {
-							window.location.hash !== '#/profile'
-								? $('.link-box-edit.btn.btn-small').click()
-								: null;
+						if (_date === '') {
+							//NÃO POSSUI DATA DE NASCIMENTO
+							//FORÇA USUÁRIO PREENCHER DATA DE NASCIMENTO
+							if (option === 1) {
+								window.location.hash !== '#/profile' ?
+									$('.link-box-edit.btn.btn-small').click() :
+									null;
 
-							var interval = setInterval(function () {
-								var userData = vtexjs.checkout.orderForm.clientProfileData;
-								if (
-									(userData.document !== null &&
-										userData.document.split('*').length == 1) ||
-									userData.firstName.split('*').length == 1 ||
-									userData.phone.split('*').length == 1
-								) {
-									if (window.location.hash !== '#/profile') {
-										window.location.hash = '#/profile';
-										clearInterval(interval);
+								var interval = setInterval(function () {
+									var userData = vtexjs.checkout.orderForm.clientProfileData;
+									if (
+										(userData.document !== null &&
+											userData.document.split('*').length == 1) ||
+										userData.firstName.split('*').length == 1 ||
+										userData.phone.split('*').length == 1
+									) {
+										if (window.location.hash !== '#/profile') {
+											window.location.hash = '#/profile';
+											clearInterval(interval);
+										}
 									}
-								}
-							}, 1000);
-						} else if (option === 2) {
-							window.location.hash !== '#/profile'
-								? (window.location.hash = '#/profile')
-								: null;
+								}, 1000);
+							} else if (option === 2) {
+								window.location.hash !== '#/profile' ?
+									(window.location.hash = '#/profile') :
+									null;
+							}
 						}
+						funcsBirthDate.actionToSaveOrCreate();
+					} else {
+						//EMAIL NÃO CADASTRADO
+						funcsBirthDate.addFieldBirthDate('');
+						window.location.hash !== '#/profile' ?
+							(window.location.hash = '#/profile') :
+							null;
+
+						funcsBirthDate.actionToSaveOrCreate();
 					}
-					funcsBirthDate.actionToSaveOrCreate();
-				} else {
-					//EMAIL NÃO CADASTRADO
-					funcsBirthDate.addFieldBirthDate('');
-					window.location.hash !== '#/profile'
-						? (window.location.hash = '#/profile')
-						: null;
-
-					funcsBirthDate.actionToSaveOrCreate();
-				}
-				$('body').on('click', '.close.vtexIdUI-close', function () {
-					funcsBirthDate.init();
-				});
-			},
+					$('body').on('click', '.close.vtexIdUI-close', function () {
+						funcsBirthDate.init();
+					});
+				},
+			});
 		});
-	});
-},
-actionToSaveOrCreate: function actionToSaveOrCreate() {
-	$('body').on('keyup', '.box-step #client-birthDate', function (event) {
-		$('.box-step #client-birthDate').removeClass('error');
-		$('.client-birthDate span.error').remove();
-	});
-
-	$('body').on('blur', '.box-step #client-birthDate', function (event) {
-		if ($('.box-step #client-birthDate').val() == '') {
-			//DATA DE NASCIMENTO NÃO PREENCHIDA
-
-			$('.box-step .client-birth .help.error').remove();
-			$('.box-step #client-birthDate').after(
-				$('<span class="help error" style="">Campo obrigatório.</span>')
-			);
-			$('.box-step #client-birthDate').focus();
-			$('.box-step #client-birthDate').addClass('error');
-		} else {
-			$('.client-birth .help.error').remove();
-			$('.box-step #client-birthDate').addClass('success');
-		}
-
-		var _element = $(this);
-		var _date = _element.val();
-		var _user_id = _element.attr('data-id');
-		if (_user_id !== 'undefined') {
-			funcsBirthDate.saveData(_date, _user_id);
-		} else {
-			funcsBirthDate.createData(_date);
-		}
-	});
-	$('#go-to-shipping').click(function (e) {
-		if ($('.box-step #client-birthDate').val() == '') {
-			e.preventDefault();
-			$('.client-birth .help.error').remove();
-			$('.box-step #client-birthDate').after(
-				'<span class="help error" style="">Campo obrigatório.</span>'
-			);
-			$('.box-step #client-birthDate').focus();
-			$('.box-step #client-birthDate').addClass('error');
-		}
-	});
-},
-createData: function createData(_date) {
-	if (_date != '' && _date != undefined && _date != null) {
-		var _email = $('#client-email').val();
-		var _json = {
-			email: _email,
-			birthdayDate: _date,
-		};
-
-		$.ajax({
-			type: 'PATCH',
-			method: 'PATCH',
-			headers: _headers,
-			data: JSON.stringify(_json),
-			url: '/api/dataentities/CL/documents/',
-			success: function success(user) {
-				//CRIOU USUÁRIO JUNTO COM DATA DE NASCIMENTO
-				console.log('user has been created', user);
-			},
-			error: function (err) {
-				console.log("it wasn't possible to create a new user", err);
-			},
+	},
+	actionToSaveOrCreate: function actionToSaveOrCreate() {
+		$('body').on('keyup', '.box-step #client-birthDate', function (event) {
+			$('.box-step #client-birthDate').removeClass('error');
+			$('.client-birthDate span.error').remove();
 		});
-	}
-},
-saveData: function saveData(_date, _user_id) {
-	if (_date != '' && _date != undefined && _date != null) {
-		var _json = {
-			birthdayDate: _date,
-		};
 
-		$.ajax({
-			type: 'PATCH',
-			method: 'PATCH',
-			headers: _headers,
-			data: JSON.stringify(_json),
-			url: '/api/dataentities/CL/documents/' + _user_id,
-			success: function success(user) {
-				//DATA DE NASCIMENTO CADASTRADA COM SUCESSO
-			},
+		$('body').on('blur', '.box-step #client-birthDate', function (event) {
+			if ($('.box-step #client-birthDate').val() == '') {
+				//DATA DE NASCIMENTO NÃO PREENCHIDA
+
+				$('.box-step .client-birth .help.error').remove();
+				$('.box-step #client-birthDate').after(
+					$('<span class="help error" style="">Campo obrigatório.</span>')
+				);
+				$('.box-step #client-birthDate').focus();
+				$('.box-step #client-birthDate').addClass('error');
+			} else {
+				$('.client-birth .help.error').remove();
+				$('.box-step #client-birthDate').addClass('success');
+			}
+
+			var _element = $(this);
+			var _date = _element.val();
+			var _user_id = _element.attr('data-id');
+			if (_user_id !== 'undefined') {
+				funcsBirthDate.saveData(_date, _user_id);
+			} else {
+				funcsBirthDate.createData(_date);
+			}
 		});
-	}
-},
-addFieldBirthDate: function addFieldBirthDate(_date, _user_id) {
-	console.log({ _date });
+		$('#go-to-shipping').click(function (e) {
+			if ($('.box-step #client-birthDate').val() == '') {
+				e.preventDefault();
+				$('.client-birth .help.error').remove();
+				$('.box-step #client-birthDate').after(
+					'<span class="help error" style="">Campo obrigatório.</span>'
+				);
+				$('.box-step #client-birthDate').focus();
+				$('.box-step #client-birthDate').addClass('error');
+			}
+		});
+	},
+	createData: function createData(_date) {
+		if (_date != '' && _date != undefined && _date != null) {
+			var _email = $('#client-email').val();
+			var _json = {
+				email: _email,
+				birthdayDate: _date,
+			};
 
-	if ($('.client-birth').length == 0 && window.location.hash == '#/profile') {
-		const emailInput = $('.client-email');
-		emailInput.addClass('pull-left');
+			$.ajax({
+				type: 'PATCH',
+				method: 'PATCH',
+				headers: _headers,
+				data: JSON.stringify(_json),
+				url: '/api/dataentities/CL/documents/',
+				success: function success(user) {
+					//CRIOU USUÁRIO JUNTO COM DATA DE NASCIMENTO
+					console.log('user has been created', user);
+				},
+				error: function (err) {
+					console.log("it wasn't possible to create a new user", err);
+				},
+			});
+		}
+	},
+	saveData: function saveData(_date, _user_id) {
+		if (_date != '' && _date != undefined && _date != null) {
+			var _json = {
+				birthdayDate: _date,
+			};
 
-		// placeholder="dd-mm-yyyy"
-		$('.client-email').after(`
+			$.ajax({
+				type: 'PATCH',
+				method: 'PATCH',
+				headers: _headers,
+				data: JSON.stringify(_json),
+				url: '/api/dataentities/CL/documents/' + _user_id,
+				success: function success(user) {
+					//DATA DE NASCIMENTO CADASTRADA COM SUCESSO
+				},
+			});
+		}
+	},
+	addFieldBirthDate: function addFieldBirthDate(_date, _user_id) {
+		console.log({
+			_date
+		});
+
+		if ($('.client-birth').length == 0 && window.location.hash == '#/profile') {
+			const emailInput = $('.client-email');
+			emailInput.addClass('pull-left');
+
+			// placeholder="dd-mm-yyyy"
+			$('.client-email').after(`
 			<p class="client-birth input pull-left text required mask" style="margin-left: 4%;">
 				<label for="client-birthDate">Fecha de nacimiento</label>
 				<input
@@ -481,41 +483,41 @@ addFieldBirthDate: function addFieldBirthDate(_date, _user_id) {
 				/>
 			</p>
 		`);
-	}
-},
+		}
+	},
 };
 
 $(window).on('hashchange', function () {
-if (window.location.hash === '#/profile') {
-	var inputFirstName = $('#client-first-name');
-	var inputLastName = $('#client-last-name');
-	var inputDocument = $('#client-document');
-	var inputPhone = $('#client-phone');
+	if (window.location.hash === '#/profile') {
+		var inputFirstName = $('#client-first-name');
+		var inputLastName = $('#client-last-name');
+		var inputDocument = $('#client-document');
+		var inputPhone = $('#client-phone');
 
-	if (vtexjs.checkout.orderForm.clientProfileData !== null) {
-		var profileData = vtexjs.checkout.orderForm.clientProfileData;
-		inputFirstName.val(profileData.firstName);
-		inputLastName.val(profileData.lastName);
-		inputDocument.val(profileData.document);
-		inputPhone.val(profileData.phone);
+		if (vtexjs.checkout.orderForm.clientProfileData !== null) {
+			var profileData = vtexjs.checkout.orderForm.clientProfileData;
+			inputFirstName.val(profileData.firstName);
+			inputLastName.val(profileData.lastName);
+			inputDocument.val(profileData.document);
+			inputPhone.val(profileData.phone);
+		}
 	}
-}
 
-setTimeout(function () {
-	window.location.hash !== '#/cart' &&
-	window.location.hash !== '#/email' &&
-	window.location.hash !== ''
-		? funcsBirthDate.init()
-		: null;
-}, 1200);
+	setTimeout(function () {
+		window.location.hash !== '#/cart' &&
+			window.location.hash !== '#/email' &&
+			window.location.hash !== '' ?
+			funcsBirthDate.init() :
+			null;
+	}, 1200);
 });
 
 $(document).ready(function () {
-setTimeout(function () {
-	window.location.hash !== '#/cart' &&
-	window.location.hash !== '#/email' &&
-	window.location.hash !== ''
-		? funcsBirthDate.init()
-		: null;
-}, 1200);
+	setTimeout(function () {
+		window.location.hash !== '#/cart' &&
+			window.location.hash !== '#/email' &&
+			window.location.hash !== '' ?
+			funcsBirthDate.init() :
+			null;
+	}, 1200);
 });
