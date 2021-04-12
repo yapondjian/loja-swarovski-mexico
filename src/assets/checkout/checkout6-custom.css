@@ -335,8 +335,14 @@ tr.product-item.unavailable.lookatme .quantity-price {
     /* width:262px; */
 }
 
+.agreementContainer{
+    display: flex;
+}
 
-
+.agreementText{
+    padding-top: 5px;
+    margin-left: 3px;
+}
 
 
 .step,
@@ -1344,6 +1350,7 @@ p.client-document input,
 .box-client-info-pj .links {
     margin: 10px 0 15px !important;
     text-decoration: underline;
+    display: none;
 }
 
 #go-to-shipping,

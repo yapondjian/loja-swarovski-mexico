@@ -1,20 +1,3 @@
-// WARNING: THE USAGE OF CUSTOM SCRIPTS IS NOT SUPPORTED. VTEX IS NOT LIABLE FOR ANY DAMAGES THIS MAY CAUSE. THIS MAY BREAK YOUR STORE AND STOP SALES. IN CASE OF ERRORS, PLEASE DELETE THE CONTENT OF THIS SCRIPT.
-
-// NÃO REMOVER ESSE SCRIPT
-// LÓGICA PARA A FORMA DE PAGAMENTO "PAGAMENTO INSTANT NEO" (SPINPAY)
-setInterval(function () {
-	if (0 === $("#banner-spin").length) {
-		const n = '<img id="banner-spin" src="https://spinp.vteximg.com.br/arquivos/spinpay_vtex_default6.png"/>';
-		0 !== $(".box-payment-spinpay").length && $(".box-payment-spinpay").html(n), 0 !== $(".SpinPayPaymentGroup").length && $(".SpinPayPaymentGroup").html(n), $("#payment-group-SpinPayPaymentGroup").children().css({
-			"background-image": "url('https://spinp.vteximg.com.br/arquivos/spinpay_vtex_icon2.png'",
-			"background-size": "40px 25px"
-		}), $("#payment-group-SpinPayPaymentGroup").children().html("Pagamento Instantâneo")
-	}
-}, 100);
-// FIM LÓGICA "PAGAMENTO INSTANT NEO"
-
-
-
 var $doc = $(document);
 var $win = $(window);
 
@@ -47,10 +30,16 @@ var swarovskiCheckout = {
 		} else {
 			$('body').addClass('stepcheckout');
 		}
-	}
+	},
+
+	linkLogout: function () {
+		if ($('.client-profile-email .link-logout').length && !$('.client-profile-email .link-logout').hasClass('link-ok')) {
+			$('.client-profile-email .link-logout').addClass('link-ok');
+			var link = $('.client-profile-email .link-logout').attr('href');
+			$('.client-profile-email .link-logout').attr('href', link + vtexjs.checkout.orderForm.orderFormId)
+		}
+	},
 }
-
-
 
 $doc.ready(function () {
 	swarovskiCheckout.init();
@@ -64,7 +53,92 @@ $doc.ajaxStop(function () {
 });
 
 
+$win.on('hashchange', function () {
+	swarovskiCheckout.linkLogout();
 
+	var pageHref = document.location.href;
+	if (pageHref.indexOf("cart") < 0) {
+		console.log('cart')
+	} else {
+
+
+		//agreement
+		$("#cart-to-orderform").css({
+			pointerEvents: "none",
+			opacity: "0.5",
+		});
+		$(".btn-place-order-wrapper").css("cursor", "notAllowed");
+
+		var aHtml = '<div class="agreementContainer">';
+		aHtml +=
+			' <div class="agreementCheck"><input type="checkbox" id="cartAgreement"></div>';
+		aHtml +=
+			' <div class="agreementText">He leído y acepto los <a target="_blank"  href="/terminos-y-condiciones">términos y condiciones</a>';
+		aHtml += "</div>";
+
+
+
+		if ($(".agreementContainer").length <= 0) {
+			$(".btn-place-order-wrapper").after(aHtml);
+
+			$("#cartAgreement").click(function () {
+				if ($("#cartAgreement").attr("checked")) {
+					$("#cart-to-orderform").css({
+						pointerEvents: "all",
+						opacity: "1",
+					});
+					$(".btn-place-order-wrapper").css("cursor", "default");
+				} else {
+					$("#cart-to-orderform").css({
+						pointerEvents: "none",
+						opacity: "0.5",
+					});
+					$(".btn-place-order-wrapper").css("cursor", "notAllowed");
+				}
+			});
+		}
+	}
+})
+
+
+function decimals() {
+	$(".total-selling-price").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".monetary").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".new-product-price").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".old-product-price").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".sla-value").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".sight").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".description .price.pull-right").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".shipping-option-item-value").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+	
+};
+
+setInterval(function () {
+	decimals();
+}, 600);
 
 /***************************************************** */
 /****************** CHECKOUT ANTIGO ****************** */
@@ -184,49 +258,6 @@ function stopTimer() {
 	console.log("MP-deviceId : " + document.getElementById('deviceId').value)
 }
 window.onload = startTimer;
-
-function decimals() {
-	$(".total-selling-price").each(function (i, e) {
-		$(e).html($(e).html().replace(".00", ""));
-	});
-
-	$(".monetary").each(function (i, e) {
-		$(e).html($(e).html().replace(".00", ""));
-	});
-
-	$(".new-product-price").each(function (i, e) {
-		$(e).html($(e).html().replace(".00", ""));
-	});
-
-	$(".old-product-price").each(function (i, e) {
-		$(e).html($(e).html().replace(".00", ""));
-	});
-
-	$(".sla-value").each(function (i, e) {
-		$(e).html($(e).html().replace(".00", ""));
-	});
-
-	$(".sight").each(function (i, e) {
-		$(e).html($(e).html().replace(".00", ""));
-	});
-
-	$(".description .price.pull-right").each(function (i, e) {
-		$(e).html($(e).html().replace(".00", ""));
-	});
-
-	$(".shipping-option-item-value").each(function (i, e) {
-		$(e).html($(e).html().replace(".00", ""));
-	});
-	$(".product-name span").each(function (i, e) {
-		$(e).html($(e).html().replace("Embalagem para presente", "Con embalaje de regalo"));
-	});
-	//document.querySelector('#payment-group-creditCardPaymentGroup > span').innerText = 'Tarjeta de crédito o débito'
-	document.querySelector('#payment-group-bankInvoicePaymentGroup > span').innerText = 'Pago en efectivo'
-};
-
-setInterval(function () {
-	decimals();
-}, 600);
 
 $(document).ajaxComplete(function () {
 
@@ -472,7 +503,7 @@ const funcsBirthDate = {
 
 			// placeholder="dd-mm-yyyy"
 			$('.client-email').after(`
-			<p class="client-birth input pull-left text required mask" style="margin-left: 4%;">
+			<p class="client-birth input pull-left text required mask">
 				<label for="client-birthDate">Fecha de nacimiento</label>
 				<input
 					type="date"
