@@ -450,10 +450,28 @@ header {
                 strong {
                     font-weight: 600 !important;
                 }
-                .preco-a-vista, .economia-de {
+                .preco-a-vista, .economia-de, .valor-dividido {
                     display: none !important;
                 }
-                .valor-por.atv {
+
+                .valor-de{
+                    font-size: 0;
+                    .percentage{
+                        font-size: 14px;
+                        font-weight: 400 !important;
+                        color: $red-dark;
+                        display: inline-block;
+                        margin-right: 5px;
+                    }
+
+                    strong {
+                        font-size: 14px;
+                        font-weight: 400 !important;
+                        color: $red-dark;
+                        text-decoration: line-through;
+                    }
+                }
+                .valor-por {
                     font-size: 0;
                     strong {
                         font-size: 18px;
@@ -483,6 +501,15 @@ header {
                 color: $branco;
                 text-decoration: none;
                 text-align: center;
+            }
+        }
+        &--info-frete{
+            @include propVw("margin-top", 25);
+            strong{
+                text-align: center;
+                @include propVw("max-width", 255);
+                margin: 0 auto;
+                display: block;
             }
         }
         &--descricao {

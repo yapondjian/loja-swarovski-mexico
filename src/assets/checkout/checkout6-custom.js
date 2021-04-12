@@ -1,241 +1,334 @@
-// NÃO REMOVER ESSE SCRIPT
-// LÓGICA PARA A FORMA DE PAGAMENTO "PAGAMENTO INSTANT NEO" (SPINPAY)
-setInterval(function(){if(0===$("#banner-spin").length){const n='<img id="banner-spin" src="https://spinp.vteximg.com.br/arquivos/spinpay_vtex_default6.png"/>';0!==$(".box-payment-spinpay").length&&$(".box-payment-spinpay").html(n),0!==$(".SpinPayPaymentGroup").length&&$(".SpinPayPaymentGroup").html(n),$("#payment-group-SpinPayPaymentGroup").children().css({"background-image":"url('https://spinp.vteximg.com.br/arquivos/spinpay_vtex_icon2.png'","background-size":"40px 25px"}),$("#payment-group-SpinPayPaymentGroup").children().html("Pagamento Instantâneo")}},100);
-// FIM LÓGICA "PAGAMENTO INSTANT NEO"
-
-
-
 var $doc = $(document);
 var $win = $(window);
 
 var swarovskiCheckout = {
 
-  init: function () {
-    this.config();
-		this.start();
-		this.events();   
-  },
+	init: function () {},
 
-  removeSteps: function () {
-    $("body").removeClass(function (index, css) {
-      return (css.match(/\bstep\S+/g) || []).join(' ');
-    });
-  },
-
-  hashChange: function () {
-    window.addEventListener('hashchange', function () {
-      swarovskiCheckout.removeSteps();
-      swarovskiCheckout.headerSteps();
-    }, false);
-  },
-
-  headerSteps: function () {
-    if (location.hash == "#/cart") {
-      $('body').addClass('stepcart');
-    } else if (location.hash == "#/email") {
-      $('body').addClass('stepemail');
-    } else if (location.hash == "#/profile") {
-      $('body').addClass('stepprofile');
-    } else if (location.hash == "#/shipping" || location.hash == "#/payment") {
-      $('body').addClass('stepayment');
-    } else {
-      $('body').addClass('stepcheckout');
-    }
-  },
-
-  config: function () {
-		this.itens = [];
-		this.MaxItem = 0;
-	},
-
-	start: function () {
-		this.generateList();
-		this.sortItens(this.itens);
-		this.replaceList();
-		this.mathMaxItem(this.itens);
-	},
-
-	addAttrTag: function (elm, attr, val) {
-		elm.attr(attr, val);
-	},
-
-	generateAtrrs: function () {
-		var _this = this,
-			val = 0;
-
-		$('.shipping-sla-selector')
-			.eq(0)
-			.find('.shipping-sla-options li a span')
-			.each(function () {
-				/*var val = parseFloat($(this).text().split('R$')[1].split('-')[0].replace(',','.'));*/
-				var val = $(this).text().split('AtÃ©');
-				var val01 = val[val.length - 1].trim().split(' ')[0];
-
-				// _this.addAttrTag($(this).parent().parent(),'data-valueOrder', val01);
-				// _this.addAttrTag($(this),'data-valueOrder', val01);
-			});
-	},
-
-	organizeListShipping: function () {
-		var _this = this;
-	},
-
-	generateList: function () {
-		var _this = this;
-
-		$('.shipping-sla-selector')
-			.eq(0)
-			.find('.shipping-sla-options li a span')
-			.each(function () {
-				/*var val = parseFloat($(this).text().split('R$')[1].split('-')[0].replace(',','.'));*/
-				var val = $(this).text().split('AtÃ©');
-				var val01 = val[val.length - 1].trim().split(' ')[0];
-
-				_this.addAttrTag($(this).parent().parent(), 'data-valueOrder', val01);
-				_this.addAttrTag($(this), 'data-valueOrder', val01);
-				_this.itens.push(val01);
-			});
-	},
-
-	mathMaxItem: function (array) {
-		var _this = this;
-
-		this.MaxItem = Math.max.apply(null, array);
-	},
-
-	sortItens: function (array) {
-		var _this = this;
-		array.sort(function (a, b) {
-			return a - b;
+	removeSteps: function () {
+		$("body").removeClass(function (index, css) {
+			return (css.match(/\bstep\S+/g) || []).join(' ');
 		});
 	},
 
-	getMaxValue: function () {
-		var _this = this;
+	hashChange: function () {
+		window.addEventListener('hashchange', function () {
+			swarovskiCheckout.removeSteps();
+			swarovskiCheckout.headerSteps();
+		}, false);
 	},
 
-	replaceList: function (list) {
-		var _this = this;
-
-		for (var i = 0; i < _this.itens.length; i++) {
-			$('.shipping-sla-selector')
-				.eq(0)
-				.find('.shipping-sla-options')
-				.append(
-					$('.shipping-sla-selector')
-						.eq(0)
-						.find(
-							'.shipping-sla-options li[data-valueorder="' +
-							_this.itens[i] +
-							'"]'
-						)
-				);
+	headerSteps: function () {
+		if (location.hash == "#/cart") {
+			$('body').addClass('stepcart');
+		} else if (location.hash == "#/email") {
+			$('body').addClass('stepemail');
+		} else if (location.hash == "#/profile") {
+			$('body').addClass('stepprofile');
+		} else if (location.hash == "#/shipping" || location.hash == "#/payment") {
+			$('body').addClass('stepayment');
+		} else {
+			$('body').addClass('stepcheckout');
 		}
 	},
 
-	events: function () {
-		var _this = this;
-
-		_this.generateAtrrs();
-
-		//$('.shipping-sla-selector').eq(0).find('.shipping-sla-options li').eq(0).find('a').trigger('click');
-
-		var firstItem = $('.shipping-sla-selector')
-			.eq(0)
-			.find('.shipping-sla-options li')
-			.attr('data-valueorder');
-
-		if (parseFloat(_this.MaxItem) != parseFloat(firstItem)) {
-			//$('.shipping-sla-selector').eq(0).find('.shipping-sla-options li').eq(0).find('a').trigger('click');
+	linkLogout: function () {
+		if ($('.client-profile-email .link-logout').length && !$('.client-profile-email .link-logout').hasClass('link-ok')) {
+			$('.client-profile-email .link-logout').addClass('link-ok');
+			var link = $('.client-profile-email .link-logout').attr('href');
+			$('.client-profile-email .link-logout').attr('href', link + vtexjs.checkout.orderForm.orderFormId)
 		}
-		var count = 0;
-		$(window).on('orderFormUpdated.vtex', function () {
-			if (count === 1) {
-				//$('.shipping-sla-selector').eq(0).find('.shipping-sla-options li').eq(0).find('a').trigger('click');
-
-				count++;
-			}
-			_this.generateList();
-			_this.sortItens(_this.itens);
-			_this.replaceList();
-			_this.mathMaxItem(_this.itens);
-		});
-
-		$('#cart-shipping-calculate').live('click', function () {
-			var count = 0;
-			_this.generateList();
-			_this.sortItens(_this.itens);
-			_this.replaceList();
-			_this.mathMaxItem(_this.itens);
-
-			setTimeout(function () {
-				//$('.shipping-sla-selector').eq(0).find('.shipping-sla-options li').eq(0).find('a').trigger('click');
-			}, 500);
-		});
 	},
 }
 
-if (document.getElementById('ship-postal-code') != null){
-	let cep = setInterval(function () {
-		document
-			.getElementById('ship-postal-code')
-			.addEventListener('input', function () {
-				if (this.value.length == 8) {
-					vtexjs.checkout
-						.getAddressInformation({
-							postalCode: this.value,
-							country: 'BRA',
-						})
-						.done(function (result) {
-							if (result.street == '') {
-								setTimeout(function () {
-									if (!document.getElementById('erroCep')) {
-										document
-											.querySelector(
-												'p.ship-postal-code.required.input.text.mask'
-											)
-											.insertAdjacentHTML(
-												'beforeend',
-												'<span id="erroCep" style="color:red; display:none">CEP não localizado. Digite novamente ou preencha os campos abaixo.</span>'
-											);
-										document.getElementById('erroCep').style.display = 'block';
-									}
-								}, 5000);
-							} else {
-								setTimeout(function () {
-									if (!document.getElementById('erroCep')) {
-										document
-											.querySelector(
-												'p.ship-postal-code.required.input.text.mask'
-											)
-											.insertAdjacentHTML(
-												'beforeend',
-												'<span id="erroCep" style="color:red; display:none">CEP nÃ£o localizado. Digite novamente ou preencha os campos abaixo.</span>'
-											);
-										document.getElementById('erroCep').style.display = 'none';
-									}
-								}, 5000);
-							}
-						});
+$doc.ready(function () {
+	swarovskiCheckout.init();
+
+	var pageHref = document.location.href;
+	if (pageHref.indexOf("cart") < 0) {
+		console.log('cart')
+	} else {
+
+		//agreement
+		$("#cart-to-orderform").css({
+			pointerEvents: "none",
+			opacity: "0.5",
+		});
+		$(".btn-place-order-wrapper").css("cursor", "notAllowed");
+
+		var aHtml = '<div class="agreementContainer">';
+		aHtml +=
+			' <div class="agreementCheck"><input type="checkbox" id="cartAgreement"></div>';
+		aHtml +=
+			' <div class="agreementText">He leído y acepto los <a target="_blank"  href="/terminos-y-condiciones">términos y condiciones</a>';
+		aHtml += "</div>";
+
+		if ($(".agreementContainer").length <= 0) {
+			$(".btn-place-order-wrapper").after(aHtml);
+
+			$("#cartAgreement").click(function () {
+				if ($("#cartAgreement").attr("checked")) {
+					$("#cart-to-orderform").css({
+						pointerEvents: "all",
+						opacity: "1",
+					});
+					$(".btn-place-order-wrapper").css("cursor", "default");
 				} else {
-					document.getElementById('erroCep').style.display = 'none';
+					$("#cart-to-orderform").css({
+						pointerEvents: "none",
+						opacity: "0.5",
+					});
+					$(".btn-place-order-wrapper").css("cursor", "notAllowed");
 				}
 			});
-	}, 3000);
+		}
+	}
+
+});
+
+$doc.ajaxStop(function () {
+	swarovskiCheckout.hashChange();
+	swarovskiCheckout.headerSteps();
+	//$('.link-coupon-add').click();
+});
+
+
+$win.on('hashchange', function () {
+	swarovskiCheckout.linkLogout();
+
+	var pageHref = document.location.href;
+	if (pageHref.indexOf("cart") < 0) {
+		console.log('cart')
+	} else {
+
+		//agreement
+		$("#cart-to-orderform").css({
+			pointerEvents: "none",
+			opacity: "0.5",
+		});
+		$(".btn-place-order-wrapper").css("cursor", "notAllowed");
+
+		var aHtml = '<div class="agreementContainer">';
+		aHtml +=
+			' <div class="agreementCheck"><input type="checkbox" id="cartAgreement"></div>';
+		aHtml +=
+			' <div class="agreementText">He leído y acepto los <a target="_blank"  href="/terminos-y-condiciones">términos y condiciones</a>';
+		aHtml += "</div>";
+
+		if ($(".agreementContainer").length <= 0) {
+			$(".btn-place-order-wrapper").after(aHtml);
+
+			$("#cartAgreement").click(function () {
+				if ($("#cartAgreement").attr("checked")) {
+					$("#cart-to-orderform").css({
+						pointerEvents: "all",
+						opacity: "1",
+					});
+					$(".btn-place-order-wrapper").css("cursor", "default");
+				} else {
+					$("#cart-to-orderform").css({
+						pointerEvents: "none",
+						opacity: "0.5",
+					});
+					$(".btn-place-order-wrapper").css("cursor", "notAllowed");
+				}
+			});
+		}
+	}
+	
+})
+
+
+function decimals() {
+	$(".total-selling-price").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".monetary").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".new-product-price").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".old-product-price").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".sla-value").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".sight").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".description .price.pull-right").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+	$(".shipping-option-item-value").each(function (i, e) {
+		$(e).html($(e).html().replace(".00", ""));
+	});
+
+};
+
+setInterval(function () {
+	decimals();
+}, 600);
+
+/***************************************************** */
+/****************** CHECKOUT ANTIGO ****************** */
+/***************************************************** */
+var removeDone = function () {
+	var allDone = document.querySelectorAll('.checkout-progression__step--done');
+	if (allDone.length > 0) {
+		for (var i = 0; i < allDone.length; i++) {
+			document.querySelectorAll('.checkout-progression__step')[i]
+				.classList.remove('checkout-progression__step--done');
+		}
+	}
+};
+
+var getCurrentStep = function () {
+	var pageHref = document.location.href;
+
+	if (pageHref.indexOf('cart') < 0) {
+		document.querySelector('.checkout-progression').style.display = 'block';
+	} else {
+		document.querySelector('.checkout-progression').style.display = 'none';
+
+		//agreement
+		$('#cart-to-orderform').css({
+			pointerEvents: 'none',
+			opacity: '0.5'
+		})
+		$('.btn-place-order-wrapper').css('cursor', 'notAllowed');
+
+		var aHtml = '<div class="agreementContainer">';
+		aHtml += ' <div class="agreementCheck"><input type="checkbox" id="cartAgreement"></div>';
+		aHtml += ' <div class="agreementText">He leído y acepto los <a target="_blank"  href="/institucional/terminos-y-condiciones">términos y condiciones</a> y la <a target="_blank" href="/institucional/privacidad">política de privacidad</a></div>';
+		aHtml += '</div>';
+		//  aHtml += '<div class="text-desc" style="text-align: right;"><br>Obtén un 5% de descuento adicional pagando con Tarjeta de crédito, <br>débito o Paypal</div>';
+
+		if ($('.agreementContainer').length <= 0) {
+			$('.btn-place-order-wrapper').after(aHtml);
+			$('#cartAgreement').click(function () {
+				if ($('#cartAgreement').attr('checked')) {
+					$('#cart-to-orderform').css({
+						pointerEvents: 'all',
+						opacity: '1'
+					})
+					$('.btn-place-order-wrapper').css('cursor', 'default');
+				} else {
+					$('#cart-to-orderform').css({
+						pointerEvents: 'none',
+						opacity: '0.5'
+					})
+					$('.btn-place-order-wrapper').css('cursor', 'notAllowed');
+				}
+			});
+		}
+	}
+
+	if (pageHref.indexOf('profile') >= 0) {
+
+		if (document.querySelectorAll('.checkout-progression__step--current').length > 0) {
+			document.querySelector('.checkout-progression__step--current').classList.remove('checkout-progression__step--current');
+		}
+
+		document.querySelector('#checkout-step1')
+			.classList.add('checkout-progression__step--current');
+
+		removeDone();
+
+	} else if (pageHref.indexOf('shipping') >= 0) {
+
+		if (document.querySelectorAll('.checkout-progression__step--current').length > 0) {
+			document.querySelector('.checkout-progression__step--current').classList.remove('checkout-progression__step--current');
+		}
+
+		removeDone();
+
+		document.querySelector('#checkout-step2')
+			.classList.add('checkout-progression__step--current');
+
+		document.querySelector('#checkout-step1')
+			.classList.add('checkout-progression__step--done');
+
+
+	} else if (pageHref.indexOf('payment') >= 0) {
+
+		if (document.querySelectorAll('.checkout-progression__step--current').length > 0) {
+			document.querySelector('.checkout-progression__step--current').classList.remove('checkout-progression__step--current');
+		}
+
+		document.querySelector('#checkout-step3')
+			.classList.add('checkout-progression__step--current');
+
+		document.querySelector('#checkout-step1')
+			.classList.add('checkout-progression__step--done');
+
+		document.querySelector('#checkout-step2')
+			.classList.add('checkout-progression__step--done');
+	}
+};
+
+document.addEventListener('DOMContentLoaded', (e) => {
+	getCurrentStep();
+})
+
+window.addEventListener('hashchange', (e) => {
+	getCurrentStep();
+})
+
+
+$('body').append('<form><input type="hidden" id="deviceId" name="deviceId" /></form>');
+$.getScript("https://secure.mlstatic.com/org-img/checkout/custom/0.6/threat_metrix.js", function () {});
+
+function startTimer() {
+	setTimeout(stopTimer, 2000);
 }
+
+function stopTimer() {
+	window.vtex.deviceFingerprint = document.getElementById('deviceId').value;
+	console.log("MP-deviceId : " + document.getElementById('deviceId').value)
+}
+window.onload = startTimer;
+
+$(document).ajaxComplete(function () {
+
+})
+
+window.addEventListener('hashchange', (e) => {
+
+	var pageHref = document.location.href;
+
+	if (pageHref.indexOf('shipping') >= 0 || pageHref.indexOf('profile') >= 0) {
+		$('.btn-go-to-payment').text('REALIZAR PAGO')
+	}
+})
 
 $('body').on('click', '.postal-code-value', function () {
 	if ($('.postal-code-value').text().indexOf('*') >= 0) {
-		vtexid.start();
+		vtexid.start()
 	}
-});
+})
+
 //checkout v6
 
 $('body').on('click', '.srp-address-title', function () {
 	if ($('.srp-address-title').text().indexOf('*') >= 0) {
-		vtexid.start();
+		vtexid.start()
 	}
+})
+
+
+$(document).ajaxStop(function () {
+	//$('.link-coupon-add').click();
 });
+
 
 const _headers = {
 	Accept: 'application/vnd.vtex.ds.v10+json',
@@ -243,48 +336,6 @@ const _headers = {
 };
 
 console.log('checkout working');
-
-$doc.ready(function () {
-  swarovskiCheckout.init();
-
-  hash = window.location.hash;
-
-	if (hash == '#/shipping') {
-		orderShipping.init();
-	}
-
-	if (hash == '#/cart') {
-		swarovskiCheckout.init();
-	}
-});
-
-$doc.ajaxStop(function () {
-  swarovskiCheckout.hashChange();
-  swarovskiCheckout.headerSteps();
-  //$('.link-coupon-add').click();
-});
-
-$win.on('hashchange', function () {
-	hash = window.location.hash;
-
-	if (hash == '#/shipping') {
-		setTimeout(function () {
-			orderShipping.init();
-		}, 100);
-	}
-
-	if (hash == '#/cart') {
-		swarovskiCheckout.init();
-	}
-});
-
-$win.on('orderFormUpdated.vtex', function (evt, orderForm) {
-});
-
-
-/*******************************************/
-/********** DATA DE NASCIMENTO *************/
-/*******************************************/
 
 const funcsBirthDate = {
 	init: function init() {
@@ -331,8 +382,7 @@ const funcsBirthDate = {
 
 			$.ajax({
 				headers: _headers,
-				url:
-					'/api/dataentities/CL/search?email=' +
+				url: '/api/dataentities/CL/search?email=' +
 					_email +
 					'&_fields=id,birthdayDate',
 				success: function success(user) {
@@ -344,9 +394,9 @@ const funcsBirthDate = {
 
 						var _date =
 							user[0].birthdayDate !== null &&
-								user[0].birthdayDate !== undefined
-								? user[0].birthdayDate.split('T')[0]
-								: $('.box-step #client-birthDate').val();
+							user[0].birthdayDate !== undefined ?
+							user[0].birthdayDate.split('T')[0] :
+							$('.box-step #client-birthDate').val();
 
 						funcsBirthDate.addFieldBirthDate(_date, _user_id);
 						console.log('Email está cadastrado');
@@ -355,9 +405,9 @@ const funcsBirthDate = {
 							//NÃO POSSUI DATA DE NASCIMENTO
 							//FORÇA USUÁRIO PREENCHER DATA DE NASCIMENTO
 							if (option === 1) {
-								window.location.hash !== '#/profile'
-									? $('.link-box-edit.btn.btn-small').click()
-									: null;
+								window.location.hash !== '#/profile' ?
+									$('.link-box-edit.btn.btn-small').click() :
+									null;
 
 								var interval = setInterval(function () {
 									var userData = vtexjs.checkout.orderForm.clientProfileData;
@@ -374,18 +424,18 @@ const funcsBirthDate = {
 									}
 								}, 1000);
 							} else if (option === 2) {
-								window.location.hash !== '#/profile'
-									? (window.location.hash = '#/profile')
-									: null;
+								window.location.hash !== '#/profile' ?
+									(window.location.hash = '#/profile') :
+									null;
 							}
 						}
 						funcsBirthDate.actionToSaveOrCreate();
 					} else {
 						//EMAIL NÃO CADASTRADO
 						funcsBirthDate.addFieldBirthDate('');
-						window.location.hash !== '#/profile'
-							? (window.location.hash = '#/profile')
-							: null;
+						window.location.hash !== '#/profile' ?
+							(window.location.hash = '#/profile') :
+							null;
 
 						funcsBirthDate.actionToSaveOrCreate();
 					}
@@ -481,7 +531,9 @@ const funcsBirthDate = {
 		}
 	},
 	addFieldBirthDate: function addFieldBirthDate(_date, _user_id) {
-		console.log({ _date });
+		console.log({
+			_date
+		});
 
 		if ($('.client-birth').length == 0 && window.location.hash == '#/profile') {
 			const emailInput = $('.client-email');
@@ -489,22 +541,22 @@ const funcsBirthDate = {
 
 			// placeholder="dd-mm-yyyy"
 			$('.client-email').after(`
-		  <p class="client-birth input pull-left text required mask">
-			<label for="client-birthDate">Data de nascimento</label>
-			<input
-			  type="date"
-			  id="client-birthDate"
-			  class="input-small"
-			  value="${_date}"
-			  data-id="${_user_id}"
-			/>
-		  </p>
+			<p class="client-birth input pull-left text required mask">
+				<label for="client-birthDate">Fecha de nacimiento</label>
+				<input
+					type="date"
+					id="client-birthDate"
+					class="input-small"
+					value="${_date}"
+					data-id="${_user_id}"
+				/>
+			</p>
 		`);
 		}
 	},
 };
 
-$win.on('hashchange', function () {
+$(window).on('hashchange', function () {
 	if (window.location.hash === '#/profile') {
 		var inputFirstName = $('#client-first-name');
 		var inputLastName = $('#client-last-name');
@@ -523,109 +575,18 @@ $win.on('hashchange', function () {
 	setTimeout(function () {
 		window.location.hash !== '#/cart' &&
 			window.location.hash !== '#/email' &&
-			window.location.hash !== ''
-			? funcsBirthDate.init()
-			: null;
+			window.location.hash !== '' ?
+			funcsBirthDate.init() :
+			null;
 	}, 1200);
 });
 
-$doc.ready(function () {
+$(document).ready(function () {
 	setTimeout(function () {
 		window.location.hash !== '#/cart' &&
 			window.location.hash !== '#/email' &&
-			window.location.hash !== ''
-			? funcsBirthDate.init()
-			: null;
+			window.location.hash !== '' ?
+			funcsBirthDate.init() :
+			null;
 	}, 1200);
 });
-
-
-
-/*******************************************/
-/*************** RENDER MODAL **************/
-/*******************************************/
-
-$(() => checkIfVtexLoaded());
-
-function checkIfVtexLoaded() {
-	setTimeout(() => {
-		if (vtexjs) {
-			return getPromotionData();
-		} else checkIfVtexLoaded();
-	}, 100);
-}
-
-const getPromotionData = () =>
-	$.ajax({
-		url:
-			'/api/dataentities/PR/search?promotion_id=1&_fields=active,productName,limitValue,firstPhrase',
-		headers: {
-			Accept: 'application/vnd.vtex.ds.v10+json',
-			'Content-Type': 'application/json',
-		},
-		success: function (res) {
-			if(res.length){
-				const promotion = res[0];
-
-				if (promotion.active) return renderPopup(promotion);
-			}
-		},
-		error: function (e) {
-			console.log('error getting popup info', e);
-		},
-	});
-
-function renderPopup(promotion) {
-	let { productName, limitValue, firstPhrase } = promotion;
-
-	if (!firstPhrase) firstPhrase = 'PARA GANHAR UM';
-
-	const remainingValue = vtexjs.checkout.orderForm.items.reduce(
-		(acc, { price }) => {
-			const fixPrice = (price) => {
-				const priceString = price.toString();
-				const priceArray = priceString.split('');
-
-				// assuming it's ALWAYS 2 numbers after comma
-				const twoLastDigits = priceArray.splice(priceString.length - 2);
-				priceArray.push('.');
-
-				const fixedPriceArray = priceArray.concat(twoLastDigits);
-
-				return Number(fixedPriceArray.join(''));
-			};
-
-			return acc + fixPrice(price);
-		},
-		0
-	);
-
-	const value = (limitValue - remainingValue).toFixed(2).replace('.', ',');
-
-	const currentCartValue = Number(value.replace(',', '.'));
-
-	$('.cart').append(`
-	<div class="promotion-box">
-	  <div class="promotion-box__gift">
-	  <img src="/arquivos/popup-promotion-gift.svg" alt="ícone de um presente" />
-	  </div>
-  
-	  <div class="promotion-box__content">
-		<p class="promotion-box__content__description">FALTAM</p>
-		<span class="promotion-box__content__price">R$ ${value}</span>
-		<p class="promotion-box__content__description">${firstPhrase.toUpperCase()}</p>
-  
-		<span class="promotion-box__content__reward">
-		${productName}
-		</span>
-	  </div>
-  
-	  <a href="/">
-		<button>CONTINUAR COMPRANDO</button>
-	  </a>
-	</div>
-	`);
-
-	// if user won the promotion gift
-	if (currentCartValue <= 0) return $('.promotion-box').hide();
-}

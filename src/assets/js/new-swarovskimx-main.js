@@ -40,6 +40,7 @@ var newSwarovskiMain = {
           .split(",")[0] + "%";
         $(this).html(_preco);
         $(this).addClass("alter");
+        $(this).show();
       });
   },
   footerCarousel: function () {
@@ -352,7 +353,7 @@ let newSwarovskiLogin = {
       type: "GET",
       success: function (user) {
         if (user.IsUserDefined == true) {
-          $('.sy-header__account-login span, .sy-header__account-login span').text('Minha Conta')
+          $('.sy-header__account-login span, .sy-header__account-login span').text('Mi Cuenta')
         }
       }
     });

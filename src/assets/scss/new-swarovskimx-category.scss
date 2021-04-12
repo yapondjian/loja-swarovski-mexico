@@ -82,6 +82,9 @@ header {
                             &:after {
                                 content: "";
                             }
+                            strong {
+                                display: flex;
+                            }
                         }
                         &:first-child {
                             a {

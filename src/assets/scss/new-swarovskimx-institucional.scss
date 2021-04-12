@@ -179,12 +179,10 @@
             @include propVw('font-size', 14);
             @include propVw('line-height', 22);
             @include propVw('margin-bottom', 10);
-            @include propVw('max-width', 750);
             width: 100%;
             // cursor: pointer;
 
             @include mobile {
-                @include propVw('max-width', 300);
                 @include propVw('font-size', 14);
                 @include propVw('line-height', 18);
                 padding-right: 15px;
