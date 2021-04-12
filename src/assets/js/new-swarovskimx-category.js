@@ -10,7 +10,7 @@ var newSwarovskiCategory = {
     this.menuClone();
     this.filterFadeInFadeOut();
     this.removeHelper();
-    this.colors();
+    //this.colors();
   },
   colors: function () {
     $('.prateleira-categoria.vitrine .prateleira-categoria--box-produto').each(function () {

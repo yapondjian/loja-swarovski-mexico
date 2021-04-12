@@ -40,6 +40,7 @@ var newSwarovskiMain = {
           .split(",")[0] + "%";
         $(this).html(_preco);
         $(this).addClass("alter");
+        $(this).show();
       });
   },
   footerCarousel: function () {
