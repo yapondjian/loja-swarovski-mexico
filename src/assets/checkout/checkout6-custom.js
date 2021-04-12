@@ -44,23 +44,10 @@ var swarovskiCheckout = {
 $doc.ready(function () {
 	swarovskiCheckout.init();
 
-});
-
-$doc.ajaxStop(function () {
-	swarovskiCheckout.hashChange();
-	swarovskiCheckout.headerSteps();
-	//$('.link-coupon-add').click();
-});
-
-
-$win.on('hashchange', function () {
-	swarovskiCheckout.linkLogout();
-
 	var pageHref = document.location.href;
 	if (pageHref.indexOf("cart") < 0) {
 		console.log('cart')
 	} else {
-
 
 		//agreement
 		$("#cart-to-orderform").css({
@@ -75,8 +62,6 @@ $win.on('hashchange', function () {
 		aHtml +=
 			' <div class="agreementText">He leído y acepto los <a target="_blank"  href="/terminos-y-condiciones">términos y condiciones</a>';
 		aHtml += "</div>";
-
-
 
 		if ($(".agreementContainer").length <= 0) {
 			$(".btn-place-order-wrapper").after(aHtml);
@@ -98,6 +83,59 @@ $win.on('hashchange', function () {
 			});
 		}
 	}
+
+});
+
+$doc.ajaxStop(function () {
+	swarovskiCheckout.hashChange();
+	swarovskiCheckout.headerSteps();
+	//$('.link-coupon-add').click();
+});
+
+
+$win.on('hashchange', function () {
+	swarovskiCheckout.linkLogout();
+
+	var pageHref = document.location.href;
+	if (pageHref.indexOf("cart") < 0) {
+		console.log('cart')
+	} else {
+
+		//agreement
+		$("#cart-to-orderform").css({
+			pointerEvents: "none",
+			opacity: "0.5",
+		});
+		$(".btn-place-order-wrapper").css("cursor", "notAllowed");
+
+		var aHtml = '<div class="agreementContainer">';
+		aHtml +=
+			' <div class="agreementCheck"><input type="checkbox" id="cartAgreement"></div>';
+		aHtml +=
+			' <div class="agreementText">He leído y acepto los <a target="_blank"  href="/terminos-y-condiciones">términos y condiciones</a>';
+		aHtml += "</div>";
+
+		if ($(".agreementContainer").length <= 0) {
+			$(".btn-place-order-wrapper").after(aHtml);
+
+			$("#cartAgreement").click(function () {
+				if ($("#cartAgreement").attr("checked")) {
+					$("#cart-to-orderform").css({
+						pointerEvents: "all",
+						opacity: "1",
+					});
+					$(".btn-place-order-wrapper").css("cursor", "default");
+				} else {
+					$("#cart-to-orderform").css({
+						pointerEvents: "none",
+						opacity: "0.5",
+					});
+					$(".btn-place-order-wrapper").css("cursor", "notAllowed");
+				}
+			});
+		}
+	}
+	
 })
 
 
@@ -133,7 +171,7 @@ function decimals() {
 	$(".shipping-option-item-value").each(function (i, e) {
 		$(e).html($(e).html().replace(".00", ""));
 	});
-	
+
 };
 
 setInterval(function () {
