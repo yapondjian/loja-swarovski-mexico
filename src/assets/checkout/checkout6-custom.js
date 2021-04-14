@@ -181,6 +181,8 @@ setInterval(function () {
 /***************************************************** */
 /****************** CHECKOUT ANTIGO ****************** */
 /***************************************************** */
+
+/*
 var removeDone = function () {
 	var allDone = document.querySelectorAll('.checkout-progression__step--done');
 	if (allDone.length > 0) {
@@ -590,3 +592,6 @@ $(document).ready(function () {
 			null;
 	}, 1200);
 });
+
+
+*/

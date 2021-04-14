@@ -10,15 +10,6 @@
     font-family: 'Noto Sans', sans-serif;
 }
 
-[data-i18n="cart.unavailableForOtherReason"] {
-    font-size: 0;
-}
-
-[data-i18n="cart.unavailableForOtherReason"]:after {
-    content: 'O produto encontra-se indisponível';
-    font-size: 13px;
-}
-
 body {
     background: #F0EEE4;
 }
@@ -254,7 +245,7 @@ body {
 }
 
 .container.container-main.container-cart #orderform-title::before {
-    content: 'Identificação';
+    content: 'Identificación';
     display: inline-block;
     font-size: 24px;
     vertical-align: top;
@@ -263,7 +254,7 @@ body {
 }
 
 .container.container-main.container-order-form #orderform-title::before {
-    content: 'Identificação';
+    content: 'Identificación';
     display: inline-block;
     font-size: 20px;
     vertical-align: top;
@@ -440,15 +431,13 @@ tr.product-item.unavailable.lookatme .quantity-price {
 }
 
 .empty-cart-title {
-    font-size: 0;
-}
-
-
-.empty-cart-title:after {
     color: #000;
     font-size: 26px;
     font-weight: 600;
-    content: 'Sua sacola está vazia';
+}
+
+.empty-cart-message p[data-i18n="cart.emptyMessage"]{
+    display: none;
 }
 
 .emptyCart .cart-template-holder {
@@ -1131,18 +1120,6 @@ body.body-cart .checkout-container .cart-template .checkout-container .cart-link
 }
 
 
-
-#cart-title::before {
-    content: 'Minha sacola';
-    color: #000;
-    font-weight: 600;
-    font-size: 20px;
-    /* margin-bottom: 10px; */
-    line-height: 20px;
-    /* float: left; */
-    display: inline-block;
-}
-
 .client-pre-email {
     border-top: 1px solid #D2D2D7;
 }
@@ -1259,6 +1236,10 @@ span.accordion-toggle.accordion-toggle-active i {
     font-weight: 600 !important;
 }
 
+.client-pre-email h3 small{
+    display: none !important;
+}
+
 .client-pre-email .emailInfo .icon-ok,
 .client-pre-email .emailInfo h3 {
     color: #000;
@@ -1345,6 +1326,7 @@ p.client-document input,
     color: #000;
     font-size: 14px !important;
     margin: 10px 0;
+    display: none;
 }
 
 .box-client-info-pj .links {
@@ -2510,7 +2492,7 @@ button#btn-identified-user-button {
 }
 
 .step .text label[for="ship-receiverName"]:before {
-    content: 'Nome do Destinatário';
+    content: 'Nombre del Destinatário';
     font-size: 14px;
 }
 
