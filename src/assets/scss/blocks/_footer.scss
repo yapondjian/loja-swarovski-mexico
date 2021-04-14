@@ -18,6 +18,12 @@
             align-items: flex-start;
             li {
                 list-style: none;
+
+                a{
+                    @extend %reset-link;
+                    color: $swan_black;
+                }
+                
                 div {
                     display: flex;
                     justify-content: flex-start;
