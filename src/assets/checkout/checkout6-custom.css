@@ -3792,12 +3792,19 @@ a.add-service.btn.btn-mini::after {
 }
 
 .add-service-container .add-service::before {
-    content: 'Bolsa de Regalo';
+    content: 'Incluir bolsa de Regalo';
     font-size: 11px;
     text-decoration: none;
 }
 
+.service-item .product-name span{
+    font-size: 0;
+}
 
+.service-item .product-name span::before {
+    content: 'Bolsa de Regalo';
+    font-size: 13px;
+}
 
 .bundle-item-name span{
     font-size: 0px;
