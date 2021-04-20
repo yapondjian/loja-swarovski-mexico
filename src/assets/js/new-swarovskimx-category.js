@@ -159,11 +159,11 @@ $win.load(function () {
   if ($('#ajaxBusy').length > 0) {
     $('#ajaxBusy').remove()
   }
-  newSwarovskiCategory.colors();
+  // newSwarovskiCategory.colors();
 });
 
-$win.on('hashchange', function (e) {
-  setTimeout(() => {
-    newSwarovskiCategory.colors()
-  }, 2000);
-});
+// $win.on('hashchange', function (e) {
+//   setTimeout(() => {
+//     newSwarovskiCategory.colors()
+//   }, 2000);
+// });

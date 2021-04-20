@@ -395,6 +395,9 @@ header {
                             }
                         }
                     }
+                    &.filtro-marca{
+                        display: none;
+                    }
                     &.filtro-color {
                         .opcoes {
                             ul {
