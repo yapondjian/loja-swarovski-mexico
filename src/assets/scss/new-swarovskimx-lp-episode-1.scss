@@ -1,0 +1,325 @@
+@import "config";
+
+.productEp {
+    &-banner--principal {
+        background: url("/arquivos/B2C_E1_P-REVEAL-LUCENT-NOTXT-HOR-NOVO_VID_GL_TT_LD_SS.png?v=1") center center no-repeat;
+        background-size: cover;
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;        
+        flex-direction: column;
+        @include desktop {
+            @include propVw("height", 815);
+            align-items: flex-start;
+        }
+        @include mobile {
+            height: 700px;
+            align-items: center;
+        }
+
+        > div {
+            position: relative;
+            @include desktop{
+                @include propVw("bottom", 180);
+                @include propVw("left", 150);
+            }
+
+            @include mobile{
+                @include propVw("bottom", 230);
+            }
+
+            h1 {
+                @include propVw("font-size", 50);
+                @include propVw("line-height", 49);
+                margin: 20px 0;
+                color: $branco;
+                font-family: "Noto Serif", serif;
+                text-align: left;
+
+                @include mobile {
+                    font-size: 36px;
+                    line-height: 50px;
+                    width: 300px;
+                    text-align: center;
+                }
+            }
+            h2 {
+                @include desktop {
+                    @include propVw("font-size", 50);
+                }
+                @include mobile {
+                    font-size: 36px;
+                    line-height: 50px;
+                    width: 300px;
+                    text-align: center;
+                }
+                color: $branco;
+                font-family: "Noto Serif", serif;
+            }
+            h3 {
+                color: $branco;
+                font-family: "Noto Sans";
+                @include desktop {
+                    @include propVw("font-size", 18);
+                    @include propVw("margin-bottom", 35);
+                }
+                @include mobile {
+                    height: 40px;
+                    font-size: 16px;
+                    line-height: 20px;
+                    width: 300px;
+                    margin: 10px 0 30px;
+                    text-align: center;
+                }
+            }
+
+            div{
+                display: flex;
+                width: 100%;
+                margin: 0 auto;
+
+                @include mobile {
+                    justify-content: center;
+                }
+                a {
+                    width: 100%;
+                    border: 1px $branco solid;
+                    font-family: "Noto Sans";
+                    color: $branco;
+                    text-align: center;
+                    text-decoration: none;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    @include desktop {
+                        @include propVw("font-size", 16);
+                        @include propVw("line-height", 32);
+                        @include propVw("height", 40);
+                        @include propVw("max-width", 230);
+                    }
+                    @include mobile {
+                        height: 40px;
+                        font-size: 16px;
+                        line-height: 38px;
+                    }
+                    &:first-child {
+                        color: $swan_black;
+                        background: $branco;
+                        @include mobile {
+                            margin: 0 0 10px 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &-headline {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        @include desktop {
+            @include propVw("padding-top", 60);
+            @include propVw("padding-bottom", 120);
+        }
+        @include mobile {
+            @include propVw("padding-top", 30);
+            @include propVw("padding-bottom", 40);
+        }
+        h2 {
+            @include desktop {
+                @include propVw("font-size", 28);
+            }
+            @include mobile {
+                font-size: 20px;
+                margin: 20px 0;
+            }
+            color: $swan_black;
+            font-family: "Noto Serif", serif;
+        }
+        p {
+            font-family: "Noto Sans";
+            color: $swan_black;
+            width: 100%;
+            text-align: center;
+            @include desktop {
+                @include propVw("margin-top", 10);
+                @include propVw("font-size", 22);
+                @include propVw("line-height", 29);
+                @include propVw("max-width", 730);
+            }
+            @include mobile {
+                font-size: 14px;
+                line-height: 22px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+    }
+    &-collections {
+        width: 100%;
+        @include desktop {
+            @include propVw("max-width", 1100);
+        }
+        margin: 0 auto;
+        &--box{
+            @include propVw("margin-bottom", 70);
+            @include propVw("margin-top", 70);
+            >h2 {
+                color: $swan_black;
+                font-family: "Noto Serif", serif;
+                text-align: center;
+                @include desktop {
+                    @include propVw("margin-bottom", 30);
+                    @include propVw("font-size", 36);
+                }
+                @include mobile {
+                    font-size: 20px;
+                    margin: 20px 0;
+                }
+            }
+            >p {
+                font-family: "Noto Sans";
+                color: $swan_black;
+                width: 100%;
+                text-align: center;
+                padding: 15px;
+                @include propVw("margin-bottom", 15);
+
+                @include desktop {
+                    @include propVw("margin-top", 40);
+                    @include propVw("font-size", 18);
+                    @include propVw("line-height", 24);
+                }
+
+                @include mobile {
+                    @include propVw("margin-top", 10);
+                    font-size: 14px;
+                    line-height: 22px;
+                }
+            }
+        }
+        &--content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+            @include desktop {
+                position: relative;
+            }
+            @include mobile {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            &.reverse {
+                flex-direction: row-reverse;
+                margin: 0 ;
+                @include desktop {
+                }
+                @include mobile {
+                    flex-direction: column;
+                    align-items: flex-end;
+                }
+                .productEp-collections--content--colecoes {
+                    @include desktop {
+                        @include propVw("bottom", -30);
+                        @include propVw("left", 0);
+                        right: auto;
+                    }
+                    @include mobile {
+                        text-align: left;
+                    }
+
+                    .prateleira--box-produto{
+                        position: relative;
+                        text-align: right
+                    }
+                }
+            }
+            &--img {
+                @include desktop {
+                    @include propVw("width", 820);
+                }
+                @include mobile {
+                    width: 90%;
+                }
+                img {
+                    @include desktop {
+                        @include propVw("width", 820);
+                    }
+                    @include mobile {
+                        width: 100%;
+                    }
+                    height: auto;
+                }
+            }
+            &--colecoes {
+                @include desktop {
+                    position: absolute;
+                    @include propVw("bottom", -30);
+                    @include propVw("right", 0);
+                }
+                @include mobile {
+                    width: 100%;
+                    margin-top: -40px;
+                    text-align: right;
+                }       
+                
+                .prateleira{
+                    background: #fff;
+                    padding-bottom: 0;
+                    &--box-produto{
+                        position: relative;
+                        top: -20px;
+                        @include mobile {
+                            top: -40px;
+                        } 
+
+                        img{
+                            width: 95%;
+                        }
+                    }
+                    &--sale-comprar a{
+                        width: 80%;
+                    }
+                }
+            }
+        }
+    }
+    &-prateleira{        
+        margin: 40px auto !important;
+        width: 100%;
+
+        .prateleira.vitrine {
+            background: #fff;
+        }
+        @include desktop {
+            @include propVw("max-width", 1100);
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        h2 {
+            display: none;
+
+            &.productEp-prateleira-titulo {
+                display: block;
+                text-align: center;
+                color: $swan_black;
+                font-family: $custom-font;
+                margin-bottom: 30px;
+
+                @include desktop {
+                    @include propVw("font-size", 36);
+                    @include propVw("margin-bottom", 20);
+                }
+
+                @include mobile {
+                    font-size: 20px;
+                    margin: 20px;
+                }               
+
+            }
+        }       
+    }
+}
