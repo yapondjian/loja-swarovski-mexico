@@ -120,7 +120,7 @@
         flex-direction: column;
         @include desktop {
             @include propVw("padding-top", 60);
-            @include propVw("padding-bottom", 120);
+            @include propVw("padding-bottom", 80);
         }
         @include mobile {
             @include propVw("padding-top", 30);
