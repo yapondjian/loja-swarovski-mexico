@@ -22,6 +22,26 @@ header {
     // align-items: center;
 }
 
+%cta-img{
+    @extend %reset-link;
+    color: $branco;
+    @include propVw("font-size", 13);
+    background: $swan_black;
+    border: 1px $swan_black solid;
+    width: 100%;
+    @include propVw("max-width", 270);
+    @include propVw("height", 40);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: absolute;
+    left: 0;
+    right: 0;
+    @include propVw("bottom", 25);
+    z-index: 1;
+}
+
 .produto {
     &-container {
         width: 100%;
@@ -788,6 +808,110 @@ header {
                 }
             }
         }
+    }
+    &-gifbanner {
+        width: 100%;
+        margin: 30px auto 70px;
+        @include desktop {
+            @include propVw("padding-top", 50);
+            @include propVw("padding-bottom", 50);
+            @include propVw("padding-right", 100);
+            @include propVw("padding-left", 100);
+        }
+
+        &--content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%; 
+
+            &--img {
+                @include desktop {
+                    @include propVw("width", 1100);
+                }
+
+                @include mobile {
+                    width: 100%;
+                    height: auto;
+                }
+
+                .box-banner{
+                    position: relative;
+                    img {
+                        width: 100%;
+                        height: auto;
+                    }
+
+                    .cta-img{
+                        @extend %reset-link;
+                        @extend %cta-img;                        
+                        
+                        @include mobile {
+                            font-size: 14px;
+                            margin: 0 auto;
+                            height: 35px;
+                            width: 100%;
+                            bottom: 20px;
+                        }
+
+                        &-white{
+                            @extend %cta-img;
+                            color: $swan_black;
+                            background:  $branco;
+
+                            @include mobile {
+                                font-size: 14px;
+                                margin: 0 auto;
+                                height: 35px;
+                                width: 100%;
+                                bottom: 20px;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &--txt {
+                width: 100%;
+                display: inline-block;
+                @include propVw("max-width", 1100);
+                margin: 15px auto;
+
+                h2 {
+                    color: $swan_black;
+                    font-family: "Noto Serif", serif;
+                    text-align: center;
+
+                    @include desktop {
+                        @include propVw("font-size", 25);
+                        @include propVw("margin-bottom", 20);
+                    }
+
+                    @include mobile {
+                        font-size: 24px;
+                        margin: 20px;
+                    }
+                }
+
+                p {
+                    color: $swan_black;
+                    font-family: "Noto Sans", serif;
+                    text-align: center;
+
+                    @include desktop {
+                        @include propVw("font-size", 12);
+                        @include propVw("margin-bottom", 15);
+                    }
+
+                    @include mobile {
+                        font-size: 12px;
+                        margin: 0 20px 20px;
+                    }
+                }
+              
+            }
+        }   
     }
 }
 
