@@ -165,7 +165,7 @@ var newSwarovskiProduct = {
       var copyShipping = data[0]["Envíos y devoluciones"][0];
       var copyCare = data[0]["Cuidados con los produtos"][0];
       var reference = data[0].items[0].referenceId[0].Value;
-      var copyEspc =  `<br /><br/>Referência: ${reference}<br /><br/>Cor: ${data[0].Color}<br /><br/>Material: ${data[0].Material}`;
+      var copyEspc =  `<br /><br/>Referencia: ${reference}<br /><br/>Color: ${data[0].Color}<br /><br/>Material: ${data[0].Material}`;
 
       $('.produto-description-shipping-frete').html(copyShipping);
       $('.produto-description-shipping-garantia').html(copyCare);
