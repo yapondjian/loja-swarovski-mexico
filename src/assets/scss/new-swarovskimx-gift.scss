@@ -1,0 +1,471 @@
+@import "config";
+
+.pre-order {
+    &-banner {
+        // background: url('/arquivos/B2C_ALWAYSON_VISUAL-GIFT-GUIDE-ROMANTIC-LANDSCAPE-EXT_SL_GL_TT_LD.jpg') center center no-repeat;
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: cover;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        @include desktop {
+            @include propVw("height", 650);
+            // @include propVw('padding-left', 50);
+        }
+        @include mobile {
+            // background: url('/arquivos/B2C_ALWAYSON_VISUAL-GIFT-GUIDE-ROMANTIC-LANDSCAPE-EXT_SL_GL_TT_MOB.jpg') center center no-repeat;
+            background-repeat: no-repeat;
+            background-position: center center;
+            height: 450px;
+            padding: 30px;
+            justify-content: flex-end;
+        }
+        h2 {
+            color: #fff;
+            @include desktop {
+                @include propVw("font-size", 42);
+            }
+            @include mobile {
+                font-size: 36px;
+                line-height: 50px;
+                width: 100%;
+                text-align: center;
+            }
+            font-family: "Noto Serif", serif;
+        }
+        h3 {
+            color: #fff;
+            @include desktop {
+                @include propVw("font-size", 18);
+                @include propVw("margin-bottom", 35);
+            }
+            @include mobile {
+                height: 40px;
+                font-size: 16px;
+                line-height: 20px;
+                margin: 10px 0 30px;
+                text-align: center;
+                width: 100%;
+            }
+            font-family: "Noto Sans";
+        }
+        p {
+            a {
+                color:#000;
+                background:#fff;
+                text-decoration: none;
+                display: block;
+                text-align: center;
+                @include desktop {
+                    @include propVw("font-size", 18);
+                    @include propVw("height", 50);
+                    @include propVw("line-height", 50);
+                    @include propVw("padding-left", 20);
+                    @include propVw("padding-right", 20);
+                }
+                @include mobile {
+                    height: 40px;
+                    font-size: 16px;
+                    line-height: 38px;
+                    margin: 10px 0 30px;
+                    text-align: center;
+                    width: 100%;
+                    padding: 0 15px;
+                }
+            }
+        }
+        div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            @include desktop {
+                @include propVw("max-width", 475);
+                @include propVw("margin-bottom", 140);
+            }
+            @include mobile {
+                flex-direction: column;
+                max-width: 230px;
+                margin: 0 auto;
+            }
+            a {
+                width: 100%;
+                border: 1px $branco solid;
+                font-family: "Noto Sans";
+                color: $branco;
+                text-align: center;
+                text-decoration: none;
+                @include desktop {
+                    @include propVw("font-size", 16);
+                    @include propVw("line-height", 38);
+                    @include propVw("height", 40);
+                    @include propVw("max-width", 230);
+                }
+                @include mobile {
+                    height: 40px;
+                    font-size: 16px;
+                    line-height: 38px;
+                }
+                &:first-child {
+                    color: $swan_black;
+                    background: $branco;
+                    @include mobile {
+                        margin: 0 0 10px 0;
+                    }
+                }
+            }
+        }
+    }
+    &-headline {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        @include desktop {
+            @include propVw("padding-top", 40);
+            @include propVw("padding-bottom", 45);
+        }
+        @include mobile {
+            padding: 40px 0 45px;
+        }
+        h2 {
+            @include desktop {
+                @include propVw("font-size", 28);
+            }
+            @include mobile {
+                font-size: 20px;
+                margin: 20px 0;
+            }
+            color: $swan_black;
+            font-family: "Noto Serif", serif;
+        }
+        p {
+            font-family: "Noto Sans";
+            color: $swan_black;
+            width: 100%;
+            text-align: center;
+            @include desktop {
+                @include propVw("font-size", 12);
+                @include propVw("line-height", 22);
+                @include propVw("max-width", 730);
+            }
+            @include mobile {
+                font-size: 12px;
+                line-height: 22px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+    }
+    &-prateleira {
+        margin: 70px auto 40px !important;
+
+        h2 {
+            display: none !important;
+        }
+
+        width: 100%;
+
+        @include desktop {
+            @include propVw("max-width", 1100);
+            margin-right: auto;
+            margin-left: auto;
+        }
+        &.custom {
+            h2 {
+                display: block;
+                width: 100%;
+                text-align: center;
+                @include desktop {
+                    @include propVw("font-size", 28);
+                }
+                @include mobile {
+                    font-size: 20px;
+                    margin: 20px 0;
+                }
+                color: $swan_black;
+                font-family: "Noto Serif", serif;
+            }
+        }
+    }
+    &-carousel-text {
+        > div {
+            width: 100%;
+            @include desktop {
+                @include propVw("max-width", 1100);
+                margin-right: auto;
+                margin-left: auto;
+                margin-bottom: 0;
+            }
+            @include mobile {
+                padding: 60px 0px 40px;
+            }
+            p {
+                text-align: center;
+                @include desktop {
+                    @include propVw("padding-top", 200);
+                    @include propVw("padding-bottom", 200);
+                }
+                @include mobile {
+                    padding: 0 30px;
+                }
+            }
+            .box-banner{
+                img{
+                    @include mobile{
+                        width: 100%;
+                        height: auto;
+                    }
+                }
+            }
+            .slick-dots {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                @include desktop {
+                    @include propVw("margin-bottom", 50);
+                }
+                @include mobile {
+                    margin: 40px 0;
+                }
+                li {
+                    list-style: none;
+                    margin: 0 3px;
+                    button {
+                        background: $swan_black;
+                        width: 14px;
+                        height: 14px;
+                        background: $swan_black;
+                        border: 1px $swan_black solid;
+                        border-radius: 50px;
+                        font-size: 0;
+                        padding: 0;
+                    }
+                    &.slick-active {
+                        button {
+                            background: $branco;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &-stories {
+        width: 100%;
+        @include desktop {
+            @include propVw("max-width", 1100);
+            @include propVw("margin-bottom", 80);
+            margin-right: auto;
+            margin-left: auto;
+            margin-bottom: 0;
+        }
+        h2 {
+            font-size: 50px;
+            color: $swan_black;
+            font-family: "Noto Serif", serif;
+            margin: 0 0 30px;
+            text-align: center;
+            @include desktop {
+                @include propVw("margin-bottom", 30);
+                @include propVw("font-size", 40);
+            }
+            @include mobile {
+                font-size: 20px;
+                margin: 20px 0;
+            }
+        }
+        &--content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            background: $branco;
+            @include mobile {
+                flex-direction: column;
+            }
+            &.reverse {
+                flex-direction: row-reverse;
+                @include mobile {
+                    flex-direction: column
+                }
+            }
+            &--img {
+                @include desktop {
+                    @include propVw("width", 680);
+                }
+                @include mobile {
+                    width: 100%;
+                    height: auto;
+                }
+                a {
+                    display: flex;                   
+
+                    img {
+                        height: 100%;
+                        @include desktop {
+                            @include propVw("width", 680);
+                        }
+                        @include mobile {
+                            width: 100%;
+                            height: 100%;
+                        }
+                    }
+                }
+            }
+            &--txt {    
+                width: 100%;
+                display: inline-block;
+                margin: 0 auto;
+                @include desktop {
+                    @include propVw("padding-left", 30);
+                    @include propVw("padding-right", 30);
+                }
+                h2 {
+                    color: $swan_black;
+                    font-family: "Noto Serif", serif;
+                    text-align: center;
+                    @include desktop {
+                        @include propVw("font-size", 25);
+                        @include propVw("margin-bottom", 35);
+                    }
+                    @include mobile {
+                        font-size: 24px;
+                        margin: 20px;
+                    }
+                }
+                p {
+                    color: $swan_black;
+                    font-family: "Noto Sans", serif;
+                    text-align: center;
+                    @include desktop {
+                        @include propVw("font-size", 12);
+                        @include propVw("margin-bottom", 65);
+                    }
+                    @include mobile {
+                        font-size: 12px;
+                        margin: 0 20px 20px;
+                    }
+                }
+                a {
+                    width: 100%;
+                    background: $swan_black;
+                    color: $branco;
+                    border: 1px $swan_black solid;
+                    text-decoration: none;
+                    display: block;
+                    text-align: center;
+                    margin: 0 auto;
+                    font-family: "Noto Sans", serif;
+                    @include desktop {
+                        @include propVw("font-size", 13);
+                        @include propVw("max-width", 270);
+                        @include propVw("height", 40);
+                        @include propVw("line-height", 36);
+                    }
+                    @include mobile {
+                        font-size: 16px;
+                        margin: 0 auto 20px;
+                        height: 40px;
+                        line-height: 36px;
+                        width: 90%;
+                    }
+                }
+            }
+        }
+    }
+    &-boxes {
+        width: 100%;
+        &--content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            @include desktop {
+                @include propVw("margin-top", 120);
+                @include propVw("max-width", 1100);
+                margin-right: auto;
+                margin-left: auto;
+                margin-bottom: 0;
+            }
+            @include mobile {
+                flex-direction: column;
+            }
+            &--img {
+                width: 48%;
+                background:#fff;
+                @include mobile {
+                    width: 100%;
+                    margin: 0 0 30px;
+                }
+                img {
+                    width: 100%;
+                    height: auto;
+                }
+            }
+            &--txt {    
+                width: 100%;
+                display: inline-block;
+                margin: 0 auto;
+                @include desktop {
+                    @include propVw("padding-left", 30);
+                    @include propVw("padding-right", 30);
+                }
+                h2 {
+                    color: $swan_black;
+                    font-family: "Noto Serif", serif;
+                    text-align: center;
+                    @include desktop {
+                        @include propVw("font-size", 25);
+                        @include propVw("margin-bottom", 35);
+                    }
+                    @include mobile {
+                        font-size: 24px;
+                        margin: 20px;
+                    }
+                }
+                p {
+                    color: $swan_black;
+                    font-family: "Noto Sans", serif;
+                    text-align: center;
+                    @include desktop {
+                        @include propVw("font-size", 12);
+                        @include propVw("margin-bottom", 65);
+                    }
+                    @include mobile {
+                        font-size: 12px;
+                        margin: 0 20px 20px;
+                    }
+                }
+                a {
+                    width: 100%;
+                    background: $swan_black;
+                    color: $branco;
+                    border: 1px $swan_black solid;
+                    text-decoration: none;
+                    display: block;
+                    text-align: center;
+                    margin: 0 auto;
+                    font-family: "Noto Sans", serif;
+                    @include desktop {
+                        @include propVw("font-size", 13);
+                        @include propVw("max-width", 270);
+                        @include propVw("height", 40);
+                        @include propVw("line-height", 36);
+                    }
+                    @include mobile {
+                        font-size: 16px;
+                        margin: 0 auto 20px;
+                        height: 40px;
+                        line-height: 36px;
+                        width: 90%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
