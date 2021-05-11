@@ -222,12 +222,7 @@
         align-items: center;
         flex-direction: column;
         padding: 0 15px;
-        @include propVw("margin-bottom", 75);
-
-        @include desktop {
-            @include propVw("padding-top", 30);
-            @include propVw("padding-bottom", 20);
-        }
+        @include propVw("padding-top", 70);
 
         h1 {
             @include propVw("font-size", 36);
@@ -253,21 +248,19 @@
         }
 
         p {
-            font-family: $main-font;
+            font-family: "Noto Sans";
             color: $swan_black;
             width: 100%;
             text-align: center;
-
             @include desktop {
                 @include propVw("margin-top", 10);
                 @include propVw("font-size", 20);
-                @include propVw("line-height", 22);
+                @include propVw("line-height", 24);
                 @include propVw("max-width", 730);
             }
-
             @include mobile {
                 font-size: 14px;
-                line-height: 18px;
+                line-height: 22px;
                 max-width: 400px;
                 margin: 0 auto;
             }
@@ -294,8 +287,6 @@
             align-items: center;
             width: 100%;
             
-
-
             &--img {
                 @include desktop {
                     @include propVw("width", 1100);
@@ -378,13 +369,14 @@
                     text-align: center;
 
                     @include desktop {
-                        @include propVw("font-size", 12);
-                        @include propVw("margin-bottom", 15);
+                        @include propVw("margin-top", 10);
+                        @include propVw("font-size", 20);
+                        @include propVw("line-height", 24);
                     }
-
                     @include mobile {
-                        font-size: 12px;
-                        margin: 0 20px 20px;
+                        font-size: 14px;
+                        line-height: 22px;
+                        margin: 0 15px 15px;
                     }
                 }
 
@@ -549,7 +541,7 @@
             align-items: center;
             width: 100%;
             background: $branco;
-            margin: 70px 0;
+            // margin: 70px 0;   /*margem removida por não ter placeholder*/
 
             @include mobile {
                 flex-direction: column-reverse;
@@ -659,7 +651,7 @@
     }
 
     &-prateleira {
-        margin: 100px auto !important;
+        margin: 100px auto 70px !important;
 
         h2 {
             display: none;

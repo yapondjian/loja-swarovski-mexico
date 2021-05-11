@@ -19,5 +19,5 @@ var newSwarovskiHome = {
 }
 
 $doc.ready(function () {
-    productEps.init();
+  productEp.init();
 })
