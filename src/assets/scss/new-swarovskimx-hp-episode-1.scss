@@ -509,6 +509,80 @@
 
     &-stories {
         width: 100%;
+        &.promotionalCampaign{
+            & .home-stories--content{
+                display: flex !important;
+                margin: 70px 0;
+            }
+
+            & .slick-arrow {
+                border: 0;
+                background: none;
+                font-size: 0;
+                position: absolute;
+                top: 45%;
+                z-index: 1;
+    
+                &.slick-prev {
+                    @include propVw('left', -60);
+    
+                    &:before {
+                        content: '';
+                        background-image: $arrow-right;
+                        background-repeat: no-repeat;
+                        background-size: 100%;
+                        @include propVw('width', 12);
+                        @include propVw('height', 20);
+                        transform: rotate(180deg);
+                        display: inline-block;
+                    }
+                }
+    
+                &.slick-next {
+                    @include propVw('right', -55);
+    
+                    &:before {
+                        content: '';
+                        background-image: $arrow-right;
+                        background-repeat: no-repeat;
+                        background-size: 100%;
+                        @include propVw('width', 12);
+                        @include propVw('height', 20);
+                        display: inline-block;
+                    }
+                }
+    
+            }
+    
+            & .slick-dots {
+                display: flex !important;
+                justify-content: center;
+                align-items: center;
+                position: absolute;
+                left: 0;
+                width: 100%;
+                bottom: 50px;
+    
+                li {
+                    @extend %reset-list;
+                    margin: 0 3px;
+    
+                    &.slick-active button {
+                        background: #fff;
+                    }
+    
+                    button {
+                        background: #000;
+                        width: 14px !important;
+                        height: 14px !important;
+                        background: #000;
+                        border: 1px #000 solid;
+                        border-radius: 50%;
+                        font-size: 0;
+                    }
+                }
+            }
+        }
 
         @include desktop {
             @include propVw("max-width", 1100);
@@ -648,6 +722,7 @@
                 }
             }
         }
+        
     }
 
     &-prateleira {
