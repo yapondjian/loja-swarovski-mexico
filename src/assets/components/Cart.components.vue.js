@@ -227,8 +227,8 @@ Vue.component("minicart-component", {
         return _this.cart.products.push({
           "sku": product.id,
           "image": product.imageUrl.replace("-80-80/", "-140-140/"),
-          "listPrice": _this.formatMoney(product.listPrice / 100, 2, ",", ".", "$").replace(".00", ""),
-          "price": _this.formatMoney(product.sellingPrice / 100, 2, ",", ".", "$").replace(".00", ""),
+          "listPrice": _this.formatMoney(product.listPrice / 100, 2, ".", ",", "$").replace(".00", ""),
+          "price": _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$").replace(".00", ""),
           "discount": (100 - (product.sellingPrice * 100) / product.listPrice).toFixed(0).toString(),
           "name": product.name,
           "quantity": product.quantity,
@@ -250,7 +250,7 @@ Vue.component("minicart-component", {
         }
 
         if (vtexjs.checkout.orderForm.items.length > 0)
-          _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ",", ".", "$").replace(".00", "");
+          _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$").replace(".00", "");
 
         for (var i = 0; i < orderForm.totalizers.length; i++) {
 
@@ -265,13 +265,13 @@ Vue.component("minicart-component", {
         }
 
         if (_this.cart.shippingValue != null) {
-          _this.cart.shippingValue = _this.formatMoney(_this.cart.shippingValue / 100, 2, ",", ".", "$");
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ",", ".", "$");
+          _this.cart.shippingValue = _this.formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$").replace(".00", "");
+          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$").replace(".00", "");
         }
 
         if (_this.cart.discount != null) {
           _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ",", ".", "- $");
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ",", ".", "$");
+          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$").replace(".00", "");
         }
 
       });
@@ -490,8 +490,8 @@ Vue.component("minicart-component", {
 
         }
 
-        _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ",", ".", "$");
-        _this.cart.totalPrice = _this.formatMoney(orderForm.value / 100, 2, ",", ".", "$");
+        _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ".", ",", "$").replace(".00", "");
+        _this.cart.totalPrice = _this.formatMoney(orderForm.value / 100, 2, ".", ",", "$").replace(".00", "");
 
       });
 
