@@ -178,6 +178,205 @@ setInterval(function () {
 	decimals();
 }, 600);
 
+
+const funcsBirthDate = {
+	init: function init() {
+		var userData = vtexjs.checkout.orderForm.clientProfileData;
+		//EXISTE DUAS POSSIBILIDADES DE USUÁRIOS LOGADOS
+		//1° TEM DADOS SALVOS MAS NÃO ESTÁ CONECTADO
+		//2° TEM DADOS SALVOS E ESTÁ CONECTADO
+		//3° NÃO TEM DADOS SALVOS
+
+		//VERIFICAÇÃO SE EXISTE DADOS DO USUÁRIO
+		if (userData !== null) {
+			if (
+				(userData.document !== null &&
+					userData.document.split('*').length > 1) ||
+				(userData.firstName !== null &&
+					userData.firstName.split('*').length > 1) ||
+				(userData.phone !== null && userData.phone.split('*').length > 1)
+			) {
+				//1°
+				funcsBirthDate.checKIfHaveBirthDate(1);
+			} else {
+				//2°
+				funcsBirthDate.checKIfHaveBirthDate(2);
+			}
+		} else {
+			//3°
+			funcsBirthDate.checKIfHaveBirthDate(3);
+		}
+
+		funcsBirthDate.actions()
+	},
+	checKIfHaveBirthDate: function checKIfHaveBirthDate(option) {
+		vtexjs.checkout.getOrderForm().done(function (orderForm) {
+			var _email = '';
+			switch (option) {
+				case 1:
+					_email = $('#client-email').val();
+					break;
+				case 2:
+					_email = orderForm.clientProfileData.email;
+					break;
+				case 3:
+					_email = $('#client-email').val();
+					break;
+			}
+
+
+
+			window._email = _email
+
+			funcsBirthDate.addFieldBirthDate(_email);
+			
+		});
+	},
+
+	verifyData: function verifyData(){
+		
+	
+		let data = {
+			'e': btoa(window._email),
+			'd': btoa(window._date)
+		}
+		fetch('https://apis-frontend-lamuutvmeq-rj.a.run.app/endpoints/swarovskimx/post/birthday.php', {
+			method: 'post',
+			body: JSON.stringify(data)
+		}).then(response => {
+			return response.json()
+		}).then(responseJson => {
+			console.log(responseJson)
+			if (responseJson.status == 200) {
+				if(responseJson.message == "user created"){
+					console.log("Criado")
+	
+				}else if(responseJson.message == "user updated"){
+					console.log("Atualizado")
+				}
+			}
+				
+
+			$('body').on('click', '.close.vtexIdUI-close', function () {
+				funcsBirthDate.init();
+			});
+
+		})
+	},
+	actions: function actions() {
+		$('body').on('keyup', '.box-step #client-birthDate', function (event) {
+			$('.box-step #client-birthDate').removeClass('error');
+			$('.client-birthDate span.error').remove();
+		});
+
+		$('body').on('blur', '.box-step #client-birthDate', function (event) {
+			if ($('.box-step #client-birthDate').val() == '') {
+				//DATA DE NASCIMENTO NÃO PREENCHIDA
+
+				$('.box-step .client-birth .help.error').remove();
+				$('.box-step #client-birthDate').after(
+					$('<span class="help error" style="">Campo obrigatório.</span>')
+				);
+				$('.box-step #client-birthDate').focus();
+				$('.box-step #client-birthDate').addClass('error');
+			} else {
+				$('.client-birth .help.error').remove();
+				$('.box-step #client-birthDate').addClass('success');
+
+				var _dataSp = $('.box-step #client-birthDate').val()
+				var dataSplit = _dataSp.replace(/-/g,'/');
+				// _date = `${dataSplit[2]}/${dataSplit[1]}/${dataSplit[0]}`
+				window._date = dataSplit
+				funcsBirthDate.verifyData()
+			}
+
+		
+			// var _element = $(this);
+			// var _date = _element.val();
+			// var _user_id = _element.attr('data-id');
+			// var dataSplit = _date.split('-');
+			// _date = `${dataSplit[2]}/${dataSplit[1]}/${dataSplit[0]}`
+			// if (_user_id !== 'undefined') {
+			// 	funcsBirthDate.saveData(_date, _user_id);
+			// } else {
+			// 	funcsBirthDate.createData(_date);
+			// }
+
+		
+		});
+		$('#go-to-shipping').click(function (e) {
+			if ($('.box-step #client-birthDate').val() == '') {
+				e.preventDefault();
+				$('.client-birth .help.error').remove();
+				$('.box-step #client-birthDate').after(
+					'<span class="help error" style="">Campo obrigatório.</span>'
+				);
+				$('.box-step #client-birthDate').focus();
+				$('.box-step #client-birthDate').addClass('error');
+			}
+		});
+	},
+	
+	addFieldBirthDate: function addFieldBirthDate(_email) {
+		console.log({ _email });
+
+
+
+		if ($('.client-birth').length == 0 && window.location.hash == '#/profile') {
+			const emailInput = $('.client-email');
+			emailInput.addClass('pull-left');
+
+			// placeholder="dd-mm-yyyy"
+			$('.client-email').after(`
+		  <p class="client-birth input pull-left text required mask">
+			<label for="client-birthDate">Fecha de Nacimiento</label>
+			<input
+			  type="date"
+			  id="client-birthDate"
+			  class="input-small"
+			  email="${_email}"
+			/>
+		  </p>
+		`);
+		}
+	},
+};
+
+$(window).on('hashchange', function () {
+	if (window.location.hash === '#/profile') {
+		var inputFirstName = $('#client-first-name');
+		var inputLastName = $('#client-last-name');
+		var inputDocument = $('#client-document');
+		var inputPhone = $('#client-phone');
+
+		if (vtexjs.checkout.orderForm.clientProfileData !== null) {
+			var profileData = vtexjs.checkout.orderForm.clientProfileData;
+			inputFirstName.val(profileData.firstName);
+			inputLastName.val(profileData.lastName);
+			inputDocument.val(profileData.document);
+			inputPhone.val(profileData.phone);
+		}
+	}
+
+	setTimeout(function () {
+		window.location.hash !== '#/cart' &&
+			window.location.hash !== '#/email' &&
+			window.location.hash !== ''
+			? funcsBirthDate.init()
+			: null;
+	}, 1200);
+});
+
+$(document).ready(function () {
+	setTimeout(function () {
+		window.location.hash !== '#/cart' &&
+			window.location.hash !== '#/email' &&
+			window.location.hash !== ''
+			? funcsBirthDate.init()
+			: null;
+	}, 1200);
+});
+
 /***************************************************** */
 /****************** CHECKOUT ANTIGO ****************** */
 /***************************************************** */
