@@ -8,12 +8,11 @@
         display: flex;
         justify-content: flex-end;        
         flex-direction: column;
+        height: 650px;
         @include desktop {
-            @include propVw("height", 815);
             align-items: flex-start;
         }
         @include mobile {
-            height: 700px;
             align-items: center;
         }
 
