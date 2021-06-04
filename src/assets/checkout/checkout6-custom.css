@@ -2293,7 +2293,7 @@ input#payment-discounts-code {
 }
 
 .gift-card-section.form-step.box-default  .payment-discounts:before {
-    content: 'Código Vale-Presente';
+    content: 'Código Vale Regalo';
     color: #000;
     font-weight: 600;
     display: block;
@@ -3792,19 +3792,26 @@ a.add-service.btn.btn-mini::after {
 }
 
 .add-service-container .add-service::before {
-    content: 'Embalagem de presente';
+    content: 'Incluir bolsa de Regalo';
     font-size: 11px;
     text-decoration: none;
 }
 
+.service-item .product-name span{
+    font-size: 0;
+}
 
+.service-item .product-name span::before {
+    content: 'Bolsa de Regalo';
+    font-size: 13px;
+}
 
 .bundle-item-name span{
     font-size: 0px;
 }
 
 .bundle-item-name span::before {
-    content: 'Com embalagem para presente';
+    content: 'Bolsa de Regalo';
     font-size: 15px;
     font-weight: 600;
 }

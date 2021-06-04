@@ -15,7 +15,7 @@ var newSwarovskiHome = {
       dots: true,
       infinite: true
     });
-  }
+  },
 }
 
 $doc.ready(function () {

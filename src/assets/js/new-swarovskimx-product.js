@@ -27,7 +27,7 @@ var newSwarovskiProduct = {
       $('.thumbs').find('li').last().remove();
       $('.thumbs li').each(function () {
         //image link
-        var newImage = $(this).find('img').attr('src').replace('-80-80', '-600-600');
+        var newImage = $(this).find('img').attr('src').replace('-120-120', '-600-600');
         $(this).find('img').attr('src', newImage)
         //zoom link
         var newZoom = $(this).find('a').attr('zoom').replace('-1000-1000', '-1200-1200');
@@ -165,7 +165,7 @@ var newSwarovskiProduct = {
       var copyShipping = data[0]["Envíos y devoluciones"][0];
       var copyCare = data[0]["Cuidados con los produtos"][0];
       var reference = data[0].items[0].referenceId[0].Value;
-      var copyEspc =  `<br /><br/>Referência: ${reference}<br /><br/>Cor: ${data[0].Color}<br /><br/>Material: ${data[0].Material}`;
+      var copyEspc =  `<br /><br/>Referencia: ${reference}<br /><br/>Color: ${data[0].Color}<br /><br/>Material: ${data[0].Material}`;
 
       $('.produto-description-shipping-frete').html(copyShipping);
       $('.produto-description-shipping-garantia').html(copyCare);

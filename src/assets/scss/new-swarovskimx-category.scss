@@ -21,6 +21,22 @@ header {
     display: flex;
     align-items: center;
 }
+body.collection{
+    .categoria-filtros {
+        .filter{
+            display: none!important;
+        }
+        @include mobile{
+            .categoria-filtros--breadcrumb+div .list-orderby{
+
+                margin-right: 6rem;
+            }
+        }
+      
+
+        
+    }
+}
 .categoria {
     background: $swan_white;
     &-filtros {
@@ -395,6 +411,9 @@ header {
                             }
                         }
                     }
+                    &.filtro-marca{
+                        display: none;
+                    }
                     &.filtro-color {
                         .opcoes {
                             ul {
@@ -500,6 +519,10 @@ header {
         @include propVw("width", 30);
         @include propVw("margin-right", 25);
     }
+}
+
+#admake-advanced-filter .filtro-marca{
+    display: none;
 }
 
 #admake-advanced-filter .filtro-color ul li a {

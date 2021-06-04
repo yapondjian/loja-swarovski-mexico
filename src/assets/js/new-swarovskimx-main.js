@@ -90,7 +90,7 @@ var newSwarovskiMain = {
     $("#footer-news-form").on("submit", function (e) {
       e.preventDefault();
       newSwarovskiMain.validateForm();
-      $('#footer-news-email').val('Email cadastrado com sucesso !');
+      $('#footer-news-email').val('Registro hecho con éxito.');
       setTimeout(function () {
         $('#footer-news-email').val('');
       }, 3000)
