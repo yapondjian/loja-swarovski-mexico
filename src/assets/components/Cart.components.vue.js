@@ -223,13 +223,14 @@ Vue.component("minicart-component", {
       _this.cart.products = [];
 
       cartItems.items.filter(function (product) {
-        let sellingPriceFormated = _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$").replace(".00", "");
-        let listPriceFormated = _this.formatMoney(product.listPrice / 100, 2, ".", ",", "$").replace(".00", "");
+        let sellingPriceFormated = _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$");
+        let listPriceFormated = _this.formatMoney(product.listPrice / 100, 2, ".", ",", "$");
+        
         return _this.cart.products.push({
           "sku": product.id,
           "image": product.imageUrl.replace("-80-80/", "-140-140/"),
           "listPrice": listPriceFormated,
-          "price": sellingPriceFormated,
+          "price": sellingPriceFormated,          
           "discount": (100 - ( sellingPriceFormated * 100) / listPriceFormated).toFixed(0).toString(),
           "name": product.name,
           "quantity": product.quantity,
@@ -251,7 +252,7 @@ Vue.component("minicart-component", {
         }
 
         if (vtexjs.checkout.orderForm.items.length > 0){
-          _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$").replace(".00", "");
+          _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$");
         }
 
         for (var i = 0; i < orderForm.totalizers.length; i++) {
@@ -261,19 +262,18 @@ Vue.component("minicart-component", {
           }
 
           if (orderForm.totalizers[i].id == "Discounts") {
-            _this.cart.discount = _this.formatMoney( (orderForm.totalizers[i].value) / 100, 2, ".", ",", "$").replace(".00", "");
+            _this.cart.discount = _this.formatMoney( (orderForm.totalizers[i].value) / 100, 2, ".", ",", "$");
           }
 
         }
 
         if (_this.cart.shippingValue != null) {
-          _this.cart.shippingValue = _this.formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$").replace(".00", "");
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$").replace(".00", "");
+          _this.cart.shippingValue = _this.formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$");
+          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$");
         }
 
         if (_this.cart.discount !== undefined) {          
           _this.cart.discount = _this.cart.discount;
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$").replace(".00", "");
         }
 
       });
@@ -487,13 +487,13 @@ Vue.component("minicart-component", {
         for (var i = 0; i < orderForm.totalizers.length; i++) {
 
           if (orderForm.totalizers[i].id == "Discounts") {
-            _this.cart.discount = _this.formatMoney(orderForm.totalizers[i].value / 100, 2, ".", ",", "$").replace(".00", "");
+            _this.cart.discount = _this.formatMoney(orderForm.totalizers[i].value / 100, 2, ".", ",", "$");
           }
 
         }
 
-        _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ".", ",", "$").replace(".00", "");
-        _this.cart.totalPrice = _this.formatMoney(orderForm.value / 100, 2, ".", ",", "$").replace(".00", "");
+        _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ".", ",", "$");
+        _this.cart.totalPrice = _this.formatMoney(orderForm.value / 100, 2, ".", ",", "$");
 
       });
 
