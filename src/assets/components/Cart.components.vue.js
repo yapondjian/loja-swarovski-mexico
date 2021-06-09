@@ -157,7 +157,7 @@ Vue.component("minicart-component", {
         "products": [],
         "amount": null,
         "subTotalPrice": null,
-        "totalPrice": null,
+        "totalPrice": 0.00,
         "shippingValue": null,
         "discount": null
       },
@@ -273,7 +273,7 @@ Vue.component("minicart-component", {
 
         if (_this.cart.discount !== undefined) {          
           _this.cart.discount = _this.cart.discount;
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$").replace(".00", "");
+          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$");
         }
 
       });
