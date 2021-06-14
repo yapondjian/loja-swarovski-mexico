@@ -223,8 +223,8 @@ Vue.component("minicart-component", {
       _this.cart.products = [];
 
       cartItems.items.filter(function (product) {
-        let sellingPriceFormated = _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$");
-        let listPriceFormated = _this.formatMoney(product.listPrice / 100, 2, ".", ",", "$");
+        let sellingPriceFormated = _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$").split('.')[0];
+        let listPriceFormated = _this.formatMoney(product.listPrice / 100, 2, ".", ",", "$").split('.')[0];
         
         return _this.cart.products.push({
           "sku": product.id,
@@ -252,29 +252,29 @@ Vue.component("minicart-component", {
         }
 
         if (vtexjs.checkout.orderForm.items.length > 0){
-          _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$");
+          _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$").split('.')[0]
         }
 
         for (var i = 0; i < orderForm.totalizers.length; i++) {
           
           if (orderForm.totalizers[i].id == "Shipping") {
-            _this.cart.shippingValue = orderForm.totalizers[i].value;
+            _this.cart.shippingValue = orderForm.totalizers[i].value.split('.')[0];
           }
 
           if (orderForm.totalizers[i].id == "Discounts") {
-            _this.cart.discount = _this.formatMoney( (orderForm.totalizers[i].value) / 100, 2, ".", ",", "$");
+            _this.cart.discount = _this.formatMoney( (orderForm.totalizers[i].value) / 100, 2, ".", ",", "$").split('.')[0];
           }
 
         }
 
         if (_this.cart.shippingValue != null) {
-          _this.cart.shippingValue = _this.formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$");
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$");
+          _this.cart.shippingValue = _this.formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$").split('.')[0];
+          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$").split('.')[0];
         }
 
         if (_this.cart.discount !== undefined) {          
           _this.cart.discount = _this.cart.discount;
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$");
+          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$").split('.')[0];
         }
 
       });
