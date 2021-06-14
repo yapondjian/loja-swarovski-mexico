@@ -274,7 +274,7 @@ Vue.component("minicart-component", {
 
         if (_this.cart.discount !== undefined) {          
           _this.cart.discount = _this.cart.discount;
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$").split('.')[0];
+          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$");
         }
 
       });
