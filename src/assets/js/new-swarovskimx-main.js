@@ -10,26 +10,9 @@ var newSwarovskiMain = {
     this.submitForm()
     this.handleUTM();
     this.enableButton();
-    // this.removeCents();
     if (window.location.host === "newswarovskimexico.vtexcommercestable.com.br" || window.location.host === "newswarovskimexico.myvtex.com") {
       this.pluginJira();
     }
-  },
-  removeCents: function(){
-    setTimeout(function(){
-      $('.cart__foot-inner h4 span').each(function(){
-        $(this).html($(this).text().replace(/\.00$/,''))
-      })
-      $('.cart__body .cart__products .product--price .best-price').each(function(){
-        $(this).html($(this).text().replace(/\.00$/,''))
-      })
-      $('.cart__body .cart__products .product--price .listPrice .old-price del').each(function(){
-        $(this).html($(this).text().replace(/\.00$/,''))
-      })
-      $('.cart__body .cart__products .product--price .listPrice .best-price').each(function(){
-        $(this).html($(this).text().replace(/\.00$/,''))
-      })
-    }, 2000)
   },
   enableButton: function () {
     $(document).on('change', '.form-group input', function () {
@@ -413,5 +396,4 @@ $doc.ready(function () {
 
 $doc.ajaxStop(function () {
 	newSwarovskiMain.deleteDiscount();
-  // newSwarovskiMain.removeCents();
 });

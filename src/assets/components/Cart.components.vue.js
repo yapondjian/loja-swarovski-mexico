@@ -55,13 +55,13 @@ var cartTemplate = `
                                 <div class="product--price">                                  
                                   <div v-if="item.listPrice != item.price" class="listPrice">
                                       <span class="old-price">
-                                          <del>{{ item.listPrice }}</del>
+                                          <del>{{ item.listPrice | removeCents }}</del>
                                       </span>
-                                      <span class="best-price">{{ item.price }}</span>
+                                      <span v-if="item.price !== undefined" class="best-price">{{ item.price | removeCents }}</span>
                                   </div>
                                   
                                   <div v-else class="bestPrice">
-                                      <span class="best-price">{{ item.price }}</span>
+                                      <span class="best-price">{{ item.price | removeCents }}</span>
                                   </div>
                                 </div><!-- /.product__price -->                                
                             </div>
@@ -123,7 +123,7 @@ var cartTemplate = `
                     
                     <div class="cart__foot-content">
                         
-                        <h4>Subtotal: <span>{{ cart.subTotalPrice }}</span></h4>
+                        <h4>Subtotal: <span>{{ cart.subTotalPrice | removeCents}}</span></h4>
 
                         <h4 v-if="cart.discount != null">Descuento: <span>{{cart.discount}}</span></h4>
                         
@@ -131,7 +131,7 @@ var cartTemplate = `
                         <!-- <h4 v-else>Frete: $ 0, 00</h4> -->
                         
                         <h4 v-if="cart.shippingValue != null || cart.discount != null">Total: <span>{{ cart.totalPrice }}</span></h4>
-                        <h4 v-else>Total: <span>{{ cart.subTotalPrice }}</span></h4>
+                        <h4 v-else>Total: <span>{{ cart.subTotalPrice | removeCents}}</span></h4>
                         
                         
                     </div><!-- /.cart__foot-content -->
@@ -169,6 +169,11 @@ Vue.component("minicart-component", {
   },
   "created"() {
     this.getProducts();
+  },
+  filters: {
+    removeCents: function (e) {
+      return e === null || e === undefined ? false : e.replace(/\.00$/,'');
+    }
   },
   "methods": {
     openCart() {
@@ -251,9 +256,16 @@ Vue.component("minicart-component", {
           el[i].innerText = vtexjs.checkout.orderForm.items.length;
         }
 
-        if (vtexjs.checkout.orderForm.items.length > 0){
-          _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$")
-        }
+        // if (vtexjs.checkout.orderForm.items.length > 0){
+        //   _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$")
+        // }
+
+
+        let qttotal = vtexjs.checkout.orderForm.items.reduce( function( i, el ) {
+          return i + el.price
+        }, 0);   
+
+        _this.cart.subTotalPrice = _this.formatMoney(qttotal / 100, 2, ".", ",", "$")
 
         for (var i = 0; i < orderForm.totalizers.length; i++) {
           
