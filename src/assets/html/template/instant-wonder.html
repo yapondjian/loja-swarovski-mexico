@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce">
+
+<head>
+  <vtex:contentPlaceHolder id="title" />
+  <vtex:metaTags />
+  <vtex:template id="SY-newSwarovskiMX-styles" />
+  <link href="/arquivos/new-swarovskimx-lp-instant-wonder.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <main class="wrap" id="component-app">
+    <vtex:template id="SY-newSwarovskiMX-header" />
+
+    <div class="sy-instant__wonder">
+        <section class="sy-instant__wonder-one">
+            <vtex:contentPlaceHolder id="Seção 01 - Banners e Textos" />
+        </section>
+
+        <section class="sy-instant__wonder-two">
+            <div class="visible-desk"><vtex:contentPlaceHolder id="Seção 02 - Desktop - Carrossel de Imagens" /></div>
+            <div class="visible-mobile"><vtex:contentPlaceHolder id="Seção 02 - Mobile - Carrossel de Imagens" /></div>
+        </section>
+
+        <section class="sy-instant__wonder-three">
+            <div class="sy-instant__wonder-three--banner">
+                <vtex:contentPlaceHolder id="Seção 03 - Banner" />
+            </div>
+            <vtex:contentPlaceHolder id="Seção 03 - Textos" />
+        </section>
+    </div>
+    
+    <vtex:template id="SY-newSwarovskiMX-footer" />
+  </main>
+</body>
+<vtex:template id="SY-newSwarovskiMX-scripts" />
+
+<script src="/arquivos/new-swarovskimx-lp-instant-wonder.js" type="text/javascript"></script>
+</html>

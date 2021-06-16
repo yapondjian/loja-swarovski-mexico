@@ -1,0 +1,349 @@
+@import "config";
+
+.sy-instant__wonder{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    margin: 0 auto;
+    margin-top: 75px;
+    
+    max-width: 980px;
+    padding-top: 2rem;
+    padding-bottom: 1.25rem;
+    background-color: #fff;
+
+    @include mobile {
+        margin-top: 0;
+    }
+    
+    &-one{
+        padding: 0 20px;
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-bottom: solid 1px #f0eee4;
+        
+        &--title{
+            font-family: Noto Serif\ 700,Arial,serif;
+            font-size: 32px;
+            line-height: 1.2;
+            font-weight: 700;
+            text-align: center;
+            text-transform: none;
+            color: #000;
+            margin-bottom: 24px;
+            
+            @include mobile {
+                font-size: 24px;
+            }
+        }
+        & .box-banner{
+            pointer-events: none;
+            img{
+                width: 100%;
+                height: auto;
+            }
+        }
+        &--texts{
+            margin-top: 21px;
+            display: flex;
+            flex-direction: column;
+            
+            h2{
+                text-align: center;
+                font-size: 26px;
+                line-height: 1.2;
+                font-weight: 700;
+                text-transform: none;
+                color: #000;
+                font-family: Noto Serif\ 700,Arial,serif;
+                margin-bottom: 16px;
+                
+                @include mobile {
+                    font-size: 21px;
+                }
+            }
+            p{
+                line-height: 1.2em;
+                line-height: 25px;
+                color: #000;
+                font-size: 14px;
+                font-weight: 400;
+                font-family: Noto Sans\ 400,Arial,sans-serif;
+                margin-bottom: 14px;
+            }
+        }
+    }
+    &-two{
+        width: 100%;
+        
+        & .visible-desk {
+            padding: 0 20px;
+            position: relative;
+            
+            display: flex;
+            opacity: 0;
+            &.slick-initialized{
+                display: block;
+                opacity: 1;
+            }
+            
+            @include mobile {
+                display: none!important;
+            }
+            
+            .slick-arrow {
+                border: 0;
+                background: none;
+                font-size: 0;
+                position: absolute;
+                
+                width: 32px;
+                height: 100%;
+                
+                top: 0;
+                z-index: 1;
+                
+                &.slick-prev {
+                    left: -6px;
+                    
+                    &:before{
+                        content: "";
+                        background: #000;
+                        width: 100%;
+                        height: 100%;
+                        opacity: .2;
+                        display: block;
+                        position: absolute;
+                        top: 0;
+                    }
+                    &:after {
+                        content: '';
+                        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='8' height='13' viewBox='0 0 8 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath fill-rule='evenodd' clip-rule='evenodd' d='M1.78904 11.822C1.64663 11.9614 1.4553 12.0395 1.25604 12.0395C1.05678 12.0395 0.865443 11.9614 0.723039 11.822C0.653158 11.7539 0.597621 11.6725 0.5597 11.5826C0.521779 11.4927 0.502243 11.3961 0.502243 11.2985C0.502243 11.201 0.521779 11.1044 0.5597 11.0145C0.597621 10.9245 0.653158 10.8431 0.723039 10.775L5.73704 5.88203L0.720038 1.26303C0.650311 1.19494 0.594903 1.1136 0.557074 1.02378C0.519244 0.933966 0.499756 0.837491 0.499756 0.740033C0.499756 0.642575 0.519244 0.546101 0.557074 0.456284C0.594903 0.366468 0.650311 0.285123 0.720038 0.217033C0.862566 0.077891 1.05385 0 1.25304 0C1.45222 0 1.64351 0.077891 1.78604 0.217033L7.74304 5.88203L1.78604 11.822H1.78904Z' fill='%23FFFFFF'/%3e%3c/svg%3e ");
+                        background-repeat: no-repeat;
+                        background-size: 100%;
+                        @include propVw('width', 12);
+                        @include propVw('height', 20);
+                        transform: rotate(180deg);
+                        display: inline-block;
+                        
+                        position: relative;
+                        z-index: 3;
+                        
+                        left: 3px;
+                    }
+                }
+                
+                &.slick-next {
+                    right: 6px;
+                    
+                    &:before{
+                        content: "";
+                        background: #000;
+                        width: 100%;
+                        height: 100%;
+                        opacity: .2;
+                        display: block;
+                        position: absolute;
+                        top: 0;
+                    }
+                    &:after {
+                        content: '';
+                        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='8' height='13' viewBox='0 0 8 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath fill-rule='evenodd' clip-rule='evenodd' d='M1.78904 11.822C1.64663 11.9614 1.4553 12.0395 1.25604 12.0395C1.05678 12.0395 0.865443 11.9614 0.723039 11.822C0.653158 11.7539 0.597621 11.6725 0.5597 11.5826C0.521779 11.4927 0.502243 11.3961 0.502243 11.2985C0.502243 11.201 0.521779 11.1044 0.5597 11.0145C0.597621 10.9245 0.653158 10.8431 0.723039 10.775L5.73704 5.88203L0.720038 1.26303C0.650311 1.19494 0.594903 1.1136 0.557074 1.02378C0.519244 0.933966 0.499756 0.837491 0.499756 0.740033C0.499756 0.642575 0.519244 0.546101 0.557074 0.456284C0.594903 0.366468 0.650311 0.285123 0.720038 0.217033C0.862566 0.077891 1.05385 0 1.25304 0C1.45222 0 1.64351 0.077891 1.78604 0.217033L7.74304 5.88203L1.78604 11.822H1.78904Z' fill='%23FFFFFF'/%3e%3c/svg%3e ");
+                        background-repeat: no-repeat;
+                        background-size: 100%;
+                        @include propVw('width', 12);
+                        @include propVw('height', 20);
+                        display: inline-block;
+                        
+                        position: relative;
+                        z-index: 3;
+                        
+                        left: 6px;
+                    }
+                }
+                
+            }
+            .slick-disabled {
+                display: none!important;
+            }
+        }
+        
+        & .visible-mobile {
+            position: relative;
+            
+            display: flex;
+            opacity: 0;
+            
+            width: 100%;
+            max-width: 240px;
+            margin: 0 auto;
+            
+            @media (min-width: 500px) and (max-width: 719px) {
+                max-width: 480px;
+            }
+            
+            @media (min-width: 720px) and (max-width: 960px) {
+                max-width: 720px;
+            }
+            
+            @media (min-width: 960px) {
+                max-width: 960px;
+            }
+            
+            &.slick-initialized{
+                display: block;
+                opacity: 1;
+            }
+            
+            @include desktop {
+                display: none!important;
+            }
+            
+            
+            .slick-arrow {
+                border: 0;
+                background: none;
+                font-size: 0;
+                position: absolute;
+                
+                width: 32px;
+                height: 100%;
+                
+                top: 0;
+                z-index: 1;
+                
+                &.slick-prev {
+                    left: -6px;
+                    
+                    &:before{
+                        content: "";
+                        background: #000;
+                        width: 100%;
+                        height: 100%;
+                        opacity: .2;
+                        display: block;
+                        position: absolute;
+                        top: 0;
+                    }
+                    &:after {
+                        content: '';
+                        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='8' height='13' viewBox='0 0 8 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath fill-rule='evenodd' clip-rule='evenodd' d='M1.78904 11.822C1.64663 11.9614 1.4553 12.0395 1.25604 12.0395C1.05678 12.0395 0.865443 11.9614 0.723039 11.822C0.653158 11.7539 0.597621 11.6725 0.5597 11.5826C0.521779 11.4927 0.502243 11.3961 0.502243 11.2985C0.502243 11.201 0.521779 11.1044 0.5597 11.0145C0.597621 10.9245 0.653158 10.8431 0.723039 10.775L5.73704 5.88203L0.720038 1.26303C0.650311 1.19494 0.594903 1.1136 0.557074 1.02378C0.519244 0.933966 0.499756 0.837491 0.499756 0.740033C0.499756 0.642575 0.519244 0.546101 0.557074 0.456284C0.594903 0.366468 0.650311 0.285123 0.720038 0.217033C0.862566 0.077891 1.05385 0 1.25304 0C1.45222 0 1.64351 0.077891 1.78604 0.217033L7.74304 5.88203L1.78604 11.822H1.78904Z' fill='%23FFFFFF'/%3e%3c/svg%3e ");
+                        background-repeat: no-repeat;
+                        background-size: 100%;
+                        @include propVw('width', 12);
+                        @include propVw('height', 20);
+                        transform: rotate(180deg);
+                        display: inline-block;
+                        
+                        position: relative;
+                        z-index: 3;
+                        
+                        left: 3px;
+                    }
+                }
+                
+                &.slick-next {
+                    right: 6px;
+                    
+                    &:before{
+                        content: "";
+                        background: #000;
+                        width: 100%;
+                        height: 100%;
+                        opacity: .2;
+                        display: block;
+                        position: absolute;
+                        top: 0;
+                    }
+                    &:after {
+                        content: '';
+                        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='8' height='13' viewBox='0 0 8 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath fill-rule='evenodd' clip-rule='evenodd' d='M1.78904 11.822C1.64663 11.9614 1.4553 12.0395 1.25604 12.0395C1.05678 12.0395 0.865443 11.9614 0.723039 11.822C0.653158 11.7539 0.597621 11.6725 0.5597 11.5826C0.521779 11.4927 0.502243 11.3961 0.502243 11.2985C0.502243 11.201 0.521779 11.1044 0.5597 11.0145C0.597621 10.9245 0.653158 10.8431 0.723039 10.775L5.73704 5.88203L0.720038 1.26303C0.650311 1.19494 0.594903 1.1136 0.557074 1.02378C0.519244 0.933966 0.499756 0.837491 0.499756 0.740033C0.499756 0.642575 0.519244 0.546101 0.557074 0.456284C0.594903 0.366468 0.650311 0.285123 0.720038 0.217033C0.862566 0.077891 1.05385 0 1.25304 0C1.45222 0 1.64351 0.077891 1.78604 0.217033L7.74304 5.88203L1.78604 11.822H1.78904Z' fill='%23FFFFFF'/%3e%3c/svg%3e ");
+                        background-repeat: no-repeat;
+                        background-size: 100%;
+                        @include propVw('width', 12);
+                        @include propVw('height', 20);
+                        display: inline-block;
+                        
+                        position: relative;
+                        z-index: 3;
+                        
+                        left: 6px;
+                    }
+                }
+                
+            }
+            .slick-disabled {
+                display: none!important;
+            }
+        }
+    }
+    &-three{
+        margin-top: 40px;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        
+        &--banner{    
+            position: relative;   
+            
+            & .box-banner{
+                pointer-events: none;
+                img{
+                    width: 100%;
+                    height: auto;
+                }
+            }
+            &-button{
+                position: absolute;
+                background: #000;
+                color: #fff;
+                padding: 1em;
+                text-align: center;
+                font-size: 14px;
+                font-weight: 400;
+                font-family: Noto Sans\ 400,Arial,sans-serif;
+                text-decoration: none;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 2rem;
+
+                @media (max-width: 500px) {
+                    bottom: 1rem;
+                }
+            }
+        }
+        &--texts{
+            margin-top: 21px;
+            display: flex;
+            flex-direction: column;
+            
+            h2{
+                text-align: center;
+                font-size: 26px;
+                line-height: 1.2;
+                font-weight: 700;
+                text-transform: none;
+                color: #000;
+                font-family: Noto Serif\ 700,Arial,serif;
+                margin-bottom: 16px;
+                
+                @include mobile {
+                    font-size: 21px;
+                }
+            }
+            p{
+                text-align: center;
+                line-height: 25px;
+                color: #000;
+                font-size: 14px;
+                font-weight: 400;
+                font-family: Noto Sans\ 400,Arial,sans-serif;
+                margin-bottom: 14px;
+            }
+        }
+    }
+}
