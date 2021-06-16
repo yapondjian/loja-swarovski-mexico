@@ -21,6 +21,22 @@ header {
     display: flex;
     align-items: center;
 }
+body.collection{
+    .categoria-filtros {
+        .filter{
+            display: none!important;
+        }
+        @include mobile{
+            .categoria-filtros--breadcrumb+div .list-orderby{
+
+                margin-right: 6rem;
+            }
+        }
+      
+
+        
+    }
+}
 .categoria {
     background: $swan_white;
     &-filtros {

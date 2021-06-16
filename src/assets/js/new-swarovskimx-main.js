@@ -9,7 +9,7 @@ var newSwarovskiMain = {
     this.toggleLinkRodape();
     this.submitForm()
     this.handleUTM();
-    this.enableButton()
+    this.enableButton();
     if (window.location.host === "newswarovskimexico.vtexcommercestable.com.br" || window.location.host === "newswarovskimexico.myvtex.com") {
       this.pluginJira();
     }

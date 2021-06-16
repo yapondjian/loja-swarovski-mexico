@@ -129,7 +129,7 @@ var cartController = function () {
             if(response == 'error') {
                 console.log('deu ruim')
             } else {
-                console.log('deu bom')
+                //console.log('deu bom')
                 fn(response);
             }
 
@@ -186,9 +186,9 @@ var cartController = function () {
         _this.ajax('/api/checkout/pub/orderForm/' + order_form_id + '/attachments/shippingData', 'POST', addToCartRequest, true).then(function(response) {
            
             if(response == 'error') {
-                console.log('deu ruim')
+                console.log('erro')
             } else {
-                console.log('deu bom')
+                //console.log('deu bom')
                 // fn(response);
             }
             
