@@ -1,0 +1,397 @@
+<html>
+
+<head>
+    <script async="" crossorigin="anonymous" src="https://edge.fullstory.com/s/fs.js"></script>
+</head>
+
+<body>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{_accountInfo.AccountName}}</title>
+    <!--[if gte mso 9]>
+    <xml>
+      <o:OfficeDocumentSettings>
+      <o:AllowPNG></o:AllowPNG>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+    <![endif]-->
+    <style>
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+    </style>
+    <style>
+        @media (max-width: 600px) {
+
+            img {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+        }
+    </style>
+    <style>
+        @media screen and (min-width: 30em) {
+
+            .mv1-ns {
+                margin-top: .25rem !important;
+                margin-bottom: .25rem !important;
+            }
+
+            .mv4-ns {
+                margin-top: 2rem !important;
+                margin-bottom: 2rem !important;
+            }
+        }
+    </style>
+
+
+    <table width="100%" border="0" cellpadding="0" cellspacing="0"
+        style="box-sizing: border-box; margin: 0; padding: 0; background: #fff; border-collapse: collapse; border-spacing: 0; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; width: 100%; height: 100%; line-height: 100% !important;">
+        <tbody>
+        <tr style="background:#eee; ">
+            <td>
+                <table id="tableheader"
+                    style="width: 100%; box-sizing: border-box;
+    max-width: 40rem;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 2em auto;">
+                    <tr>
+                        <td>
+
+                            <a href="https://www.{{replace _accountInfo.TradingName "Swarovski" "swarovski"}}.com.mx" style="box-sizing: border-box !important;">
+                                <img alt="" border="0" width="auto"
+                                    src="http://licensemanager.vtex.com.br/api/site/pub/accounts/{{_accountInfo.Id}}/logos/show"
+                                    style="vertical-align: top; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; max-width: 100%; border: none; max-height: 100px !important;">
+                                </img></a>
+                        </td>
+                        <td>
+                            <p
+                                style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:14px;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:rgb(54, 54, 54);text-align: right;">
+                                Pedido recibido en:
+                                {{formatDate _accountInfo.CreationDate}}
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+            <tr style="box-sizing: border-box !important; border-radius: 10px">
+                <td align="left" valign="top"
+                    style="font-size: 14px; line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left !important; ">
+                    <table class="mv4-ns" width="100%" align="center" border="0" cellpadding="0" cellspacing="0"
+                        style="box-sizing: border-box; max-width: 40rem; width: 100%; background-color: #fff; border-collapse: collapse; border-spacing: 0; mso-table-lspace: 0pt; mso-table-rspace: 0pt !important; "
+                        bgcolor="#fff">
+
+                        <tbody>
+                            <tr style="box-sizing: border-box !important;">
+                        <td class="ph4-ns"
+                            style="font-size: 14px; line-height: 20px; box-sizing: border-box; border-collapse: collapse; border-bottom-style: solid; border-bottom-width: 1px; border-color: #ccc; width: 100%; padding-bottom: 1rem; text-align: center !important; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;"
+                            align="center">
+
+                            <h1
+                                style="margin: 0; font-size: 28px; line-height: 28px; box-sizing: border-box !important">
+                                Lo sentimos, algo salió mal.</h1>
+                        </td>
+                    </tr>
+                            <tr style="box-sizing: border-box !important;">
+                                <td style="padding-left: 2rem !important;padding-right: 2rem !important;font-size: 16px; line-height: 24px; box-sizing: border-box; border-collapse: collapse; text-align: left; width: 100%; padding-bottom: 2rem; padding-top: 1rem !important; "
+                                    align="left">
+                                    <p style="box-sizing: border-box; margin-top: 2rem !important;">
+                                        Hola, {{customerProfile.name}}. <br>
+                                        Desafortunadamente, tu pedido ha sido cancelado.
+                                        <br>
+                                        Nuestro sistema informó que la transacción con el {{purchaseSettings.paymentMethod.paymentSystemName}} no está autorizada.
+                                        <br>
+                                        Es posible realizar nuevamente el pedido haciendo clic en el botón abajo. En caso de dudas, visita <a target="_blank" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;text-decoration:underline;color:#333333;line-height:28px" href="https://www.{{replace _accountInfo.TradingName "Swarovski" "swarovski"}}.com.mx/faq">nuestro FAQ</a>.  
+                                        </p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div>
+                                    </br>
+                                    
+                                    <h2 style="text-align: center">PEDIDO N° {{items.0.originalOrderId}}</h2>
+                                    <p style="text-align: center; Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:14px;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#000000">Tipo de entrega: {{shippingEstimate.name}}.</p>
+                                    </br>
+                                    
+                                    </br>
+                                    
+                                    <img style="width:100%"
+                                        src="https://www.{{replace _accountInfo.TradingName "Swarovski" "swarovski"}}.com.mx/arquivos/transaction-order-cancelled.png?v=1" />
+                                        <br>
+                                </div>
+                                </td>
+                            </tr>
+                            <tr style="box-sizing: border-box !important;">
+                                <td style="padding-left: 2rem !important;padding-right: 2rem !important;font-size: 14px; box-sizing: border-box; border-collapse: collapse; text-align: left; width: 100%; padding-bottom: 2rem; "
+                                    align="left">
+                                    <table
+                                        style="height: 48px; background-color: #fff; width: 100%; border-radius: 4px;">
+                                        <tr>
+                                            <td
+                                                style="text-align: center; font-weight: 500; font-size: 20px;">
+                                                {{#if items.0.sku.Attachments}}
+                                                <a href="http://{{_accountInfo.HostName}}.com.mx/_secure/Account/Orders/"
+                                                    style="text-align: center; mso-style-priority:100 !important;text-decoration:none;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;color:#FFFFFF;border-style:solid;border-color:#000000;border-width:10px 30px;display:inline-block;background:#000000;border-radius:5px;font-weight:bold;font-style:normal;line-height:17px;width:auto;text-align:center; display:block; max-width: 200px; margin: 0 auto;">VER ASSINATURA</a>
+                                                    
+                                                {{else}}
+                                                <a href="https://status.ondeestameupedido.com/tracking/566/{{../../../sequence}}" class="es-button" target="_blank" style="text-align: center; mso-style-priority:100 !important;text-decoration:none;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;color:#FFFFFF;border-style:solid;border-color:#000000;border-width:10px 30px;display:inline-block;background:#000000;border-radius:5px;font-weight:bold;font-style:normal;line-height:17px;width:auto;text-align:center; display:block; max-width: 200px; margin: 0 auto;">VER PEDIDO</a>
+                                                {{/if}}
+                                                
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr style="box-sizing: border-box !important;">
+                                <td style="padding-left: 2rem !important;padding-right: 2rem !important;font-size: 14px; line-height: 32px; box-sizing: border-box; border-collapse: collapse; border-top-style: solid; border-color: #eee; border-width: .5rem; text-align: left; padding-top: 1rem; padding-bottom: 1rem !important; "
+                                    align="left">
+                                    <div style="box-sizing: border-box; clear: both; float: none !important;">
+                                        <h3
+                                            style="font-size: 24px; line-height: 36px; text-transform: sentence; font-weight: 500; margin-top: 16px; box-sizing: border-box; padding-bottom: 1rem; padding-top: .5rem; margin: 0; margin-bottom: .5rem !important;">
+                                            Produtos</h3>
+                                        <table width="100%" border="0" cellpadding="0" cellspacing="0"
+                                            style="box-sizing: border-box; border-collapse: collapse; border-spacing: 0; mso-table-lspace: 0pt; mso-table-rspace: 0pt !important; ">
+                                            <tbody>
+                                                <tr style="box-sizing: border-box !important;">
+                                                    <td style="font-size: 14px; line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left; width: 4rem; padding-right: .5rem; padding-top: .5rem; padding-bottom: .5rem; vertical-align: top; "
+                                                        align="left" valign="top"><img alt=""
+                                                            src="{{items.0.sku.imageUrl}}"
+                                                            style="vertical-align: top; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; max-width: 100% !important;">
+                                                    </td>
+                                                    <td style="line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left; padding-top: .5rem; padding-bottom: .5rem; vertical-align: top !important; "
+                                                        align="left" valign="top">
+                                                        <div class="mv1-ns"
+                                                            style="box-sizing: border-box; line-height: 24px; font-size: 1rem;font-weight: bold">
+                                                            {{items.0.sku.nameComplete}}</div>
+                                                        <div style="box-sizing: border-box; color: #000000 !important;">
+                                                            {{items.0.quantity}} un.
+                                                        </div>
+                                                        <div
+                                                            style="box-sizing: border-box; color: #000000; font-size: 1rem; font-weight: bold;">
+                                                            {{purchaseSettings.currencySymbol}}
+                                                            {{formatCurrency items.0.priceAtSubscriptionDate}}
+                                                        </div>
+                                                    </td>
+                                                    {{#if items.[1]}}
+                                                    <td style="font-size: 14px; line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left; width: 4rem; padding-right: .5rem; padding-top: .5rem; padding-bottom: .5rem; vertical-align: top; "
+                                                        align="left" valign="top"><img alt=""
+                                                            src="{{items.1.sku.imageUrl}}"
+                                                            style="vertical-align: top; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; max-width: 100% !important;">
+                                                    </td>
+                                                    <td style="line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left; padding-top: .5rem; padding-bottom: .5rem; vertical-align: top !important; "
+                                                        align="left" valign="top">
+                                                        <div class="mv1-ns"
+                                                            style="box-sizing: border-box; line-height: 24px; font-size: 1rem;font-weight: bold">
+                                                            {{items.1.sku.nameComplete}}</div>
+                                                        <div style="box-sizing: border-box; color: #000000 !important;">
+                                                            {{items.1.quantity}} un.
+                                                        </div>
+                                                        <div
+                                                            style="box-sizing: border-box; color: #000000; font-size: 1rem; font-weight: bold;">
+                                                            {{purchaseSettings.currencySymbol}}
+                                                            {{formatCurrency items.1.priceAtSubscriptionDate}}
+                                                        </div>
+                                                    </td>
+                                                    {{/if}}
+
+                                                </tr>
+                                                <tr style="box-sizing: border-box !important;">
+
+                                                    {{#if items.[2]}}
+                                                    <td style="font-size: 14px; line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left; width: 4rem; padding-right: .5rem; padding-top: .5rem; padding-bottom: .5rem; vertical-align: top; "
+                                                        align="left" valign="top"><img alt=""
+                                                            src="{{items.2.sku.imageUrl}}"
+                                                            style="vertical-align: top; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; max-width: 100% !important;">
+                                                    </td>
+                                                    <td style="line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left; padding-top: .5rem; padding-bottom: .5rem; vertical-align: top !important; "
+                                                        align="left" valign="top">
+                                                        <div class="mv1-ns"
+                                                            style="box-sizing: border-box; line-height: 24px; font-size: 1rem;font-weight: bold">
+                                                            {{items.2.sku.nameComplete}}</div>
+                                                        <div style="box-sizing: border-box; color: #000000 !important;">
+                                                            {{items.2.quantity}} un.
+                                                        </div>
+                                                        <div
+                                                            style="box-sizing: border-box; color: #000000; font-size: 1rem; font-weight: bold;">
+                                                            {{purchaseSettings.currencySymbol}}
+                                                            {{formatCurrency items.2.priceAtSubscriptionDate}}
+                                                        </div>
+                                                    </td>
+                                                    {{/if}}
+                                                    {{#if items.[3]}}
+                                                    <td style="font-size: 14px; line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left; width: 4rem; padding-right: .5rem; padding-top: .5rem; padding-bottom: .5rem; vertical-align: top; "
+                                                        align="left" valign="top"><img alt=""
+                                                            src="{{items.3.sku.imageUrl}}"
+                                                            style="vertical-align: top; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; max-width: 100% !important;">
+                                                    </td>
+                                                    <td style="line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left; padding-top: .5rem; padding-bottom: .5rem; vertical-align: top !important; "
+                                                        align="left" valign="top">
+                                                        <div class="mv1-ns"
+                                                            style="box-sizing: border-box; line-height: 24px; font-size: 1rem;font-weight: bold">
+                                                            {{items.3.sku.nameComplete}}</div>
+                                                        <div style="box-sizing: border-box; color: #000000 !important;">
+                                                            {{items.3.quantity}} un.
+                                                        </div>
+                                                        <div
+                                                            style="box-sizing: border-box; color: #000000; font-size: 1rem; font-weight: bold;">
+                                                            {{purchaseSettings.currencySymbol}}
+                                                            {{formatCurrency items.3.priceAtSubscriptionDate}}
+                                                        </div>
+                                                    </td>
+                                                    {{/if}}
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr style="box-sizing: border-box !important;">
+                                <td style="padding-left: 2rem !important;padding-right: 2rem !important;font-size: 14px; box-sizing: border-box; border-collapse: collapse; text-align: left; width: 100%; padding-bottom: 2rem; "
+                                    align="left">
+                                    <table
+                                        style="height: 48px; background-color: #FFF; width: 100%; border-radius: 4px;">
+                                        <tr>
+                                            <td
+                                                style="text-align: center; font-weight: 500; font-size: 20px; color: #134CD8;">
+                                                  {{#if items.0.sku.Attachments}}
+                                                <a href="http://{{_accountInfo.HostName}}.com.mx/_secure/Account/Orders/"
+                                                    style="text-align: center; mso-style-priority:100 !important;text-decoration:none;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;color:#FFFFFF;border-style:solid;border-color:#000000;border-width:10px 30px;display:inline-block;background:#000000;border-radius:5px;font-weight:bold;font-style:normal;line-height:17px;width:auto;text-align:center; display:block; max-width: 200px; margin: 0 auto;">VER ASSINATURA</a>
+                                                    
+                                                {{else}}
+                                                <a href="https://status.ondeestameupedido.com/tracking/566/{{../../../sequence}}" class="es-button" target="_blank" style="text-align: center; mso-style-priority:100 !important;text-decoration:none;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;color:#FFFFFF;border-style:solid;border-color:#000000;border-width:10px 30px;display:inline-block;background:#000000;border-radius:5px;font-weight:bold;font-style:normal;line-height:17px;width:auto;text-align:center; display:block; max-width: 200px; margin: 0 auto;">VER PEDIDO</a>
+                                                {{/if}}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr style="box-sizing: border-box !important;">
+                                <td style="padding-left: 2rem !important;padding-right: 2rem !important;font-size: 14px; line-height: 32px; box-sizing: border-box; border-collapse: collapse; text-align: left;  width: 100%; padding-top: 1rem; padding-bottom: 2rem !important; "
+                                    align="left">
+                                      
+                                </td>
+                            </tr>
+                            <tr style="box-sizing: border-box !important;">
+                        <td class="ph4-ns"
+                            style="font-size: 14px; line-height: 20px; box-sizing: border-box; border-collapse: collapse; text-align: left; border-top-style: solid; border-top-width: 1px; border-color: #eee; padding-top: 1rem; padding-bottom: 1rem !important; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;"
+                            align="left">
+                            <p style="box-sizing: border-box !important;">
+                                <b>Ojo, atención!</b></br>
+                                No solicitamos el envío de datos personales por correo electrónico, teléfono, WhatsApp o SMS.<br>
+
+                                <br>
+
+                                
+                            </p>
+                            <p style="box-sizing: border-box !important;">
+                                Atentamente,<br/>Equipo <b>{{replace _accountInfo.TradingName "Swarovski" "Swarovski"}}</b>
+                            </p>
+                        </td>
+                    </tr>
+                            
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+            <td>
+                <table class="es-footer" cellspacing="0" cellpadding="0" align="center"
+                    style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width:100%;background-color:transparent;background-repeat:repeat;background-position:center top">
+                    <tbody>
+                        <tr style="border-collapse:collapse">
+                            <td align="center" bgcolor="#333" style="padding:0;Margin:0;background-color:#333333">
+                                <table class="es-footer-body" cellspacing="0" cellpadding="0" bgcolor="#333"
+                                    align="center"
+                                    style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-color:#333333;width:100%">
+                                    <tbody>
+                                        <tr style="border-collapse:collapse">
+                                            <td align="left"
+                                                style="Margin:0;padding-top:20px;padding-bottom:20px;padding-left:20px;padding-right:20px">
+                                                <table cellspacing="0" cellpadding="0" width="100%"
+                                                    style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
+                                                    <tbody>
+                                                        <tr style="border-collapse:collapse">
+                                                            <td align="left" style="padding:0;Margin:0;width:560px">
+                                                                <table width="100%" cellspacing="0" cellpadding="0"
+                                                                    role="presentation"
+                                                                    style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
+                                                                    <tbody>
+                                                                        <tr style="border-collapse:collapse">
+                                                                            <td align="center" style="padding:0;Margin:0">
+                                                                                <p
+                                                                                    style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:14px;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#FFFFFF">
+                                                                                    <a target="_blank"
+                                                                                        style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;text-decoration:underline;color:#FFFFFF"
+                                                                                        href="https://www.{{replace _accountInfo.TradingName "Swarovski" "swarovski"}}.com.mx/account#/orders">Pedidos</a>&nbsp; &nbsp;
+                                                                                    |&nbsp; &nbsp; <a target="_blank"
+                                                                                        style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;text-decoration:underline;color:#FFFFFF"
+                                                                                        href="https://www.{{replace _accountInfo.TradingName "Swarovski" "swarovski"}}.com.mx/politica-de-cancelacion">Devolución</a>&nbsp; &nbsp;
+                                                                                    |&nbsp; &nbsp; <a target="_blank"
+                                                                                        style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;text-decoration:underline;color:#FFFFFF"
+                                                                                        href="https://www.{{replace _accountInfo.TradingName "Swarovski" "swarovski"}}.com.mx/terminos-y-condiciones">Envío</a></p>
+                                                                                <p
+                                                                                    style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:14px;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#FFFFFF">
+                                                                                    <br></p>
+                                                                                <p
+                                                                                    style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:14px;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#FFFFFF">
+                                                                                    No puede encontrar lo que está buscando? Contacte con el equipo <a
+                                                                                        target="_blank"
+                                                                                        style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;text-decoration:underline;color:#FFFFFF"
+                                                                                        href="https://www.{{replace _accountInfo.TradingName "Swarovski" "swarovski"}}.com.mx/contactenos">Swarovski Online</a>.</p>
+                                                                                <p
+                                                                                    style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:14px;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#FFFFFF">
+                                                                                    <br></p>
+                                                                                <p
+                                                                                    style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:14px;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#FFFFFF">
+                                                                                    <strong>Horario de Apertura</strong></p>
+                                                                                <p
+                                                                                    style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:14px;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#FFFFFF">
+                                                                                    <strong>Lunes - Viernes: 9hs a 18hs</strong></p>
+                                                                                <p
+                                                                                    style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:14px;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#FFFFFF">
+                                                                                    <strong>Sábado y Feriados: <a target="_blank"
+                                                                                        style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:14px;text-decoration:underline;color:#FFFFFF"
+                                                                                        href="https://www.{{replace _accountInfo.TradingName "Swarovski" "swarovski"}}.com.mx/contactenos">Clic aquí</a></strong></p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr style="border-collapse:collapse">
+                                                                            <td align="center"
+                                                                                style="padding:0;Margin:0;padding-top:15px">
+
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</body>
+
+</html>
