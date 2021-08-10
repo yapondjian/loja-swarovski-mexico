@@ -377,6 +377,155 @@ $(document).ready(function () {
 	}, 1200);
 });
 
+let giftwrapping = {
+    renderElement:function(){
+        let element = `
+        <section class="giftwrapping">
+            <div class="giftwrapping__content">
+                <div class="giftwrapping__top">
+                    <div class="giftwrapping__inputbox">
+                        <input type="checkbox" name="acceptgift" id="acceptgift" class="acceptgift">
+                        <label for="acceptgift" class="acceptgift">
+                            Agregar bolsa de regalo*
+                        </label>
+                    </div>
+                    <div class="giftwrapping__text">
+                        <p class="giftwrapping__paragraph">
+                            Haz que el regalo sea aún más especial incluyendo una bolsa premium con el logo de la marca y un envoltorio colorido.
+                        </p>
+                        <p class="giftwrapping__paragraph">
+                            <strong>Nota:</strong>
+                            Al elegir la opción de regalo, todos sus artículos se envolverán dentro de una misma bolsa de regalo.
+                        </p>
+                        <p class="giftwrapping__paragraph">
+                            <strong>Sostenibilidad:</strong>
+                            • Nuestros nuevos materiales de envoltura se han elegido pensando en nuestro hermoso planeta.
+                        </p>
+                    </div>
+                </div>	
+                <div class="giftwrapping__products productlist__gifts">
+                    
+                        <div class="productlist__gifts" data-sku="3506" data-seller="1">
+                            <div class="productlist__image">
+                                <img src="https://newswarovskimexico.vteximg.com.br/arquivos/ids/180972_2/5618129.jpg"/>
+                            </div>
+                            <div class="productlist__text">
+                                <h3 class="productlist__title">Sacola de presente</h3>
+                                <p class="productlist__content">Sacola de presente</p>
+                            </div>
+                            <div class="productlist__input">
+                                <input type="checkbox" class="acceptgift" name="acceptgift_product1" id="acceptgift_product1">
+                                <label for="acceptgift_product1" class="acceptgift"></label>
+                            </div>
+                        </div>
+                    
+                    <!-- 
+                    <div class="productlist__gifts" data-sku="3506" data-seller="1">
+                        <div class="productlist__image">
+                            <img src="https://newswarovskimexico.vteximg.com.br/arquivos/ids/180972_2/5618129.jpg"/>
+                        </div>
+                        <div class="productlist__text">
+                            <h3 class="productlist__title">Sacola de presente</h3>
+                            <p class="productlist__content">Sacola de presente</p>
+                        </div>
+                        <div class="productlist__input">
+                        <input type="checkbox" class="acceptgift" name="acceptgift_product2" id="acceptgift_product2">
+                        <label for="acceptgift_product2" class="acceptgift"></label>
+                        </div>
+                    </div>
+                    -->
+                </div>
+            </div>
+        </section>
+        `;
+
+        if($('.giftwrapping').length == 0){
+            $(element).appendTo('#cartLoadedDiv .cart');
+        }
+    },
+
+    showOptions:function(){
+        $('.giftwrapping__inputbox input').click(function(){
+
+            if($(this).is(':checked')){
+                $('.giftwrapping__products').addClass('giftwrapping__products--active')
+            }else{
+                $('.giftwrapping__products').removeClass('giftwrapping__products--active')
+                // giftwrapping.removeToCart()
+                if($('#acceptgift_product1').is(':checked')){
+                    $('#acceptgift_product1').attr('checked', false)
+                    giftwrapping.removeToCart()
+                }
+            }
+            
+            
+        })
+    },
+    sendToCart:function(){
+
+        $('.productlist__input input').click(function(){
+
+            if($(this).is(':checked')){
+
+                const item = {
+                    id: $(this).parents('.productlist__gifts').data().sku,
+                    quantity: 1,
+                    seller: $(this).parents('.productlist__gifts').data().seller
+                };
+                vtexjs.checkout.addToCart([item], null, vtexjs.checkout.orderForm.salesChannel)
+
+            }else{
+                giftwrapping.removeToCart()
+            }
+
+            
+
+        })
+        
+    },
+    removeToCart:function(){
+        vtexjs.checkout.getOrderForm()
+        .then(function(orderForm) {
+        
+            orderForm.items.filter((el, i)=>{
+                if(el.name.indexOf('regalo') > 0){
+
+                    const itemsToRemove = [
+                        {
+                            "index": i,
+                            "quantity": 0,
+                        }
+                    ]
+                    return vtexjs.checkout.removeItems(itemsToRemove); 
+                    
+                }
+            })    
+        })
+    },
+    
+    init:function(){
+        this.renderElement()
+        this.showOptions()
+        this.sendToCart()
+    }
+}
+
+$(window).on('orderFormUpdated.vtex', function(evt, orderForm) {
+    giftwrapping.init()
+});
+
+// if(window.location.href.indexOf('myvtex') > 0){
+//     $(window).on('orderFormUpdated.vtex', function(evt, orderForm) {
+//         giftwrapping.init()
+
+//         // if($('.giftwrapping__products--active').length == 0){
+//         //     giftwrapping.removeToCart()
+//         // }
+//     });
+    
+// }
+
+
 /***************************************************** */
 /****************** CHECKOUT ANTIGO ****************** */
 /***************************************************** */
