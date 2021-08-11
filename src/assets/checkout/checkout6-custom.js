@@ -410,8 +410,8 @@ let giftwrapping = {
                                 <img src="https://newswarovskimexico.vteximg.com.br/arquivos/ids/180972_2/5618129.jpg"/>
                             </div>
                             <div class="productlist__text">
-                                <h3 class="productlist__title">Sacola de presente</h3>
-                                <p class="productlist__content">Sacola de presente</p>
+                                <h3 class="productlist__title">Bolsa de regalo</h3>
+                                <p class="productlist__content"> </p>
                             </div>
                             <div class="productlist__input">
                                 <input type="checkbox" class="acceptgift" name="acceptgift_product1" id="acceptgift_product1">
@@ -502,16 +502,44 @@ let giftwrapping = {
             })    
         })
     },
-    
+    checkProductQuantity: function(){
+        setInterval(()=>{
+            $('.product-item').each(function(){
+                if($(this).data().sku == "3506"){
+                    $(this).find('.quantity').css('opacity', 0).css('pointer-events', 'none')
+                    $(this).find('.list-price').hide()
+                } 
+            })
+        },400)
+    },  
     init:function(){
         this.renderElement()
         this.showOptions()
         this.sendToCart()
+        this.checkProductQuantity()
     }
 }
 
 $(window).on('orderFormUpdated.vtex', function(evt, orderForm) {
     giftwrapping.init()
+
+    if($('#acceptgift').is(':checked') == false){
+        orderForm.items.filter((el, i)=>{
+            if(el.name.indexOf('regalo') > 0){
+    
+                const itemsToRemove = [
+                    {
+                        "index": i,
+                        "quantity": 0,
+                    }
+                ]
+                return vtexjs.checkout.removeItems(itemsToRemove); 
+                
+            }
+        }) 
+    }
+
+    
 });
 
 // if(window.location.href.indexOf('myvtex') > 0){
