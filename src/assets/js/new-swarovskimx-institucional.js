@@ -68,7 +68,7 @@ var newSwarovskiInstitucional = {
         e.preventDefault();
         $("#form-fatura input[type='submit']").val("Enviando").removeClass('btn-error');;
 
-        cont = 0
+        let cont = 0
         $('.input-content input').each(function(){
           if($(this).attr('value') != "Enviando"){
             if($(this).val() == ""){
