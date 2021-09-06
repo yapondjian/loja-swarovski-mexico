@@ -239,12 +239,12 @@
             position: relative;
 
             &-one {
-                background: url("/arquivos/banner-setembro1.jpg") center center no-repeat;
+                background: url("/arquivos/B2C_BRAND_VISUAL-SWAROVSKI-COLLAGE-v2_OF-GL_GL_TT_LD.jpg") center center no-repeat;
                 background-size: cover;
                 position: relative;
 
                 @media (max-width: 640px) {
-                    background: url("/arquivos/banner-setembro1-mob.jpg") center center no-repeat;
+                    background: url("/arquivos/B2C_BRAND_VISUAL-SWAROVSKI-COLLAGE-v2_OF-GL_GL_TT_MOB.jpg") center center no-repeat;
                     height: 100vh;
                     align-items: center;
                     justify-content: flex-end;
