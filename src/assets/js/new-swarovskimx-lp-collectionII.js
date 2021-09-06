@@ -59,7 +59,7 @@ var newSwarovskiCollection = {
 
     if (window.tituloFullPage) {
       $('<h1 class="slider-banner--fullpage--title"></h1>').prependTo('.slider-banner--fullpage--header[data-element="0"]')
-      $('.slider-banner--fullpage--title').text(window.tituloFullPage)
+      $('.slider-banner--fullpage--header[data-element="0"] .slider-banner--fullpage--title').text(window.tituloFullPage)
     }
     window.bannersFullPage.forEach((el) => {
       $(`<div class="slider-banner--fullpage--slider-item">
@@ -76,7 +76,7 @@ var newSwarovskiCollection = {
 
     if (window.tituloFullPage2) {
       $('<h1 class="slider-banner--fullpage--title"></h1>').prependTo('.slider-banner--fullpage--header[data-element="1"]')
-      $('.slider-banner--fullpage--title').text(window.tituloFullPage)
+      $('.slider-banner--fullpage--header[data-element="1"] .slider-banner--fullpage--title').text(window.tituloFullPage2)
     }
     window.bannersFullPage2.forEach((el) => {
       $(`<div class="slider-banner--fullpage--slider-item">
@@ -93,7 +93,7 @@ var newSwarovskiCollection = {
 
     if (window.tituloFullPage3) {
       $('<h1 class="slider-banner--fullpage--title"></h1>').prependTo('.slider-banner--fullpage--header[data-element="2"]')
-      $('.slider-banner--fullpage--title').text(window.tituloFullPage2)
+      $('.slider-banner--fullpage--header[data-element="2"] .slider-banner--fullpage--title').text(window.tituloFullPage3)
     }
     window.bannersFullPage3.forEach((el) => {
       $(`<div class="slider-banner--fullpage--slider-item">
