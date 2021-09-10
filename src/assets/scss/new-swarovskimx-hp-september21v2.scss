@@ -925,7 +925,9 @@
             
 
             &:after {
-                content: 'Compre o look';
+                content: 'Compra el look';
+                pointer-events: none;
+                
                 @extend %reset-link;
                 @extend %cta-img; 
 
