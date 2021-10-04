@@ -472,44 +472,127 @@
 
                 div {
                     display: flex;
+                    flex-direction: column;
                     justify-content: center;
                     align-items: center;
                     width: 100%;
+                    margin: 0 auto;
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    
                     @include desktop {
-                        @include propVw("max-width", 475);
-                        @include propVw("margin-bottom", 140);
+                        @include propVw("max-width", 720);
+                        @include propVw("bottom", 140);
                     }
+    
                     @include mobile {
-                        flex-direction: column;
                         max-width: 230px;
+                        @include propVw("bottom", 70);
                     }
+    
+                    h2 {
+                        @include desktop {
+                            @include propVw("font-size", 50);
+                        }
+    
+                        @include mobile {
+                            font-size: 36px;
+                            line-height: 50px;
+                        }
+    
+                        text-align: center;
+                        color: $branco;
+                        font-family: "Noto Serif",
+                        serif;
+                    }
+    
+                    h3 {
+                        @include desktop {
+                            @include propVw("font-size", 18);
+                            @include propVw("margin-bottom", 35);
+                        }
+    
+                        @include mobile {
+                            height: 40px;
+                            font-size: 16px;
+                            line-height: 20px;
+                            margin: 10px 0 30px;
+                        }
+    
+                        text-align: center;
+                        color: $branco;
+                        font-family: "Noto Sans";
+                    }
+    
                     a {
+                        background: $branco;
                         width: 100%;
                         border: 1px $branco solid;
                         font-family: "Noto Sans";
-                        color: $branco;
+                        color: $swan_black;
                         text-align: center;
                         text-decoration: none;
                         display: flex;
                         align-items: center;
-                        justify-content: center;                
-        
+                        justify-content: center;
+    
                         @include desktop {
                             @include propVw("font-size", 16);
                             @include propVw("line-height", 36);
                             @include propVw("height", 40);
                             @include propVw("max-width", 230);
                         }
+    
                         @include mobile {
                             height: 40px;
                             font-size: 16px;
                             line-height: 38px;
                         }
+    
                         &:first-child {
                             color: $swan_black;
                             background: $branco;
+    
                             @include mobile {
                                 margin: 0 0 10px 0;
+                            }
+                        }
+                    }
+
+                    span {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        width: 100%;
+                        a {
+                            width: 100%;
+                            border: 1px $branco solid;
+                            font-family: "Noto Sans";
+                            color: $swan_black;
+                            text-align: center;
+                            text-decoration: none;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;                
+            
+                            @include desktop {
+                                @include propVw("font-size", 16);
+                                @include propVw("line-height", 36);
+                                @include propVw("height", 40);
+                                @include propVw("max-width", 230);
+                            }
+                            @include mobile {
+                                height: 40px;
+                                font-size: 16px;
+                                line-height: 38px;
+                            }
+                            &:first-child {
+                                color: $swan_black;
+                                background: $branco;
+                                @include mobile {
+                                    margin: 0 0 10px 0;
+                                }
                             }
                         }
                     }
