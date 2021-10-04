@@ -151,7 +151,7 @@ var newSwarovskilp1 = {
       player = new window.YT.Player("player", {
         height: "390",
         width: "640",
-        videoId: "T3KO8UbIHP8",
+        videoId: $('.home-banner--principal--slide-video').data().video,
         playerVars: {
           mute: 1,
           autoplay: 1,
@@ -167,7 +167,7 @@ var newSwarovskilp1 = {
           showsearch: 0,
           modestbranding: 1,
           theme: 'dark',
-          playlist: "T3KO8UbIHP8"
+          playlist: $('.home-banner--principal--slide-video').data().video
         },
         events: {
           onReady: onPlayerReady,
