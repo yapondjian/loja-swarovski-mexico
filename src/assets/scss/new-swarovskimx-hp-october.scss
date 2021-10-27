@@ -327,12 +327,12 @@
                     
                 }
                 &-one{
-                    background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-12_OF_GL_300DPI_RGB.tif_GL_TT_HP_LD.jpg") center center no-repeat;
+                    background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-12_OF_GL_300DPI_RGB.tif_GL_TT_HP_LD.jpg?v=1") center center no-repeat;
                     background-size: cover;
                     position: relative;
 
                     @media (max-width: 640px) {
-                        background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-12_OF_GL_300DPI_RGB.tif_GL_TT_HP_MOB.jpg") center center no-repeat;            
+                        background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-12_OF_GL_300DPI_RGB.tif_GL_TT_HP_MOB.jpg?v=1") center center no-repeat;            
                         height: 100vh;
                         align-items: center;
                         justify-content: flex-end;
@@ -424,12 +424,12 @@
                     }
                 }
                 &-two {
-                    background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-26_OF_GL_300DPI_RGB.tif_GL_TT_HP_LD.jpg") center center no-repeat;
+                    background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-26_OF_GL_300DPI_RGB.tif_GL_TT_HP_LD.jpg?v=1") center center no-repeat;
                     background-size: cover;
                     position: relative;
 
                     @media (max-width: 640px) {
-                        background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-26_OF_GL_300DPI_RGB.tif_GL_TT_HP_MOB.jpg") center center no-repeat;            
+                        background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-26_OF_GL_300DPI_RGB.tif_GL_TT_HP_MOB.jp?v=1") center center no-repeat;            
                         height: 100vh;
                         align-items: center;
                         justify-content: flex-end;
@@ -532,12 +532,12 @@
                     }
                 }
                 &-three {
-                    background: url("/arquivos/B2C_BRAND_VISUAL_IW-PARIS7_SL_GL_300DPI_RGB.jpg_GL_TT_HP_LD.jpg") center center no-repeat;
+                    background: url("/arquivos/B2C_BRAND_VISUAL_IW-PARIS7_SL_GL_300DPI_RGB.jpg_GL_TT_HP_LD.jpg?v=2") center center no-repeat;
                     background-size: cover;
                     position: relative;
 
                     @media (max-width: 640px) {
-                        background: url("/arquivos/B2C_BRAND_VISUAL_IW-PARIS7_SL_GL_300DPI_RGB.jpg_GL_TT_HP_MOB.jpg") center center no-repeat;            
+                        background: url("/arquivos/B2C_BRAND_VISUAL_IW-PARIS7_SL_GL_300DPI_RGB.jpg_GL_TT_HP_MOB.jpg?v=1") center center no-repeat;            
                         height: 100vh;
                         align-items: center;
                         justify-content: flex-end;
@@ -697,7 +697,7 @@
                     right: 0;
                     
                     @include desktop {
-                        @include propVw("max-width", 900);
+                        max-width: 1300px;
                         @include propVw("bottom", 140);
                     }
     
@@ -868,11 +868,11 @@
             }
 
             h1 {
-                @include propVw("font-size", 36);
+                font-size: 36px;
                 @include propVw("line-height", 49);
                 margin: 20px 0 10px;
                 color: $swan_black;
-                font-family: "Noto Sans";
+                font-family: "Noto Serif";
                 text-align: center;
             }
     
@@ -1338,7 +1338,7 @@
                 margin-bottom: 30px;
                 font-family: 'Noto Serif';
                 @include desktop {
-                    @include propVw("font-size", 30);
+                    font-size: 36px;
                     @include propVw("margin-bottom", 20);
                 }
 
@@ -1456,6 +1456,19 @@
                             font-size: 13px;
                         }
                     }
+                    > div {
+                        @include desktop {
+                            height: 580px;
+                            position: relative;
+                            p {
+                                &:last-child {
+                                    position: absolute;
+                                    bottom: 0;
+                                    left: 0;
+                                }
+                            }
+                        }
+                    }
                 }
             }      
             &-titulo {
@@ -1485,7 +1498,7 @@
                 @include propVw("height", 650);
             }
             @include mobile {
-                background:url('/arquivos/B2C_PACKAGING_VISUAL-PACK-7-HOR_SL_GL_300DPI_RGB.tif_GL_TSV_TAB.jpg') center center no-repeat;
+                background:url('/arquivos/B2C_PACKAGING_VISUAL-PACK-7-HOR_SL_GL_300DPI_RGB.tif_GL_TSV_TAB.jpg?v=1') center center no-repeat;
                 height: 500px;
                 background-size: contain;
             }
@@ -1589,18 +1602,18 @@
             }
         }
         &-wonderlab {
-            background:url('/arquivos/B2C_BRAND_VISUAL-BTS-6_OF_GL_300DPI_RGB.tif_GL_TT_LD.jpg') center center no-repeat;
-            background-size: cover;
+            background:url('/arquivos/B2C_BRAND_VISUAL-BTS-6_OF_GL_300DPI_RGB.tif_GL_TT_LD.jpg?v=1') center center no-repeat;
+            background-size: contain;
             width: 100%;
             display: flex;
             align-items: center;
             @include desktop {
-                @include propVw("height", 650);
+                @include propVw("height", 550);
                 @include propVw("margin-top", 100);
                 @include propVw("margin-bottom", 70);
             }
             @include mobile {
-                background:url('/arquivos/B2C_BRAND_VISUAL-BTS-6_OF_GL_300DPI_RGB.tif_GL_TT_MOB.jpg') center center no-repeat;
+                background:url('/arquivos/B2C_BRAND_VISUAL-BTS-6_OF_GL_300DPI_RGB.tif_GL_TT_MOB.jpg?v=1') center center no-repeat;
                 height: 500px;
                 background-size: cover;
                 margin-top: 50px;
