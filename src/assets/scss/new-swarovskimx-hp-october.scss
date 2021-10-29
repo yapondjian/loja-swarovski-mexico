@@ -417,13 +417,13 @@
                     h2{
                         z-index: 2;
                         @include desktop {
-                            text-align: left;
+                            text-align: left !important;
                         }
                     }
                     h3{
                         z-index: 2;
                         @include desktop {
-                            text-align: left;
+                            text-align: left !important;
                         }
                         @include mobile {
                             height: auto !important
