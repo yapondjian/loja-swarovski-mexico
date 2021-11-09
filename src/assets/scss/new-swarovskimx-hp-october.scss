@@ -1,5 +1,6 @@
 @import "config";
-%cta-img{
+
+%cta-img {
     @extend %reset-link;
     color: $branco;
     @include propVw("font-size", 13);
@@ -21,13 +22,13 @@
 
 .productEp {
 
-    .home{
+    .home {
         .visible-desk {
             @include mobile {
                 display: none;
             }
         }
-    
+
         .visible-mobile {
             @include desktop {
                 display: none;
@@ -44,43 +45,44 @@
             @include mobile {
                 @include propVw("margin-bottom", 10);
             }
-    
+
             &--content {
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
                 align-items: center;
                 width: 100%;
-                
+
                 &--img {
                     @include desktop {
                         @include propVw("width", 1100);
                     }
-    
+
                     @include mobile {
                         width: 100%;
                         height: auto;
                     }
-    
-                    .box-banner{
+
+                    .box-banner {
                         position: relative;
+
                         img {
                             @include desktop {
                                 @include propVw("width", 1100);
                             }
-    
+
                             @include mobile {
                                 width: 100%;
                                 height: auto;
                             }
-    
+
                             height: auto;
                         }
-    
-                        .cta-img{
+
+                        .cta-img {
                             @extend %reset-link;
-                            @extend %cta-img;                        
-                            
+                            @extend %cta-img;
+
                             @include mobile {
                                 font-size: 14px;
                                 margin: 0 auto;
@@ -88,12 +90,12 @@
                                 width: 100%;
                                 bottom: 20px;
                             }
-    
-                            &-white{
+
+                            &-white {
                                 @extend %cta-img;
                                 color: $swan_black;
-                                background:  $branco;
-    
+                                background: $branco;
+
                                 @include mobile {
                                     font-size: 14px;
                                     margin: 0 auto;
@@ -105,46 +107,47 @@
                         }
                     }
                 }
-    
+
                 &--txt {
                     width: 100%;
                     display: inline-block;
                     @include propVw("max-width", 1100);
                     margin: 15px auto;
-    
+
                     h2 {
                         color: $swan_black;
                         font-family: "Noto Sans";
                         text-align: center;
-    
+
                         @include desktop {
                             @include propVw("font-size", 35);
                             @include propVw("margin-bottom", 20);
                         }
-    
+
                         @include mobile {
                             font-size: 24px;
                             margin: 20px;
                         }
                     }
-    
+
                     p {
                         color: $swan_black;
                         font-family: "Noto Sans";
                         text-align: center;
-    
+
                         @include desktop {
                             @include propVw("margin-top", 10);
                             @include propVw("font-size", 20);
                             @include propVw("line-height", 24);
                         }
+
                         @include mobile {
                             font-size: 14px;
                             line-height: 22px;
                             margin: 0 15px 15px;
                         }
                     }
-    
+
                     a {
                         width: 100%;
                         background: $swan_black;
@@ -155,13 +158,14 @@
                         text-align: center;
                         margin: 0 auto;
                         font-family: "Noto Sans";
+
                         @include desktop {
                             @include propVw("font-size", 13);
                             @include propVw("max-width", 270);
                             @include propVw("height", 40);
                             @include propVw("line-height", 36);
                         }
-    
+
                         @include mobile {
                             font-size: 16px;
                             margin: 0 auto 20px;
@@ -172,7 +176,7 @@
                     }
                 }
             }
-    
+
             .slick-arrow {
                 border: 0;
                 background: none;
@@ -180,10 +184,10 @@
                 position: absolute;
                 top: 45%;
                 z-index: 1;
-    
+
                 &.slick-prev {
                     @include propVw('left', -60);
-    
+
                     &:before {
                         content: '';
                         background-image: $arrow-right;
@@ -195,10 +199,10 @@
                         display: inline-block;
                     }
                 }
-    
+
                 &.slick-next {
                     @include propVw('right', -55);
-    
+
                     &:before {
                         content: '';
                         background-image: $arrow-right;
@@ -209,9 +213,9 @@
                         display: inline-block;
                     }
                 }
-    
+
             }
-    
+
             .slick-dots {
                 display: flex !important;
                 justify-content: center;
@@ -219,15 +223,15 @@
                 position: absolute;
                 left: 0;
                 width: 100%;
-    
+
                 li {
                     @extend %reset-list;
                     margin: 0 3px;
-    
+
                     &.slick-active button {
                         background: #fff;
                     }
-    
+
                     button {
                         background: #000;
                         width: 14px !important;
@@ -244,10 +248,10 @@
         &-banner--principal {
             display: block;
 
-            &--slide{
+            &--slide {
                 position: relative;
 
-                &-video{
+                &-video {
                     background-size: cover;
                     background-position: center;
                     background-repeat: no-repeat;
@@ -261,21 +265,25 @@
                         @include propVw('padding-bottom', 70)
                     }
 
-                    h2, h3, div{
+                    h2,
+                    h3,
+                    div {
                         z-index: 1;
                     }
 
-                    a:first-child{
+                    a:first-child {
                         @include desktop {
                             margin-right: 5px;
                         }
                     }
-                    a:last-child{
+
+                    a:last-child {
                         @include desktop {
                             margin-left: 5px;
                         }
                     }
-                    > p {
+
+                    >p {
                         position: absolute;
                         z-index: 1;
                         overflow: hidden;
@@ -285,14 +293,17 @@
                         display: block !important;
                         width: 100%;
                         max-width: 100%;
-                        @include mobile{
+
+                        @include mobile {
                             top: 0;
                             padding-top: 0;
                             height: 100vh;
                         }
+
                         @media screen and (min-width: 767px) and (max-width: 1366px) {
                             padding-top: 56.25%;
                         }
+
                         iframe {
                             position: absolute;
                             left: 0;
@@ -300,19 +311,21 @@
                             height: 100%;
                             border: 0;
                             top: 0px;
-                            
+
                             @media screen and (min-width: 767px) and (max-width: 1366px) {
                                 @include propVw("top", -20);
                                 width: 110%;
                                 height: 110%;
                             }
-                            @include mobile{
+
+                            @include mobile {
                                 top: 0;
                                 width: 180vh;
                                 height: 100vh;
                                 left: -50vh;
                             }
                         }
+
                         &:after {
                             content: '';
                             display: block;
@@ -324,35 +337,44 @@
                             left: 0;
                         }
                     }
-                    
+
                 }
+
                 &-promocional {
                     background: url("/arquivos/BANNER1920x880_2-01.jpg") center center no-repeat;
                     background-size: cover;
                     position: relative;
 
+                    @media(max-width: 1366px) {
+                        div {
+                            bottom: 5.2489vw!important;
+
+                        }
+                    }
+
                     @media (max-width: 640px) {
-                        background: url("/arquivos/BANNER759x950_1-01.jpg") center center no-repeat !important;    
-                        background-size: cover !important;        
+                        background: url("/arquivos/BANNER759x950_1-01.jpg") center center no-repeat !important;
+                        background-size: cover !important;
                         height: 100vh;
                         align-items: center;
                         justify-content: flex-end;
                         padding-bottom: 0 !important;
-                   
+
                     }
 
-                    a:first-child{
+                    a:first-child {
                         @include desktop {
                             margin-right: 5px;
                         }
                     }
-                    a:last-child{
+
+                    a:last-child {
                         @include desktop {
                             margin-left: 5px;
                         }
                     }
 
-                    > p {
+                    >p {
                         position: absolute;
                         overflow: hidden;
                         padding-top: 71.25%;
@@ -360,35 +382,41 @@
                         bottom: 0;
                         display: block !important;
                         width: 100%;
-                        @include mobile{
+
+                        @include mobile {
                             top: -220px;
                             padding-top: 0;
                             height: 780px;
                         }
+
                         @media screen and (min-width: 767px) and (max-width: 1366px) {
                             padding-top: 56.25%;
                             top: -45px;
                         }
+
                         iframe {
                             position: absolute;
                             left: 0;
                             width: 100%;
                             height: 100%;
                             border: 0;
-                            
-                            @include desktop{
+
+                            @include desktop {
                                 @include propVw("top", 145);
                             }
+
                             @media screen and (min-width: 767px) and (max-width: 1366px) {
                                 top: 0px;
                             }
-                            @include mobile{
+
+                            @include mobile {
                                 top: 0;
                                 width: 1000px;
                                 height: 1000px;
                                 margin-left: -292px;
                             }
                         }
+
                         &:after {
                             content: '';
                             display: block;
@@ -400,64 +428,72 @@
                             left: 0;
                         }
                     }
+
                     video {
                         position: relative;
                         z-index: -1;
-            
+
                         @include desktop {
                             width: 100%;
                         }
-            
+
                         @include mobile {
                             width: auto;
                             height: 100vh;
                         }
                     }
 
-                    h2{
+                    h2 {
                         z-index: 2;
+
                         @include desktop {
                             text-align: left !important;
                         }
                     }
-                    h3{
+
+                    h3 {
                         z-index: 2;
+
                         @include desktop {
                             text-align: left !important;
                         }
+
                         @include mobile {
                             height: auto !important
                         }
-                        &+div{
+
+                        &+div {
                             z-index: 2;
                         }
                     }
                 }
-                &-one{
+
+                &-one {
                     background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-12_OF_GL_300DPI_RGB.tif_GL_TT_HP_LD.jpg?v=1") center center no-repeat;
                     background-size: cover;
                     position: relative;
 
                     @media (max-width: 640px) {
-                        background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-12_OF_GL_300DPI_RGB.tif_GL_TT_HP_MOB.jpg?v=1") center center no-repeat;            
+                        background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-12_OF_GL_300DPI_RGB.tif_GL_TT_HP_MOB.jpg?v=1") center center no-repeat;
                         height: 100vh;
                         align-items: center;
                         justify-content: flex-end;
                         @include propVw('padding-bottom', 70)
                     }
 
-                    a:first-child{
+                    a:first-child {
                         @include desktop {
                             margin-right: 5px;
                         }
                     }
-                    a:last-child{
+
+                    a:last-child {
                         @include desktop {
                             margin-left: 5px;
                         }
                     }
 
-                    > p {
+                    >p {
                         position: absolute;
                         overflow: hidden;
                         padding-top: 71.25%;
@@ -465,35 +501,41 @@
                         bottom: 0;
                         display: block !important;
                         width: 100%;
-                        @include mobile{
+
+                        @include mobile {
                             top: -220px;
                             padding-top: 0;
                             height: 780px;
                         }
+
                         @media screen and (min-width: 767px) and (max-width: 1366px) {
                             padding-top: 56.25%;
                             top: -45px;
                         }
+
                         iframe {
                             position: absolute;
                             left: 0;
                             width: 100%;
                             height: 100%;
                             border: 0;
-                            
-                            @include desktop{
+
+                            @include desktop {
                                 @include propVw("top", 145);
                             }
+
                             @media screen and (min-width: 767px) and (max-width: 1366px) {
                                 top: 0px;
                             }
-                            @include mobile{
+
+                            @include mobile {
                                 top: 0;
                                 width: 1000px;
                                 height: 1000px;
                                 margin-left: -292px;
                             }
                         }
+
                         &:after {
                             content: '';
                             display: block;
@@ -505,38 +547,41 @@
                             left: 0;
                         }
                     }
+
                     video {
                         position: relative;
                         z-index: -1;
-            
+
                         @include desktop {
                             width: 100%;
                         }
-            
+
                         @include mobile {
                             width: auto;
                             height: 100vh;
                         }
                     }
 
-                    h2{
+                    h2 {
                         z-index: 2;
                     }
-                    h3{
+
+                    h3 {
                         z-index: 2;
 
-                        &+div{
+                        &+div {
                             z-index: 2;
                         }
                     }
                 }
+
                 &-two {
                     background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-26_OF_GL_300DPI_RGB.tif_GL_TT_HP_LD.jpg?v=1") center center no-repeat;
                     background-size: cover;
                     position: relative;
 
                     @media (max-width: 640px) {
-                        background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-26_OF_GL_300DPI_RGB.tif_GL_TT_HP_MOB.jpg?v=1") center center no-repeat;            
+                        background: url("/arquivos/B2C_BRAND_VISUAL-FASHION-SHOW-26_OF_GL_300DPI_RGB.tif_GL_TT_HP_MOB.jpg?v=1") center center no-repeat;
                         height: 100vh;
                         align-items: center;
                         justify-content: flex-end;
@@ -544,18 +589,19 @@
                         @include propVw('padding-bottom', 70)
                     }
 
-                    a:first-child{
+                    a:first-child {
                         @include desktop {
                             margin-right: 5px;
                         }
                     }
-                    a:last-child{
+
+                    a:last-child {
                         @include desktop {
                             margin-left: 5px;
                         }
                     }
 
-                    > p {
+                    >p {
                         position: absolute;
                         overflow: hidden;
                         padding-top: 71.25%;
@@ -563,35 +609,41 @@
                         bottom: 0;
                         display: block !important;
                         width: 100%;
-                        @include mobile{
+
+                        @include mobile {
                             top: -220px;
                             padding-top: 0;
                             height: 780px;
                         }
+
                         @media screen and (min-width: 767px) and (max-width: 1366px) {
                             padding-top: 56.25%;
                             top: -45px;
                         }
+
                         iframe {
                             position: absolute;
                             left: 0;
                             width: 100%;
                             height: 100%;
                             border: 0;
-                            
-                            @include desktop{
+
+                            @include desktop {
                                 @include propVw("top", 145);
                             }
+
                             @media screen and (min-width: 767px) and (max-width: 1366px) {
                                 top: 0px;
                             }
-                            @include mobile{
+
+                            @include mobile {
                                 top: 0;
                                 width: 1000px;
                                 height: 1000px;
                                 margin-left: -292px;
                             }
                         }
+
                         &:after {
                             content: '';
                             display: block;
@@ -603,67 +655,76 @@
                             left: 0;
                         }
                     }
+
                     video {
                         position: relative;
                         z-index: -1;
-            
+
                         @include desktop {
                             width: 100%;
                         }
-            
+
                         @include mobile {
                             width: auto;
                             height: 100vh;
                         }
                     }
 
-                    h2{
+                    h2 {
                         z-index: 2;
+
                         @include desktop {
-                            color:#000 !important;
+                            color: #000 !important;
                         }
+
                         @include mobile {
-                            color:#fff;
+                            color: #fff;
                         }
                     }
-                    h3{
+
+                    h3 {
                         z-index: 2;
+
                         @include desktop {
-                            color:#000 !important;
+                            color: #000 !important;
                         }
+
                         @include mobile {
-                            color:#fff;
+                            color: #fff;
                         }
-                        &+div{
+
+                        &+div {
                             z-index: 2;
                         }
                     }
                 }
+
                 &-three {
                     background: url("/arquivos/B2C_BRAND_VISUAL_IW-PARIS7_SL_GL_300DPI_RGB.jpg_GL_TT_HP_LD.jpg?v=2") center center no-repeat;
                     background-size: cover;
                     position: relative;
 
                     @media (max-width: 640px) {
-                        background: url("/arquivos/B2C_BRAND_VISUAL_IW-PARIS7_SL_GL_300DPI_RGB.jpg_GL_TT_HP_MOB.jpg?v=1") center center no-repeat;            
+                        background: url("/arquivos/B2C_BRAND_VISUAL_IW-PARIS7_SL_GL_300DPI_RGB.jpg_GL_TT_HP_MOB.jpg?v=1") center center no-repeat;
                         height: 100vh;
                         align-items: center;
                         justify-content: flex-end;
                         @include propVw('padding-bottom', 70)
                     }
 
-                    a:first-child{
+                    a:first-child {
                         @include desktop {
                             margin-right: 5px;
                         }
                     }
-                    a:last-child{
+
+                    a:last-child {
                         @include desktop {
                             margin-left: 5px;
                         }
                     }
 
-                    > p {
+                    >p {
                         position: absolute;
                         overflow: hidden;
                         padding-top: 71.25%;
@@ -671,35 +732,41 @@
                         bottom: 0;
                         display: block !important;
                         width: 100%;
-                        @include mobile{
+
+                        @include mobile {
                             top: -220px;
                             padding-top: 0;
                             height: 780px;
                         }
+
                         @media screen and (min-width: 767px) and (max-width: 1366px) {
                             padding-top: 56.25%;
                             top: -45px;
                         }
+
                         iframe {
                             position: absolute;
                             left: 0;
                             width: 100%;
                             height: 100%;
                             border: 0;
-                            
-                            @include desktop{
+
+                            @include desktop {
                                 @include propVw("top", 145);
                             }
+
                             @media screen and (min-width: 767px) and (max-width: 1366px) {
                                 top: 0px;
                             }
-                            @include mobile{
+
+                            @include mobile {
                                 top: 0;
                                 width: 1000px;
                                 height: 1000px;
                                 margin-left: -292px;
                             }
                         }
+
                         &:after {
                             content: '';
                             display: block;
@@ -711,46 +778,54 @@
                             left: 0;
                         }
                     }
+
                     video {
                         position: relative;
                         z-index: -1;
-            
+
                         @include desktop {
                             width: 100%;
                         }
-            
+
                         @include mobile {
                             width: auto;
                             height: 100vh;
                         }
                     }
 
-                    h2{
+                    h2 {
                         z-index: 2;
+
                         @include desktop {
-                            color:#000 !important;
+                            color: #000 !important;
                         }
+
                         @include mobile {
-                            color:#fff;
+                            color: #fff;
                         }
                     }
-                    h3{
+
+                    h3 {
                         z-index: 2;
+
                         @include desktop {
-                            color:#000 !important;
+                            color: #000 !important;
                         }
+
                         @include mobile {
-                            color:#fff;
+                            color: #fff;
                         }
-                        &+div{
+
+                        &+div {
                             z-index: 2;
                         }
                     }
                 }
+
                 // &-two{
                 //     background: url("/arquivos/diadocliente_desktop.png") center center no-repeat;
                 //     background-size: cover;
-    
+
                 //     @media (max-width: 640px) {
                 //         background: url("/arquivos/diadocliente_mobile.png") center center no-repeat;
                 //         height: 100vh;
@@ -784,14 +859,14 @@
                     max-height: 100vh;
                     @include propVw('padding-left', 50);
                 }
-        
+
                 @media (max-width: 1080px) {
                     height: 100vh;
                     align-items: center;
                     justify-content: flex-end;
                     @include propVw('padding-bottom', 70)
                 }
-                    
+
 
                 div {
                     display: flex;
@@ -803,51 +878,51 @@
                     position: absolute;
                     left: 0;
                     right: 0;
-                    
+
                     @include desktop {
                         max-width: 1100px;
                         @include propVw("bottom", 140);
                     }
-    
+
                     @include mobile {
                         max-width: 330px;
                         text-align: center;
                         @include propVw("bottom", 70);
                     }
-    
+
                     h2 {
                         @include desktop {
                             font-size: 47px;
                         }
-    
+
                         @include mobile {
                             font-size: 36px;
                             line-height: 50px;
                         }
-    
+
                         text-align: center;
                         color: $branco;
                         font-family: "Noto Serif";
                     }
-    
+
                     h3 {
                         @include desktop {
                             font-size: 21px;
                             @include propVw("margin-bottom", 35);
                         }
-    
+
                         @include mobile {
                             height: 40px;
                             font-size: 16px;
                             line-height: 20px;
                             margin: 10px 0 30px;
                         }
-    
+
                         text-align: center;
                         color: $branco;
                         font-family: "Noto Sans";
                     }
-    
+
                     a {
                         background: $branco;
                         width: 100%;
@@ -859,24 +934,24 @@
                         display: flex;
                         align-items: center;
                         justify-content: center;
-    
+
                         @include desktop {
                             font-size: 16px;
                             @include propVw("line-height", 36);
                             @include propVw("height", 40);
                             @include propVw("max-width", 230);
                         }
-    
+
                         @include mobile {
                             height: 40px;
                             font-size: 16px;
                             line-height: 38px;
                         }
-    
+
                         &:first-child {
                             color: $swan_black;
                             background: $branco;
-    
+
                             @include mobile {
                                 margin: 0 0 10px 0;
                             }
@@ -903,22 +978,25 @@
                             text-decoration: none;
                             display: flex;
                             align-items: center;
-                            justify-content: center;                
-            
+                            justify-content: center;
+
                             @include desktop {
                                 @include propVw("font-size", 16);
                                 @include propVw("line-height", 36);
                                 @include propVw("height", 40);
                                 @include propVw("max-width", 230);
                             }
+
                             @include mobile {
                                 height: 40px;
                                 font-size: 16px;
                                 line-height: 38px;
                             }
+
                             &:first-child {
                                 color: $swan_black;
                                 background: $branco;
+
                                 @include mobile {
                                     margin: 0 0 10px 0;
                                 }
@@ -927,28 +1005,32 @@
                     }
                 }
 
-                
-                
+
+
             }
-            
+
             h2 {
                 @include desktop {
                     @include propVw("font-size", 50);
                 }
+
                 @include mobile {
                     font-size: 36px;
                     line-height: 50px;
                     width: 300px;
                     text-align: center;
                 }
+
                 color: $branco;
                 font-family: "Noto Sans";
             }
+
             h3 {
                 @include desktop {
                     @include propVw("font-size", 18);
                     @include propVw("margin-bottom", 35);
                 }
+
                 @include mobile {
                     height: 40px;
                     font-size: 16px;
@@ -957,12 +1039,13 @@
                     margin: 10px 0 30px;
                     text-align: center;
                 }
+
                 color: $branco;
                 font-family: "Noto Sans";
             }
-            
+
         }
-        
+
         &-headline {
             display: flex;
             justify-content: center;
@@ -970,6 +1053,7 @@
             flex-direction: column;
             @include propVw("padding-top", 50);
             @include propVw("padding-bottom", 50);
+
             @include mobile {
                 @include propVw("padding-top", 20);
                 @include propVw("padding-bottom", 20);
@@ -983,30 +1067,35 @@
                 font-family: "Noto Serif";
                 text-align: center;
             }
-    
+
             h2 {
                 @include desktop {
                     @include propVw("font-size", 35);
                 }
+
                 @include mobile {
                     font-size: 20px;
                     margin: 0px;
                     @include propVw("padding-top", 0);
                 }
+
                 color: $swan_black;
                 font-family: "Noto Sans";
             }
+
             p {
                 font-family: "Noto Sans";
                 color: $swan_black;
                 width: 100%;
                 text-align: center;
+
                 @include desktop {
                     @include propVw("margin-top", 10);
                     @include propVw("font-size", 20);
                     @include propVw("line-height", 24);
                     @include propVw("max-width", 730);
                 }
+
                 @include mobile {
                     font-size: 14px;
                     line-height: 22px;
@@ -1017,24 +1106,29 @@
         }
 
 
-        &-collection-vertical {        
+        &-collection-vertical {
             margin: 40px auto !important;
             width: 100%;
-            background:#fff;
+            background: #fff;
+
             @include desktop {
                 @include propVw("padding-top", 30);
                 @include propVw("padding-bottom", 30);
             }
+
             @include mobile {
                 @include propVw("padding-top", 10);
                 @include propVw("padding-bottom", 10);
             }
+
             ul {
                 display: block;
                 text-align: center;
+
                 @include mobile {
                     display: block !important;
                     padding: 40px 0;
+
                     .arrow-prev {
                         position: absolute;
                         top: 25%;
@@ -1042,23 +1136,26 @@
                         transform: rotate(90deg) !important;
                         z-index: 10;
                     }
+
                     .arrow-next {
                         position: absolute;
                         top: 25%;
                         right: 0px;
                         transform: rotate(-90deg);
                         z-index: 10;
-                    }   
+                    }
+
                     .slick-list {
                         li {
                             img {
                                 width: 100% !important;
                                 max-width: 200px;
-                                margin:0 auto;
+                                margin: 0 auto;
                             }
                         }
                     }
                 }
+
                 li {
                     .prateleira-categoria--sale-product {
                         @include desktop {
@@ -1066,31 +1163,37 @@
                             margin: 0 auto;
                         }
                     }
+
                     .prateleira-categoria--price-product-installment {
                         span {
                             text-align: center;
                         }
                     }
+
                     .prateleira-categoria--price-product {
                         display: block !important;
+
                         a {
                             text-align: center !important;
                             display: block !important;
                         }
                     }
+
                     .prateleira-categoria--name-product {
                         a {
                             background: transparent !important;
-                            color:#000 !important;
+                            color: #000 !important;
                             padding: 0 !important;
                             display: block !important;
                             text-align: center;
                             margin: 0 auto;
+
                             span {
                                 display: block;
                             }
                         }
                     }
+
                     img {
                         @include desktop {
                             @include propVw("height", 170);
@@ -1098,38 +1201,45 @@
                             margin: 0 auto;
                         }
                     }
+
                     a {
                         background: transparent;
-                        color:#000;
+                        color: #000;
                         padding: 0;
                     }
                 }
             }
-            > div {
+
+            >div {
                 @include desktop {
                     display: grid;
                     align-items: flex-start;
                     grid-template-columns: 1fr 1fr;
                     gap: 20px;
                 }
+
                 img {
                     height: auto;
                     width: 100%;
                 }
+
                 @include desktop {
                     @include propVw("max-width", 1100);
                     margin-right: auto;
                     margin-left: auto;
-                } 
+                }
+
                 h2 {
                     color: #000;
                     font-family: "Noto Sans";
                     text-transform: uppercase;
+
                     @include desktop {
                         font-size: 16px;
                         // @include propVw("font-size", 18);
                         @include propVw("margin-top", 10);
                     }
+
                     @include mobile {
                         font-size: 12px;
                         margin-top: 10px;
@@ -1137,15 +1247,18 @@
                         text-align: center;
                     }
                 }
+
                 h3 {
                     color: #000;
                     font-family: "Noto Serif";
+
                     @include desktop {
                         // @include propVw("font-size", 30);
                         font-size: 27px;
                         @include propVw("margin-top", 5);
                         @include propVw("margin-bottom", 10);
                     }
+
                     @include mobile {
                         font-size: 16px;
                         margin-top: 5px;
@@ -1155,14 +1268,17 @@
                         padding: 0 20px;
                     }
                 }
+
                 p {
                     color: #000;
                     font-family: "Noto Sans";
+
                     @include desktop {
                         // @include propVw("font-size", 18);
                         font-size: 14px;
                         @include propVw("line-height", 20);
                     }
+
                     @include mobile {
                         font-size: 12px;
                         line-height: 20px;
@@ -1170,6 +1286,7 @@
                         text-align: center;
                         padding: 0 20px;
                     }
+
                     a {
                         display: inline-block;
                         color: #fff;
@@ -1182,11 +1299,13 @@
                     }
                 }
             }
+
             &.reverse {
-                > div {
+                >div {
                     grid-auto-flow: dense;
                     text-align: left;
                     direction: rtl;
+
                     @include mobile {
                         text-align: center;
                         grid-auto-flow: initial;
@@ -1198,12 +1317,13 @@
 
         &-stories {
             width: 100%;
-            &.promotionalCampaign{
-                & .home-stories--content{
+
+            &.promotionalCampaign {
+                & .home-stories--content {
                     display: flex !important;
                     margin: 70px 0;
                 }
-    
+
                 & .slick-arrow {
                     border: 0;
                     background: none;
@@ -1211,10 +1331,10 @@
                     position: absolute;
                     top: 45%;
                     z-index: 1;
-        
+
                     &.slick-prev {
                         @include propVw('left', -60);
-        
+
                         &:before {
                             content: '';
                             background-image: $arrow-right;
@@ -1226,10 +1346,10 @@
                             display: inline-block;
                         }
                     }
-        
+
                     &.slick-next {
                         @include propVw('right', -55);
-        
+
                         &:before {
                             content: '';
                             background-image: $arrow-right;
@@ -1240,9 +1360,9 @@
                             display: inline-block;
                         }
                     }
-        
+
                 }
-        
+
                 & .slick-dots {
                     display: flex !important;
                     justify-content: center;
@@ -1251,15 +1371,15 @@
                     left: 0;
                     width: 100%;
                     bottom: 50px;
-        
+
                     li {
                         @extend %reset-list;
                         margin: 0 3px;
-        
+
                         &.slick-active button {
                             background: #fff;
                         }
-        
+
                         button {
                             background: #000;
                             width: 14px !important;
@@ -1272,32 +1392,32 @@
                     }
                 }
             }
-    
+
             @include desktop {
                 @include propVw("max-width", 1100);
                 margin-right: auto;
                 margin-left: auto;
                 margin-bottom: 0;
             }
-    
+
             h2 {
                 font-size: 50px;
                 color: $swan_black;
                 font-family: "Noto Sans";
                 margin: 0 0 30px;
                 text-align: center;
-    
+
                 @include desktop {
                     @include propVw("margin-bottom", 30);
                     @include propVw("font-size", 40);
                 }
-    
+
                 @include mobile {
                     font-size: 20px;
                     margin: 20px 0;
                 }
             }
-    
+
             &--content {
                 display: flex;
                 justify-content: space-between;
@@ -1305,19 +1425,19 @@
                 width: 100%;
                 background: $branco;
                 // margin: 70px 0;   /*margem removida por não ter placeholder*/
-    
+
                 @include mobile {
                     flex-direction: column-reverse;
                 }
-    
-    
+
+
                 &--img {
                     & .visible-desk {
                         @include mobile {
                             display: none;
                         }
                     }
-                
+
                     & .visible-mobile {
                         @include desktop {
                             display: none;
@@ -1327,74 +1447,74 @@
                     @include desktop {
                         @include propVw("width", 680);
                     }
-    
+
                     @include mobile {
                         width: 100%;
                         height: auto;
                     }
-    
+
                     a {
                         display: grid;
-    
+
                         img {
                             @include desktop {
                                 @include propVw("width", 680);
                             }
-    
+
                             @include mobile {
                                 width: 100%;
                                 height: auto;
                             }
-    
+
                             height: auto;
                         }
                     }
                 }
-    
+
                 &--txt {
                     width: 100%;
                     display: inline-block;
-    
+
                     @include desktop {
                         @include propVw("max-width", 420);
                         @include propVw("padding-left", 40);
                         @include propVw("padding-right", 40);
                     }
-    
+
                     margin: 0 auto;
-    
+
                     h2 {
                         color: $swan_black;
                         font-family: "Noto Sans";
                         text-align: center;
-    
+
                         @include desktop {
                             @include propVw("font-size", 35);
                             @include propVw("margin-bottom", 20);
                         }
-    
+
                         @include mobile {
                             font-size: 24px;
                             margin: 20px;
                         }
                     }
-    
+
                     p {
                         color: $swan_black;
                         font-family: "Noto Sans";
                         text-align: center;
-    
+
                         @include desktop {
                             @include propVw("font-size", 12);
                             @include propVw("margin-bottom", 35);
                         }
-    
+
                         @include mobile {
                             font-size: 12px;
                             margin: 0 20px 20px;
                         }
                     }
-    
+
                     a {
                         width: 100%;
                         background: $swan_black;
@@ -1405,13 +1525,14 @@
                         text-align: center;
                         margin: 0 auto;
                         font-family: "Noto Sans";
+
                         @include desktop {
                             @include propVw("font-size", 13);
                             @include propVw("max-width", 270);
                             @include propVw("height", 40);
                             @include propVw("line-height", 36);
                         }
-    
+
                         @include mobile {
                             font-size: 16px;
                             margin: 0 auto 20px;
@@ -1424,20 +1545,21 @@
             }
         }
 
-        &-prateleira{        
+        &-prateleira {
             margin: 40px auto !important;
             width: 100%;
-    
+
             .prateleira.vitrine {
                 background: #fff;
             }
+
             @include desktop {
                 @include propVw("max-width", 1100);
                 margin-right: auto;
                 margin-left: auto;
             }
-    
-              
+
+
             &-titulo {
                 display: block;
                 text-align: center;
@@ -1445,6 +1567,7 @@
                 font-family: $custom-font;
                 margin-bottom: 30px;
                 font-family: 'Noto Serif';
+
                 @include desktop {
                     font-size: 36px;
                     @include propVw("margin-bottom", 20);
@@ -1454,10 +1577,10 @@
                     font-size: 24px;
                     margin: 20px;
                 }
-                
-                
 
-            } 
+
+
+            }
 
             p {
                 color: $swan_black;
@@ -1470,6 +1593,7 @@
                     @include propVw("line-height", 24);
                     margin-bottom: 15px;
                 }
+
                 @include mobile {
                     font-size: 14px;
                     line-height: 22px;
@@ -1480,78 +1604,92 @@
 
 
 
-        &-collection {  
+        &-collection {
             &-season {
                 margin: 40px auto !important;
                 width: 100%;
+
                 p {
                     color: $swan_black;
                     font-family: "Noto Sans";
                     text-align: center;
-    
+
                     @include desktop {
                         @include propVw("margin-top", 10);
                         @include propVw("font-size", 20);
                         @include propVw("line-height", 24);
                         margin-bottom: 15px;
                     }
+
                     @include mobile {
                         font-size: 14px;
                         line-height: 22px;
                         margin: 0 15px 15px;
                     }
                 }
+
                 @include desktop {
                     @include propVw("max-width", 1100);
                     margin-right: auto;
                     margin-left: auto;
                 }
-                > div {
+
+                >div {
                     display: grid;
                     align-items: flex-start;
                     grid-template-columns: 1fr 1fr;
                     gap: 20px;
+
                     @include mobile {
                         grid-template-columns: 1fr;
                     }
+
                     img {
                         height: auto;
                         width: 100%;
                     }
+
                     @include desktop {
                         @include propVw("max-width", 1100);
                         margin-right: auto;
                         margin-left: auto;
-                    } 
+                    }
+
                     h2 {
                         color: #000;
                         font-family: "Noto Serif";
+
                         @include desktop {
                             // @include propVw("font-size", 12);
                             font-size: 21px;
                             @include propVw("margin-top", 20);
                             @include propVw("margin-bottom", 20);
                         }
+
                         @include mobile {
                             font-size: 16px;
                             margin: 20px 0;
                             text-align: center;
                         }
                     }
+
                     p {
                         color: #000;
                         font-family: "Noto Sans";
                         text-align: left;
+
                         @include desktop {
                             font-size: 13px;
                             // @include propVw("font-size", 13);
                             @include propVw("line-height", 20);
                         }
+
                         @include mobile {
                             font-size: 13px;
                             line-height: 20px;
                             text-align: center;
                         }
+
                         a {
                             border: 1px #000 solid;
                             display: inline-block;
@@ -1564,10 +1702,12 @@
                             font-size: 13px;
                         }
                     }
-                    > div {
+
+                    >div {
                         @include desktop {
                             height: 580px;
                             position: relative;
+
                             p {
                                 &:last-child {
                                     position: absolute;
@@ -1578,73 +1718,89 @@
                         }
                     }
                 }
-            }      
+            }
+
             &-titulo {
                 display: block;
                 text-align: center;
                 color: $swan_black;
                 font-family: $custom-font;
                 margin-bottom: 30px;
+
                 @include desktop {
                     // @include propVw("font-size", 25);
                     font-size: 36px;
                     @include propVw("margin-bottom", 20);
                 }
+
                 @include mobile {
                     font-size: 24px;
                     margin: 20px;
                 }
-            } 
+            }
         }
+
         &-perfect-gift {
-            background:url('/arquivos/B2C_PACKAGING_VISUAL-PACK-7-HOR_SL_GL_300DPI_RGB.tif_GL_TT_LD.jpg?v=1') center center no-repeat;
+            background: url('/arquivos/B2C_PACKAGING_VISUAL-PACK-7-HOR_SL_GL_300DPI_RGB.tif_GL_TT_LD.jpg?v=1') center center no-repeat;
             background-size: cover;
             width: 100%;
             display: flex;
             align-items: center;
+
             @include desktop {
                 @include propVw("height", 650);
             }
+
             @include mobile {
-                background:url('/arquivos/B2C_PACKAGING_VISUAL-PACK-7-HOR_SL_GL_300DPI_RGB.tif_GL_TSV_TAB.jpg?v=1') center center no-repeat;
+                background: url('/arquivos/B2C_PACKAGING_VISUAL-PACK-7-HOR_SL_GL_300DPI_RGB.tif_GL_TSV_TAB.jpg?v=1') center center no-repeat;
                 height: 500px;
                 background-size: contain;
             }
-            > div {
+
+            >div {
                 width: 100%;
+
                 @include desktop {
                     @include propVw("max-width", 1100);
                     margin: 0 auto;
                 }
+
                 @include mobile {
                     text-align: center;
                 }
+
                 h2 {
                     @include desktop {
                         font-size: 36px;
                         // @include propVw("font-size", 42);
                     }
+
                     @include mobile {
                         font-size: 20px;
                         padding: 0 20px;
                     }
+
                     color: #fff;
                     font-family: "Noto Serif";
                 }
+
                 p {
                     @include desktop {
                         font-size: 16px;
                         // @include propVw("font-size", 16);
                     }
+
                     @include mobile {
                         font-size: 12px;
                         padding: 0 20px;
                     }
+
                     color: #fff;
                     font-family: "Noto Sans";
+
                     a {
-                        color:#000;
-                        background:#fff;
+                        color: #000;
+                        background: #fff;
                         font-size: 16px;
                         font-family: "Noto Sans";
                         padding: 10px 100px;
@@ -1655,13 +1811,16 @@
                 }
             }
         }
+
         &-wonders {
             @include desktop {
                 @include propVw("margin-top", 70);
             }
+
             @include mobile {
                 margin: 50px 0 0 0;
             }
+
             h2 {
                 display: block;
                 text-align: center;
@@ -1680,25 +1839,30 @@
                     margin: 20px;
                 }
             }
-            > div {
+
+            >div {
                 width: 100%;
                 display: grid;
                 gap: 5px;
+
                 @include desktop {
                     @include propVw("max-width", 1100);
                     margin: 0 auto;
                     grid-template-columns: 1fr 1fr 1fr 1fr;
                 }
+
                 @include mobile {
                     margin: 0 auto;
                     grid-template-columns: 1fr 1fr;
                 }
+
                 img {
                     height: auto;
                     width: 100%;
                 }
+
                 a {
-                    color:#000;
+                    color: #000;
                     font-size: 16px;
                     font-family: "Noto Sans";
                     margin: 10px 0 0 0;
@@ -1709,58 +1873,71 @@
                 }
             }
         }
+
         &-wonderlab {
-            background:url('/arquivos/B2C_BRAND_VISUAL-BTS-6_OF_GL_300DPI_RGB.tif_GL_TT_LD.jpg?v=1') center center no-repeat;
+            background: url('/arquivos/B2C_BRAND_VISUAL-BTS-6_OF_GL_300DPI_RGB.tif_GL_TT_LD.jpg?v=1') center center no-repeat;
             background-size: contain;
             width: 100%;
             display: flex;
             align-items: center;
+
             @include desktop {
                 @include propVw("height", 550);
                 @include propVw("margin-top", 100);
                 @include propVw("margin-bottom", 70);
             }
+
             @include mobile {
-                background:url('/arquivos/B2C_BRAND_VISUAL-BTS-6_OF_GL_300DPI_RGB.tif_GL_TT_MOB.jpg?v=1') center center no-repeat;
+                background: url('/arquivos/B2C_BRAND_VISUAL-BTS-6_OF_GL_300DPI_RGB.tif_GL_TT_MOB.jpg?v=1') center center no-repeat;
                 height: 500px;
                 background-size: cover;
                 margin-top: 50px;
             }
-            > div {
+
+            >div {
                 width: 100%;
+
                 @include desktop {
                     @include propVw("max-width", 1100);
                     margin: 0 auto;
                 }
+
                 @include mobile {
                     text-align: center;
                 }
+
                 h2 {
                     @include desktop {
                         font-size: 36px;
                         // @include propVw("font-size", 42);
                     }
+
                     @include mobile {
                         font-size: 20px;
                         padding: 0 20px;
                     }
+
                     color: #fff;
                     font-family: "Noto Serif";
                 }
+
                 p {
                     @include desktop {
                         font-size: 16px;
                         // @include propVw("font-size", 16);
                     }
+
                     @include mobile {
                         font-size: 12px;
                         padding: 0 20px;
                     }
+
                     color: #fff;
                     font-family: "Noto Sans";
+
                     a {
-                        color:#000;
-                        background:#fff;
+                        color: #000;
+                        background: #fff;
                         font-size: 16px;
                         font-family: "Noto Sans";
                         padding: 10px 100px;
@@ -1771,18 +1948,22 @@
                 }
             }
         }
-    }  
+    }
+
     &-collections {
         width: 100%;
+
         @include desktop {
             @include propVw("max-width", 1100);
         }
+
         margin: 0 auto;
-        &--box{
+
+        &--box {
             @include propVw("margin-bottom", 70);
             @include propVw("margin-top", 40);
-            
-            & > h2 {
+
+            &>h2 {
                 color: $swan_black;
                 font-family: "Noto Sans";
                 text-align: center;
@@ -1798,7 +1979,7 @@
                 }
             }
 
-            & > p {
+            &>p {
                 color: $swan_black;
                 font-family: "Noto Sans";
                 text-align: center;
@@ -1809,6 +1990,7 @@
                     @include propVw("line-height", 24);
                     margin-bottom: 15px;
                 }
+
                 @include mobile {
                     font-size: 14px;
                     line-height: 22px;
@@ -1816,104 +1998,121 @@
                 }
             }
 
-            @include mobile{
+            @include mobile {
                 @include propVw("margin-top", 20);
                 @include propVw("margin-bottom", 20);
             }
         }
+
         &--content {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             width: 100%;
+
             @include desktop {
                 position: relative;
             }
+
             @include mobile {
                 flex-direction: column;
                 align-items: flex-start;
             }
+
             &.reverse {
                 flex-direction: row-reverse;
-                margin: 0 ;
-                @include desktop {
-                }
+                margin: 0;
+
+                @include desktop {}
+
                 @include mobile {
                     flex-direction: column;
                     align-items: flex-end;
                 }
+
                 .productEp-collections--content--colecoes {
                     @include desktop {
                         @include propVw("bottom", -30);
                         @include propVw("left", 0);
                         right: auto;
                     }
+
                     @include mobile {
                         text-align: left;
                     }
 
-                    .prateleira--box-produto{
+                    .prateleira--box-produto {
                         position: relative;
                         text-align: right
                     }
                 }
             }
+
             &--img {
                 @include desktop {
                     @include propVw("width", 820);
                 }
+
                 @include mobile {
                     width: 90%;
                 }
+
                 img {
                     @include desktop {
                         @include propVw("width", 820);
                     }
+
                     @include mobile {
                         width: 100%;
                     }
+
                     height: auto;
                 }
             }
+
             &--colecoes {
                 @include desktop {
                     position: absolute;
                     @include propVw("bottom", -30);
                     @include propVw("right", 0);
                 }
+
                 @include mobile {
                     width: 100%;
                     margin-top: -40px;
                     text-align: right;
-                }       
-                
-                .prateleira{
+                }
+
+                .prateleira {
                     background: #fff;
                     padding-bottom: 0;
-                    &--box-produto{
+
+                    &--box-produto {
                         position: relative;
                         top: -20px;
+
                         @include mobile {
                             top: -40px;
-                        } 
+                        }
 
-                        img{
+                        img {
                             width: 95%;
                             @include propVw("margin-top", 38);
                         }
                     }
-                    &--sale-comprar a{
+
+                    &--sale-comprar a {
                         width: 80%;
                     }
 
-                    &.slick-slider{
-                        img{
+                    &.slick-slider {
+                        img {
                             margin-left: 0;
                             margin-top: 0;
 
                             @include mobile {
                                 @include propVw("margin-top", 38);
-                            } 
+                            }
                         }
                     }
                 }
@@ -1921,8 +2120,8 @@
         }
     }
 
-    .slider-banner--fullpage{
-        
+    .slider-banner--fullpage {
+
 
         position: relative;
         margin-top: 30px;
@@ -1939,19 +2138,19 @@
             height: 50px;
             transform: rotate(-90deg);
         }
-        
+
         button.slick-next svg {
             display: block;
             width: 50px;
             height: 50px;
             transform: rotate(90deg);
         }
-        
+
         .slick-arrow {
             border: none;
             appearance: none;
             background: none;
-        
+
         }
 
 
@@ -1967,8 +2166,8 @@
             }
         }
 
-        &--controller{
-            
+        &--controller {
+
             text-align: right;
             width: 50%;
 
@@ -1978,7 +2177,7 @@
             }
         }
 
-        &--title{
+        &--title {
             @include propVw("font-size", 36);
             @include propVw("line-height", 49);
             color: $swan_black;
@@ -1997,11 +2196,11 @@
 
         }
 
-        &--slider{
+        &--slider {
             margin-bottom: 40px;
         }
 
-        &--subtitle{
+        &--subtitle {
             @include desktop {
                 @include propVw("font-size", 27);
                 @include propVw("margin-bottom", 13);
@@ -2009,6 +2208,7 @@
                 margin-right: auto;
 
             }
+
             @include mobile {
                 height: 40px;
                 @include propVw("font-size", 16);
@@ -2017,20 +2217,21 @@
                 margin: 10px auto 30px;
                 text-align: center;
             }
+
             color: $swan_black;
             font-family: "Noto Sans";
             @include propVw("max-width", 1100);
         }
 
-        &--text{
+        &--text {
             color: $swan_black;
             font-family: "Noto Sans";
             text-align: left;
             margin-left: auto;
             margin-right: auto;
-            
 
-            p{
+
+            p {
                 @include propVw("max-width", 600);
                 text-align: justify;
                 width: 100%;
@@ -2041,27 +2242,29 @@
                 @include propVw("font-size", 14);
                 @include propVw("line-height", 24);
             }
+
             @include mobile {
                 font-size: 14px;
                 line-height: 22px;
-                margin: 15px ;
+                margin: 15px;
             }
+
             @include propVw("max-width", 1100);
         }
 
-        &--link{
+        &--link {
             margin-top: 20px;
 
-            a{
+            a {
                 color: $swan_black;
 
-                &:hover{
+                &:hover {
                     color: $swan_black;
                 }
             }
         }
 
-        .slick-track{
+        .slick-track {
 
             @include propVw("width", 1000);
 
@@ -2073,71 +2276,78 @@
                     // max-width: 1100px !important;
                     // width: 100% !important;
                 }
-    
+
                 @include mobile {
                     width: 100%;
                     height: auto;
                     @include propVw("margin-left", 5);
                     @include propVw("margin-right", 5);
                 }
-    
+
                 height: auto;
 
-                img{
+                img {
                     width: 100%;
                     margin-bottom: 30px;
                 }
             }
 
-            .slick-slide{
-                .slider-banner--fullpage--link{
+            .slick-slide {
+                .slider-banner--fullpage--link {
                     display: none;
                 }
-                .slider-banner--fullpage--text{
+
+                .slider-banner--fullpage--text {
                     display: none;
                 }
-                .slider-banner--fullpage--subtitle{
+
+                .slider-banner--fullpage--subtitle {
                     display: none;
                 }
             }
-            .slick-active{
-                .slider-banner--fullpage--link{
+
+            .slick-active {
+                .slider-banner--fullpage--link {
                     display: block;
                 }
-                .slider-banner--fullpage--text{
+
+                .slider-banner--fullpage--text {
                     display: block;
                 }
-                .slider-banner--fullpage--subtitle{
+
+                .slider-banner--fullpage--subtitle {
                     display: block;
                 }
             }
         }
-        
+
     }
 
-    .home-banners-vertical{
+    .home-banners-vertical {
 
         width: 100%;
+
         @include desktop {
             @include propVw("max-width", 1100);
         }
+
         margin: 15px auto;
         display: flex;
         align-items: center;
         justify-content: center;
 
-        .box-banner{
+        .box-banner {
 
             position: relative;
 
-            
+
 
             &:after {
                 content: 'Compre o look';
-                pointer-events: none; 
-                
+                pointer-events: none;
+
                 @extend %reset-link;
-                @extend %cta-img; 
+                @extend %cta-img;
 
                 @include mobile {
                     margin-left: -25px;
@@ -2145,7 +2355,7 @@
                 }
             }
 
-            img{
+            img {
                 display: block;
                 width: 100%;
                 height: auto;
@@ -2155,7 +2365,7 @@
                     margin-left: -48px !important;
                 }
 
-                
+
             }
         }
 
@@ -2191,9 +2401,9 @@
     }
 }
 
-.footer{
-    &-newsletter{
-        &__container{
+.footer {
+    &-newsletter {
+        &__container {
             padding-top: 20px;
         }
     }
