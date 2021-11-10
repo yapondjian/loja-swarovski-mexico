@@ -539,6 +539,22 @@ $(window).on('orderFormUpdated.vtex', function(evt, orderForm) {
         }) 
     }
 
+    if(orderForm.items.length == 1){
+        orderForm.items.filter((el, i)=>{
+            if(el.name.indexOf('regalo') > 0){
+    
+                const itemsToRemove = [
+                    {
+                        "index": i,
+                        "quantity": 0,
+                    }
+                ]
+                return vtexjs.checkout.removeItems(itemsToRemove); 
+                
+            }
+        }) 
+    }
+
     
 });
 
