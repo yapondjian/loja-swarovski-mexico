@@ -162,21 +162,41 @@ var newSwarovskiProduct = {
     $.ajax({
       url: '/api/catalog_system/pub/products/search/?fq=productId:' + skuJson_0.productId
     }).then(function (data) {
-      var copyShipping = data[0]["Envíos y devoluciones"][0];
-      var copyCare = data[0]["Cuidados con los produtos"][0];
-      var tamano = data[0]["Tamaños y medidas"][0];
-
-      var reference = data[0].items[0].referenceId[0].Value;
-
-      var copyEspc =  `<br /><br/>Referencia: ${reference}<br /><br/>Color: ${data[0].Color}
-      <br /><br/>Material: ${data[0].Material}<br /><br/>Tamaños y medidas: ${tamano}`;
-
-      $('.produto-description-shipping-frete').html(copyShipping);
-      $('.produto-description-shipping-garantia').html(copyCare);
-
-      $('.productDescription').each(function(){
-        $(this).append(copyEspc);
-      })
+      console.log(data,"data")
+      if(data[0]["Tamaños y medidas"]){
+        var copyShipping = data[0]["Envíos y devoluciones"][0];
+        var copyCare = data[0]["Cuidados con los produtos"][0];
+        var tamano = data[0]["Tamaños y medidas"][0];
+  
+        var reference = data[0].items[0].referenceId[0].Value;
+  
+        var copyEspc =  `<br /><br/>Referencia: ${reference}<br /><br/>Color: ${data[0].Color}
+        <br /><br/>Material: ${data[0].Material}<br /><br/>Tamaños y medidas: ${tamano}`;
+  
+        $('.produto-description-shipping-frete').html(copyShipping);
+        $('.produto-description-shipping-garantia').html(copyCare);
+  
+        $('.productDescription').each(function(){
+          $(this).append(copyEspc);
+        })
+      }else{
+        var copyShipping = data[0]["Envíos y devoluciones"][0];
+        var copyCare = data[0]["Cuidados con los produtos"][0];
+        var tamano2 = $(".group_0").text();
+  
+        var reference = data[0].items[0].referenceId[0].Value;
+  
+        var copyEspc =  `<br /><br/>Referencia: ${reference}<br /><br/>Color: ${data[0].Color}
+        <br /><br/>Material: ${data[0].Material}<br /><br/>Tamaños y medidas: ${tamano2}`;
+  
+        $('.produto-description-shipping-frete').html(copyShipping);
+        $('.produto-description-shipping-garantia').html(copyCare);
+  
+        $('.productDescription').each(function(){
+          $(this).append(copyEspc);
+        })
+      }
+  
         
     })
   },
