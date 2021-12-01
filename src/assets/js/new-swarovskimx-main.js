@@ -9,6 +9,7 @@ var newSwarovskiMain = {
     this.toggleLinkRodape();
     this.submitForm()
     this.handleUTM();
+    this.newsletterPopUp();
     this.enableButton();
     if (window.location.host === "newswarovskimexico.vtexcommercestable.com.br" || window.location.host === "newswarovskimexico.myvtex.com") {
       this.pluginJira();
@@ -30,7 +31,7 @@ var newSwarovskiMain = {
   removeHelpers: function () {
     $('li.helperComplement').remove();
   },
-  deleteDiscount: function() {
+  deleteDiscount: function () {
     $("body .prateleira-categoria span.saleTitle")
       .not(".alter")
       .each(function () {
@@ -97,6 +98,47 @@ var newSwarovskiMain = {
     })
   },
 
+  newsletterPopUp: function () {
+    $("#e-newsletter-popup").on("submit", function (e) {
+      e.preventDefault();
+      e.returnValue = false;
+      var emailNews = $("#e-newsletter-popup #email").val();
+      if (emailNews == "") {
+        alert("Rellena los campos, por favor.");
+      } else {
+        $("#e-newsletter-popup #email, #e-newsletter-popup #nombre, #e-newsletter-popup .e-button, #e-newsletter-popup .newsletterText, #e-newsletter-popup .newsletterText2 , #e-newsletter-popup #title-input1, #e-newsletter-popup #title-input2").hide();
+        
+        var nameNews = $("#e-newsletter-popup #nombre").val();
+        sendNews(nameNews, emailNews);
+        const body = JSON.stringify({
+
+          n: btoa($("#nombre").val()),
+          e: btoa($("#email").val()),
+
+        })
+        fetch("https://apis-frontend-lamuutvmeq-rj.a.run.app/endpoints/swarovskimx/post/news.php", {
+          method: "POST",
+          body: body
+        }).then(function (response) {
+
+          console.log(response)
+          if (response == 200) {
+            Swal.fire("Registro hecho con éxito.");
+          } else if (response == "existent") {
+            Swal.fire("Correo electrónico ya registrado anteriormente.");
+          } else {
+            console.log('erro', response)
+          }
+        })
+      }
+    });
+
+
+    $("#newsletter-popup .btn-close").click(function (event) {
+      $("#newsletter-popup").fadeOut();
+      return false;
+    });
+  },
   newsletter: function () {
     $("#footer-news-submit").val("enviando");
 
@@ -395,5 +437,5 @@ $doc.ready(function () {
 })
 
 $doc.ajaxStop(function () {
-	newSwarovskiMain.deleteDiscount();
+  newSwarovskiMain.deleteDiscount();
 });

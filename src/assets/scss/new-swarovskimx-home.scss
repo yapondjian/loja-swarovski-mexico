@@ -9,31 +9,39 @@
         justify-content: flex-end;
         align-items: center;
         flex-direction: column;
+
         @include desktop {
             @include propVw("height", 815);
         }
+
         @include mobile {
             height: 700px;
             justify-content: center;
         }
+
         h2 {
             @include desktop {
                 @include propVw("font-size", 50);
             }
+
             @include mobile {
                 font-size: 36px;
                 line-height: 50px;
                 width: 300px;
                 text-align: center;
             }
+
             color: $branco;
-            font-family: "Noto Serif", serif;
+            font-family: "Noto Serif",
+            serif;
         }
+
         h3 {
             @include desktop {
                 @include propVw("font-size", 18);
                 @include propVw("margin-bottom", 35);
             }
+
             @include mobile {
                 height: 40px;
                 font-size: 16px;
@@ -42,22 +50,27 @@
                 margin: 10px 0 30px;
                 text-align: center;
             }
+
             color: $branco;
             font-family: "Noto Sans";
         }
+
         div {
             display: flex;
             justify-content: space-between;
             align-items: center;
             width: 100%;
+
             @include desktop {
                 @include propVw("max-width", 475);
                 @include propVw("margin-bottom", 140);
             }
+
             @include mobile {
                 flex-direction: column;
                 max-width: 230px;
             }
+
             a {
                 width: 100%;
                 border: 1px $branco solid;
@@ -65,20 +78,24 @@
                 color: $branco;
                 text-align: center;
                 text-decoration: none;
+
                 @include desktop {
                     @include propVw("font-size", 16);
                     @include propVw("line-height", 53);
                     @include propVw("height", 40);
                     @include propVw("max-width", 230);
                 }
+
                 @include mobile {
                     height: 40px;
                     font-size: 16px;
                     line-height: 38px;
                 }
+
                 &:first-child {
                     color: $swan_black;
                     background: $branco;
+
                     @include mobile {
                         margin: 0 0 10px 0;
                     }
@@ -86,37 +103,46 @@
             }
         }
     }
+
     &-headline {
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
+
         @include desktop {
             @include propVw("padding-top", 100);
             @include propVw("padding-bottom", 140);
         }
+
         h2 {
             @include desktop {
                 @include propVw("font-size", 28);
             }
+
             @include mobile {
                 font-size: 20px;
                 margin: 20px 0;
             }
+
             color: $swan_black;
-            font-family: "Noto Serif", serif;
+            font-family: "Noto Serif",
+            serif;
         }
+
         p {
             font-family: "Noto Sans";
             color: $swan_black;
             width: 100%;
             text-align: center;
+
             @include desktop {
                 @include propVw("margin-top", 10);
                 @include propVw("font-size", 12);
                 @include propVw("line-height", 22);
                 @include propVw("max-width", 730);
             }
+
             @include mobile {
                 font-size: 12px;
                 line-height: 22px;
@@ -125,51 +151,63 @@
             }
         }
     }
+
     &-categories {
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
+
         @include desktop {
             @include propVw("padding-bottom", 100);
         }
+
         @include mobile {
             margin: 20px;
         }
+
         h2 {
             color: $swan_black;
             font-family: "Noto Serif", serif;
+
             @include desktop {
                 @include propVw("font-size", 30);
                 @include propVw("margin-bottom", 30);
             }
+
             @include mobile {
                 font-size: 20px;
                 margin: 20px 0;
             }
         }
-        > div {
+
+        >div {
             width: 100%;
             margin: 0 auto;
             display: grid;
             gap: 5px;
+
             @include desktop {
                 @include propVw("max-width", 1100);
                 grid-template-columns: 1fr 1fr 1fr 1fr;
                 grid-template-rows: 1fr 1fr;
             }
+
             @include mobile {
                 grid-template-columns: 1fr 1fr;
                 grid-template-rows: 1fr 1fr;
             }
-            > div {
+
+            >div {
                 background: $branco;
+
                 @include desktop {
                     // @include propVw("width", 360);
                     // @include propVw("height", 360);
                     width: 100%;
                     height: auto;
                 }
+
                 img {
                     width: 100%;
                     height: auto;
@@ -177,97 +215,121 @@
             }
         }
     }
+
     &-collections {
         width: 100%;
+
         @include desktop {
             @include propVw("max-width", 1100);
         }
+
         @include mobile {
             margin: 0 auto 450px;
         }
+
         margin: 0 auto;
+
         h2 {
             color: $swan_black;
             font-family: "Noto Serif", serif;
             text-align: center;
+
             @include desktop {
                 @include propVw("margin-bottom", 30);
                 @include propVw("font-size", 40);
             }
+
             @include mobile {
                 font-size: 20px;
                 margin: 20px 0;
             }
         }
+
         &--content {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             width: 100%;
+
             @include desktop {
                 position: relative;
             }
+
             @include mobile {
                 flex-direction: column;
                 align-items: flex-start;
             }
+
             &.reverse {
                 flex-direction: row-reverse;
                 margin: 130px 0 0 0;
+
                 @include desktop {
                     @include propVw("margin-top", 130);
                 }
+
                 @include mobile {
                     margin-top: 60px;
                     flex-direction: column;
                     align-items: flex-end;
                 }
+
                 .home-collections--content--colecoes {
                     position: absolute;
+
                     @include desktop {
                         @include propVw("bottom", -30);
                         @include propVw("left", 0);
                     }
+
                     @include mobile {
                         text-align: left;
                         margin-top: 240px;
                     }
                 }
             }
+
             &--img {
                 @include desktop {
                     @include propVw("width", 820);
                 }
+
                 @include mobile {
                     width: 90%;
                 }
+
                 img {
                     @include desktop {
                         @include propVw("width", 820);
                     }
+
                     @include mobile {
                         width: 100%;
                     }
+
                     height: auto;
                 }
             }
+
             &--colecoes {
                 @include desktop {
                     position: absolute;
                     @include propVw("bottom", -30);
                     @include propVw("right", 0);
                 }
+
                 @include mobile {
                     width: 100%;
                     margin-top: -40px;
                     text-align: right;
-                }                
+                }
             }
         }
     }
 
     &-stories {
         width: 100%;
+
         @include desktop {
             @include propVw("margin-top", 120);
             @include propVw("max-width", 1100);
@@ -275,8 +337,10 @@
             margin-left: auto;
             margin-bottom: 0;
         }
-        + .home-stories {
+
+        +.home-stories {
             margin: 90px auto 0;
+
             @include desktop {
                 @include propVw("margin-top", 90);
                 margin-right: auto;
@@ -284,93 +348,115 @@
                 margin-bottom: 0;
             }
         }
+
         h2 {
             font-size: 50px;
             color: $swan_black;
             font-family: "Noto Serif", serif;
             margin: 0 0 30px;
             text-align: center;
+
             @include desktop {
                 @include propVw("margin-bottom", 30);
                 @include propVw("font-size", 40);
             }
+
             @include mobile {
                 font-size: 20px;
                 margin: 20px 0;
             }
         }
+
         &--content {
             display: flex;
             justify-content: space-between;
             align-items: center;
             width: 100%;
             background: $branco;
+
             @include mobile {
                 flex-direction: column;
             }
+
             &.reverse {
                 flex-direction: row-reverse;
+
                 @include mobile {
                     flex-direction: column
                 }
             }
+
             &--img {
                 @include desktop {
                     @include propVw("width", 680);
                 }
+
                 @include mobile {
                     width: 100%;
                     height: auto;
                 }
+
                 a {
                     img {
                         @include desktop {
                             @include propVw("width", 680);
                             display: flex;
                         }
+
                         @include mobile {
                             width: 100%;
                             height: auto;
                         }
+
                         height: auto;
                     }
                 }
             }
+
             &--txt {
                 width: 100%;
                 display: inline-block;
+
                 @include desktop {
                     @include propVw("max-width", 420);
                     @include propVw("padding-left", 40);
                     @include propVw("padding-right", 40);
                 }
+
                 margin: 0 auto;
+
                 h2 {
                     color: $swan_black;
                     font-family: "Noto Serif", serif;
                     text-align: center;
+
                     @include desktop {
                         @include propVw("font-size", 25);
                         @include propVw("margin-bottom", 35);
                     }
+
                     @include mobile {
                         font-size: 24px;
                         margin: 20px;
                     }
                 }
+
                 p {
                     color: $swan_black;
                     font-family: "Noto Sans", serif;
                     text-align: center;
+
                     @include desktop {
                         @include propVw("font-size", 12);
                         @include propVw("margin-bottom", 65);
                     }
+
                     @include mobile {
                         font-size: 12px;
                         margin: 0 20px 20px;
                     }
                 }
+
                 a {
                     width: 100%;
                     background: $swan_black;
@@ -381,12 +467,14 @@
                     text-align: center;
                     margin: 0 auto;
                     font-family: "Noto Sans", serif;
+
                     @include desktop {
                         @include propVw("font-size", 13);
                         @include propVw("max-width", 270);
                         @include propVw("height", 40);
                         @include propVw("line-height", 36);
                     }
+
                     @include mobile {
                         font-size: 16px;
                         margin: 0 auto 20px;
@@ -398,4 +486,6 @@
             }
         }
     }
+
+  
 }
