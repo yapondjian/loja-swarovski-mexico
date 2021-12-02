@@ -10,6 +10,7 @@ var newSwarovskiMain = {
     this.submitForm()
     this.handleUTM();
     this.newsletterPopUp();
+    this.pop_up_novidades();
     this.enableButton();
     if (window.location.host === "newswarovskimexico.vtexcommercestable.com.br" || window.location.host === "newswarovskimexico.myvtex.com") {
       this.pluginJira();
@@ -120,7 +121,7 @@ var newSwarovskiMain = {
           method: "POST",
           body: body
         }).then(function (response) {
-
+          $("#newsletter-popup").hide();
           console.log(response)
           if (response == 200) {
             Swal.fire("Registro hecho con éxito.");
@@ -238,6 +239,37 @@ var newSwarovskiMain = {
         }
       }
     });
+  },
+  pop_up_novidades: function() {
+
+    const _container = $("#newsletter-popup")
+    const _form = _container.find("form");
+    const _btn_ofertas = $(".e-button");
+  
+    _form .on('submit', function(e) {
+      e.preventDefault();
+      const firstName = $(this).find("input[type='text']").val().trim();
+      const email = $(this).find("input[type='email']").val().trim();
+  
+      if(firstName != " " && email != " " ) {
+  
+        if(sendNewsLetter("NL", { firstName, email }, _form) == "success") {
+          console.log("deu certo")		
+        }
+      }
+  
+    });
+  
+  
+    _btn_ofertas.on("click", function(){
+      _container.fadeOut(600);
+      createCookie("pop-up-home", "true", 2);
+    });
+  
+    if(readCookie("pop-up-home") != "true") {
+      _container.fadeIn(600);
+    }
+  
   }
 }
 
@@ -439,3 +471,24 @@ $doc.ready(function () {
 $doc.ajaxStop(function () {
   newSwarovskiMain.deleteDiscount();
 });
+const cookieRead = (_name) => {
+	let nameEQ = _name + "=";
+	let ca = document.cookie.split(';');
+	for (let i = 0; i < ca.length; i++) {
+		let c = ca[i];
+		while (c.charAt(0) === ' ') {
+			c = c.substring(1, c.length);
+		}
+		if (c.indexOf(nameEQ) === 0) {
+			return c.substring(nameEQ.length, c.length);
+		}
+	}
+	return null;
+}
+
+const cookieCreate = (_name, _value, _days) => {
+	let d = new Date();
+	d.setTime(d.getTime() + (_days * 1000 * 60 * 60 * 24));
+	let expires = "expires=" + d.toGMTString();
+	window.document.cookie = _name + "=" + _value + "; " + expires + ";path=/";
+}
