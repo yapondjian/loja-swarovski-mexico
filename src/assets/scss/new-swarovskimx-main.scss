@@ -644,6 +644,9 @@ p#title-input2 {
     .e-newsletter-info{
         display: none;
     }
+    #newsletter-popup .center .btn-close{
+        top: 40px;
+    }
     body #newsletter-popup .center .newsletter .news {
         display: block;
         padding: 160px 0 0;
