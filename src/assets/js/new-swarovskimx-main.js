@@ -245,7 +245,7 @@ var newSwarovskiMain = {
     const _container = $("#newsletter-popup")
     const _form = _container.find("form");
     const _btn_ofertas = $(".e-button");
-  
+    const _btn_fechar = $(".btn-close");
     _form .on('submit', function(e) {
       e.preventDefault();
       const firstName = $(this).find("input[type='text']").val().trim();
@@ -265,7 +265,10 @@ var newSwarovskiMain = {
       _container.fadeOut(600);
       createCookie("pop-up-home", "true", 2);
     });
-  
+    _btn_fechar.on("click", function(){
+      _container.fadeOut(600);
+      createCookie("pop-up-home", "true", 2);
+    });
     if(readCookie("pop-up-home") != "true") {
       _container.fadeIn(600);
     }
