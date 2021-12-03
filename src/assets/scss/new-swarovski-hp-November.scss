@@ -741,6 +741,19 @@
                     }
                 }
 
+                &-six{
+                    background: url("/arquivos/bannerPresentesDesk.png") center center no-repeat;
+                    background-size: cover;
+
+                    @media (max-width: 640px) {
+                        background: url("/arquivos/BANNER 759x950_1-01MOB.jpg") center center no-repeat;            
+                        height: 100vh;
+                        align-items: center;
+                        justify-content: flex-end;
+                        @include propVw('padding-bottom', 70)
+                    }
+                }
+
                 width: 100%;
                 display: flex;
                 justify-content: flex-end;
