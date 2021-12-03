@@ -59,6 +59,7 @@
             padding: 1px 5px 1px 8px;
             font-weight: 700;
             display: none;
+            width: max-content;
 
             @include desktop {
                 @include propVw("font-size", 12);
