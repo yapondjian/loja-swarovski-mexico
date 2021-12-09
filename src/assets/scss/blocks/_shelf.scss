@@ -60,6 +60,7 @@
             font-weight: 700;
             display: none;
             width: max-content;
+            color: #fff;
 
             @include desktop {
                 @include propVw("font-size", 12);
