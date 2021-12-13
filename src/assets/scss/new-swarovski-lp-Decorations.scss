@@ -338,6 +338,17 @@
                 color: $swan_black;
                 font-family: "Noto Serif", serif;
                 text-align: center;
+                &::before{
+                    content: "";
+                    background-image: url(/arquivos/lp-crystal.png);
+                    width: 100px;
+                    height: 100px;
+                    margin: 0 auto;
+                    background-repeat: no-repeat;
+                    display: block;
+                    background-position: center;
+                    background-size: contain;
+                }
             }
 
             h2 {

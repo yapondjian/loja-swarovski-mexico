@@ -9,6 +9,84 @@ var newSwarovskilp1 = {
     this.carrosselColecao();
     this.productEp2();
     this.carrosselBannerFullPage();
+    
+    this.newsletterPopUp();
+    this.pop_up_novidades();
+  },
+  pop_up_novidades: function() {
+    
+    const _container = $("#newsletter-popup")
+    const _form = _container.find("form");
+    const _btn_ofertas = $(".e-button");
+    const _btn_fechar = $(".btn-close");
+    _form .on('submit', function(e) {
+      e.preventDefault();
+      const firstName = $(this).find("input[type='text']").val().trim();
+      const email = $(this).find("input[type='email']").val().trim();
+  
+      if(firstName != " " && email != " " ) {
+  
+        if(sendNewsLetter("NL", { firstName, email }, _form) == "success") {
+          console.log("deu certo")		
+        }
+      }
+  
+    });
+  
+  
+    _btn_ofertas.on("click", function(){
+      _container.fadeOut(600);
+      createCookie("pop-up-home", "true", 2);
+    });
+    _btn_fechar.on("click", function(){
+      _container.fadeOut(600);
+      createCookie("pop-up-home", "true", 2);
+    });
+    if(readCookie("pop-up-home") != "true") {
+      _container.fadeIn(600);
+    }
+  
+  },
+  newsletterPopUp: function () {
+    $("#e-newsletter-popup").on("submit", function (e) {
+      e.preventDefault();
+      e.returnValue = false;
+      var emailNews = $("#e-newsletter-popup #email").val();
+      if (emailNews == "") {
+        alert("Rellena los campos, por favor.");
+      } else {
+        $("#e-newsletter-popup #email, #e-newsletter-popup #nombre, #e-newsletter-popup .e-button, #e-newsletter-popup .newsletterText, #e-newsletter-popup .newsletterText2 , #e-newsletter-popup #title-input1, #e-newsletter-popup #title-input2").hide();
+        
+        var nameNews = $("#e-newsletter-popup #nombre").val();
+        sendNews(nameNews, emailNews);
+        const body = JSON.stringify({
+
+          n: btoa($("#nombre").val()),
+          e: btoa($("#email").val()),
+
+        })
+        fetch("https://apis-frontend-lamuutvmeq-rj.a.run.app/endpoints/swarovskimx/post/news.php", {
+          method: "POST",
+          body: body
+        }).then(function (response) {
+          $("#newsletter-popup").hide();
+          console.log(response)
+          if (response == 200) {
+            Swal.fire("Registro hecho con éxito.");
+          } else if (response == "existent") {
+            Swal.fire("Correo electrónico ya registrado anteriormente.");
+          } else {
+            console.log('erro', response)
+          }
+        })
+      }
+    });
+
+
+    $("#newsletter-popup .btn-close").click(function (event) {
+      $("#newsletter-popup").fadeOut();
+      return false;
+    });
   },
   productEp: function () {
     $('.prateleira.vitrine > ul').slick({
