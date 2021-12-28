@@ -729,16 +729,69 @@
                 }
 
                 &-five{
-                    background: url("/arquivos/B2C_BRAND_KV-HOLIDAY-3_OF_GL_300DPI_RGB.tif_GL_TT_HP_LD.jpg") center center no-repeat;
+                    background: url("/arquivos/B2C_SALE_SALE-TT-BG-CRYSTALS-V2-ALL_NP_GL_TT_LD.jpg") center center no-repeat;
                     background-size: cover;
 
                     @media (max-width: 640px) {
-                        background: url("/arquivos/B2C_BRAND_KV-HOLIDAY-3_OF_GL_300DPI_RGB.tif_GL_TT_HP_MOB.jpg") center center no-repeat;            
+                        background: url("/arquivos/B2C_SALE_SALE-TT-BG-CRYSTALS-V2-ALL_NP_GL_TT_MOB.png") center center no-repeat;            
                         height: 100vh;
                         align-items: center;
                         justify-content: flex-end;
                         @include propVw('padding-bottom', 70)
                     }
+                    flex-wrap: wrap;
+                    align-items: center;
+                    div {
+                    display: flex;
+                    align-items: center;
+                    width: 100%;
+                    flex-wrap: wrap;
+                    @include desktop {
+                        @include propVw("max-width", 475);
+                        margin-bottom: 94px;
+                       // @include propVw("margin-bottom", 60);
+                    }
+                    @include mobile {
+                        flex-direction: column;
+                        max-width: 230px;
+                        flex-direction: column;
+                    }
+                    a {
+                        width: 100%;
+                        margin-right: 5px;
+                        margin-left: 5px;
+                        border: 1px $branco solid;
+                        font-family: "Noto Sans";
+                        color: $branco;
+                        text-align: center;
+                        text-decoration: none;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;   
+                        margin: 3px;          
+                        color: #000!important;
+                        background: #fff!important;               
+        
+                        @include desktop {
+                            @include propVw("font-size", 16);
+                            @include propVw("line-height", 36);
+                            @include propVw("height", 40);
+                            @include propVw("max-width", 230);
+                        }
+                        @include mobile {
+                            height: 40px;
+                            font-size: 16px;
+                            line-height: 38px;
+                        }
+                        &:first-child {
+                            color: $swan_black;
+                            background: $branco;
+                            @include mobile {
+                               // margin: 0 0 10px 0;
+                            }
+                        }
+                    }
+                }
                 }
 
                 &-six{
@@ -758,6 +811,8 @@
                 display: flex;
                 justify-content: flex-end;
                 flex-direction: column;
+                flex-wrap: wrap;
+                align-items: center;
 
                 @include desktop {
                     @include propVw("height", 815);
@@ -781,13 +836,16 @@
                     display: flex;
                     align-items: center;
                     width: 100%;
+                    flex-wrap: wrap;
                     @include desktop {
                         @include propVw("max-width", 475);
-                        @include propVw("margin-bottom", 110);
+                        margin-bottom: 94px;
+                       // @include propVw("margin-bottom", 60);
                     }
                     @include mobile {
                         flex-direction: column;
                         max-width: 230px;
+                        flex-direction: column;
                     }
                     a {
                         width: 100%;
@@ -800,7 +858,10 @@
                         text-decoration: none;
                         display: flex;
                         align-items: center;
-                        justify-content: center;                
+                        justify-content: center;   
+                        margin: 3px;          
+                        color: #000;
+                        background: #fff;               
         
                         @include desktop {
                             @include propVw("font-size", 16);
@@ -817,7 +878,7 @@
                             color: $swan_black;
                             background: $branco;
                             @include mobile {
-                                margin: 0 0 10px 0;
+                               // margin: 0 0 10px 0;
                             }
                         }
                     }
