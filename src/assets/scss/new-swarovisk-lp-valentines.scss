@@ -1339,7 +1339,7 @@
     
             h2 {
                 @include desktop {
-                    @include propVw("font-size", 28);
+                    @include propVw("font-size", 22);
                 }
                 @include mobile {
                     font-size: 20px;
