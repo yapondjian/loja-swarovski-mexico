@@ -393,17 +393,6 @@
             margin: 40px auto !important;
             width: 100%;
             background:#fff;
-            .slick-list.draggable {
-                @include desktop {
-                   height: auto!important;
-                }
-            }
-            @include desktop {
-                // @include propVw("padding-top", 30);
-               // @include propVw("padding-bottom", 30);
-                padding: 0;
-                margin: 0 auto!important;
-            }
             @include mobile {
                 @include propVw("padding-top", 10);
                 @include propVw("padding-bottom", 10);
