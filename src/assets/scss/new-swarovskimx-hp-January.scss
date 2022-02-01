@@ -984,71 +984,54 @@
                     }
                 }
                 &-seven{
-                    background: url("/arquivos/B2C_SALE_SALE-TT-BG-CRYSTALS-V2-ALL_NP_GL_TT_LD.jpg") center center no-repeat;
+                    margin-top: 130px;
+                    align-items: left;
+                    background: url("/arquivos/MX-ValentinesDay-Desktop.png") center center no-repeat;
                     background-size: cover;
-
+                    align-items: flex-start;
+                    justify-content: center;
+                    // padding: 0 60px 40px;
                     @media (max-width: 640px) {
-                        background: url("/arquivos/B2C_SALE_SALE-TT-BG-CRYSTALS-V2-ALL_NP_GL_TT_MOB.png") center center no-repeat;            
-                        height: 100vh;
                         align-items: center !important;
-                        justify-content: center !important;
+                    }
+                    div {
+                        justify-content: center;
+                        margin: 0 0 0 100px;
+                        @media (max-width: 640px) {
+                            margin: 20px 0 130px 0px !important;
+                        }
+                        a {
+                            display: inline-block;
+                            color: #fff;
+                            font-family: "Noto Sans";
+                            background: #000;
+                            padding: 15px 30px;
+                            text-decoration: none;
+                            margin: 0;
+                            font-size: 16px;
+                        }
+                    }
+                    h2 {
+                        margin: 40px 0 0 100px;
+                        padding-top: 100px;
+                        @media (max-width: 640px) {
+                            margin: 0 0 20px !important;
+                        }
+                    }
+                    h3 {
+                        margin: 0 0 0 100px;
+                        @media (max-width: 640px) {
+                            margin: 0 0 10px !important;
+                        }
+                    }
+                    @media (max-width: 640px) {
+                        margin-top: 0;
+                        background: url("/arquivos/MX-ValentinesDay-Mobile-3.png") center center no-repeat;            
+                        height: 100vh;
+                        align-items: center;
+                        justify-content: center;
                         @include propVw('padding-bottom', 70)
                     }
-                    flex-wrap: wrap;
-                    align-items: center;
-                    div {
-                    display: flex;
-                    align-items: center;
-                    width: 100%;
-                    flex-wrap: wrap;
-                    @include desktop {
-                        @include propVw("max-width", 475);
-                        margin-bottom: 94px;
-                       // @include propVw("margin-bottom", 60);
-                    }
-                    @include mobile {
-                        flex-direction: column;
-                        max-width: 230px;
-                        flex-direction: column;
-                        margin-bottom: 0 !important;
-                    }
-                    a {
-                        width: 100%;
-                        margin-right: 5px;
-                        margin-left: 5px;
-                        border: 1px $branco solid;
-                        font-family: "Noto Sans";
-                        color: $branco;
-                        text-align: center;
-                        text-decoration: none;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;   
-                        margin: 3px;          
-                        color: #000!important;
-                        background: #fff!important;               
-        
-                        @include desktop {
-                            @include propVw("font-size", 16);
-                            @include propVw("line-height", 36);
-                            @include propVw("height", 40);
-                            //@include propVw("max-width", 230);
-                            max-width: 47%!important;
-                        }
-                        @include mobile {
-                            height: 40px;
-                            font-size: 16px;
-                            line-height: 38px;
-                        }
-                        &:first-child {
-                            color: $swan_black;
-                            background: $branco;
-                            @include mobile {
-                               // margin: 0 0 10px 0;
-                            }
-                        }
-                    }
-                }
                 }
 
 
