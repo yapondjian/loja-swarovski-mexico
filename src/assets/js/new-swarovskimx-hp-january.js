@@ -151,7 +151,7 @@ var newSwarovskilp1 = {
         slidesToShow: 1,
         slidesToScroll: 1,
         arrows: false,
-        autoplay: false,
+        autoplay: true,
         autoplaySpeed: 5000,
         pauseOnFocus:false,
         pauseOnHover:false,
