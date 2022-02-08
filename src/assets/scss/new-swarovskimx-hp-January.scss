@@ -998,7 +998,7 @@
                         justify-content: center;
                         margin: 0 0 0 100px;
                         @media (max-width: 640px) {
-                            margin: 20px 0 130px 0px !important;
+                            margin: 20px 0 20px 0px !important;
                         }
                         a {
                             display: inline-block;
@@ -1026,10 +1026,11 @@
                     }
                     @media (max-width: 640px) {
                         margin-top: 0;
-                        background: url("/arquivos/MX-ValentinesDay-Mobile-3.png") center center no-repeat;            
+                        background: url("/arquivos/MX-ValentinesDay-Mobile-2-02.02.png") center center no-repeat;            
                         height: 100vh;
+                        background-size: cover;
                         align-items: center;
-                        justify-content: center;
+                        justify-content: flex-end;
                         @include propVw('padding-bottom', 70)
                     }
                 }
