@@ -16,24 +16,24 @@ let LightboxNewsletter = {
         localStorage.setItem('lightbox','true');
           $("#newsletter-popup").css("display", "none");
         });
-
+  
        if (localStorage.getItem("lightbox") == "false" || localStorage.getItem("lightbox") ==  "undefined" || localStorage.getItem("lightbox") ==  null )
-        { 
+          { 
            $("#newsletter-popup").attr("style", "display:block");
-        }
-
-
+          }
+  
+  
         $('.newsletter-button-ok').on('click', function () {
           let isFormValidate = true;
       
-
-        if ($('.newsletter-client-email').val() === '') {
-          isFormValidate = false;
-          alert("Por favor, insira seu email");
-        } if ($('.newsletter-client-name').val() === '') {
-          isFormValidate = false;
-          alert("Por favor, insira seu Nome");
-        }
+  
+          if ($('.newsletter-client-email').val() === '') {
+            isFormValidate = false;
+            alert("Por favor introduzca su correo electrónico");
+          } if ($('.newsletter-client-name').val() === '') {
+            isFormValidate = false;
+            alert("por favor, escriba su nombre");
+          }
     
     
     
@@ -41,20 +41,20 @@ let LightboxNewsletter = {
     
         if (isFormValidate == true && $("#newsletterClientPolity").is(":checked") == true){
         let body = JSON.stringify({
-          n : btoa($(".newsletter-client-name").val()),
-          e : btoa($(".newsletter-client-email").val())
-          })
+            n : btoa($(".newsletter-client-name").val()),
+            e : btoa($(".newsletter-client-email").val())
+        })
       
-          fetch('https://apis-frontend-lamuutvmeq-rj.a.run.app/endpoints/swarovski/post/popup.php' , {
+          fetch('https://apis-frontend-lamuutvmeq-rj.a.run.app/endpoints/swarovskimx/post/popup.php' , {
           method : 'POST',
           body : body
           })
     
-          
-          $('.newsletter-client-name').val('Nome cadastrado com sucesso !');
-          $('.newsletter-client-email').val('Email cadastrado com sucesso !');
+          localStorage.setItem('lightbox','true');
+          $('.newsletter-client-name').val('¡Nombre registrado exitosamente!');
+          $('.newsletter-client-email').val('¡Correo electrónico registrado correctamente!');
         }else {
-            alert("Aceite a politica de privacidade");
+            alert("Acepta la política de privacidad.");
             return false;
         }
     
@@ -63,6 +63,7 @@ let LightboxNewsletter = {
     
         })
       },  
-}
-
-LightboxNewsletter.init();
+  }
+  
+  LightboxNewsletter.init();
+  
