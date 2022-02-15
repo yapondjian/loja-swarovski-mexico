@@ -391,10 +391,39 @@ let newSwarovskiLogin = {
   },
 }
 
+
+let newSwarovskiDataLayer = {
+  init: function() {
+    this.dataLayerEvent();
+  },
+
+  dataLayerEvent: function() {
+    try {
+      setTimeout(function(){
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          'info': {
+            "user": { 
+              'isLoggedIn': vtexjs.checkout.orderForm.loggedIn,        
+              'clientId': vtexjs.checkout.orderForm.userProfileId,           
+              'clientEmail': vtexjs.checkout.orderForm.clientProfileData != null ? vtexjs.checkout.orderForm.clientProfileData?.email : '',
+            }
+          },
+          "event": "virtualPageview"
+        });
+  
+      },1000);
+    }catch(err) {
+        console.log(err)
+    }
+  }
+}
+
 $doc.ready(function () {
   newSwarovskiMain.init();
   newSwarovskiHeader.init();
   newSwarovskiLogin.init();
+  newSwarovskiDataLayer.init();
 })
 
 $doc.ajaxStop(function () {

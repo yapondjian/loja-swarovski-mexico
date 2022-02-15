@@ -12,6 +12,7 @@ var newSwarovskiProduct = {
     this.toggleSpecification();
     this.CopyPaste();
     this.guiadeMedidas();
+    this.dataLayerSku();
   },
   toggleAvailable: function () {
     if ($(window).width() > 767) {
@@ -117,6 +118,19 @@ var newSwarovskiProduct = {
             timer: 2000
           });
 
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            'event': 'AddToCart',
+            'currencyCode': 'MXN',
+            'products': [{
+              'name': skuJson_0.skus[0].skuname,
+              'id': skuId,
+              'price': skuJson_0.skus[0].bestPriceFormated,
+              'brand': 'Swarovski',
+              'quantity': 1
+            }]
+          });
+
         });
       } else {
         Swal.fire({
@@ -206,7 +220,29 @@ var newSwarovskiProduct = {
       $(this).find(".skuListPrice").html(newSwarovskiProduct.changeFormatPrice($(this).find(".skuListPrice")));
       $(this).find(".skuBestPrice").html(newSwarovskiProduct.changeFormatPrice($(this).find(".skuBestPrice")));
     });
-  }
+  },
+  dataLayerSku : function () {
+    let disp = !skuJson.skus[0].available ? 'indisponivel' : 'disponivel';
+    let skuID = skuJson.skus[0].sku;
+    let skuName = skuJson.skus[0].skuname;
+    let bestPrice = skuJson.skus[0].bestPriceFormated
+    $.ajax({
+      url: '/api/catalog_system/pub/products/search?fq=skuId:'+skuID
+    }).then(function (data) {
+      let qtd = data[0].items[0].sellers[0].commertialOffer.AvailableQuantity;
+      console.log('data[0]', data[0])
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        'event':'productView',
+        'productID': data[0].productId,
+        'disponibilidade': disp,
+        'quantidadeDisponivel': qtd,
+        'skuName': skuName,
+        'skuID': skuID,
+        'price': bestPrice
+      });
+    })
+  },
 }
 
 $doc.ready(function () {
