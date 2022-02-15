@@ -151,8 +151,39 @@ var newSwarovskiCategory = {
   }
 }
 
+let newSwarovskiDataLayerCategory = {
+  init: function() {
+    this.dataLayerEvent();
+    console.log('[DATALAYER-virtualPageview]')
+  },
+
+  dataLayerEvent: function() {
+    try {
+      setTimeout(function(){
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          'info': {
+            "page": {
+              "pagePath": window.location.pathname,        
+              "pageType": 'Category',           
+              "pageCategory": vtxctx.categoryName,
+              "pageSubCategory": vtxctx.departmentName,
+              "searchTerm": vtxctx.searchTerm
+            },
+          },
+          "event": "virtualPageview"
+        });
+  
+      },1000);
+    }catch(err) {
+        console.log(err)
+    }
+  }
+}
+
 $doc.ready(function () {
   newSwarovskiCategory.init();
+  newSwarovskiDataLayerCategory.init();
 })
 
 $win.load(function () {

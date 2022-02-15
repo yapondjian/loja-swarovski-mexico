@@ -179,6 +179,22 @@ Vue.component("minicart-component", {
     openCart() {
       this.active = true
       this.$forceUpdate()
+
+      var _this = this;
+      if ($('.overlay-minicart.active').length) {
+        let dataLayerObj = {
+          'event': 'Click_Preview_Carrinho',
+          'products': _this.cart.products,
+          'amount': _this.cart.amount == 0 ? 'Carrinho vazio' : _this.cart.amount,
+          'subTotalPrice': _this.cart.subTotalPrice,
+          'totalPrice': _this.cart.totalPrice,
+          'shippingValue': _this.cart.amount,
+          'discount': _this.cart.discount,
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(dataLayerObj);
+      }
+      
     },
     closeCart() {
       this.active = false
