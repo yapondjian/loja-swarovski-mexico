@@ -184,6 +184,9 @@ p#title-input2 {
         position: relative;
         width: 100%
     }
+    body #newsletter-popup .center {
+      min-height: auto!important;
+    }
 
     body .newsletterText h3.newsletter-title1 {
         color: #000;
@@ -218,7 +221,6 @@ p#title-input2 {
 
     body #newsletter-popup .center {
         background: 0 0;
-        min-height: auto!important;
         background-color: #fff;
         width: 83%
     }
