@@ -8,7 +8,7 @@ var newSwarovskilp1 = {
     this.carrosselBanner();
     this.carrosselColecao();
     this.productEp2();
-    this.carrosselBannerFullPage();
+    // this.carrosselBannerFullPage();
   },
   productEp: function () {
     $('.prateleira.vitrine > ul').slick({
