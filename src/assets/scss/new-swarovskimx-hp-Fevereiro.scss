@@ -967,6 +967,64 @@
                         @include propVw('padding-bottom', 70)
                     }
                 }
+                &-second{
+                    align-items: center;
+                    background: url("/arquivos/SwaMX_WomensDay_1920x880_Desktop.jpg") center center no-repeat;
+                    background-size: cover;
+                    //align-items: center;
+                    justify-content: center;
+                    // padding: 0 60px 40px;
+                    @media (max-width: 640px) {
+                        align-items: center !important;
+                    }
+                    div {
+                        justify-content: center;
+                        margin: 0 0 0 100px;
+                        @media (max-width: 640px) {
+                            margin: 20px 0 0 0 !important;
+                        }
+                        a {
+                            display: inline-block;
+                            color: #f5b3c1ff;
+                            font-family: "Noto Sans";
+                            padding: 15px 30px;
+                            background-color: #fff;
+                            text-decoration: none;
+                            margin: 0;
+                            font-size: 16px;
+                        }
+                        p{
+                            display: inline-block;
+                            color: #fff;
+                            font-family: "Noto Sans";
+                            padding: 15px 30px;
+                            text-decoration: none;
+                            margin: 0;
+                            font-size: 16px; 
+                        }
+                    }
+                    h2 {
+                        margin: 120px 0 0 100px;
+                        padding-top: 250px;
+                        @media (max-width: 640px) {
+                            margin: 0 !important;
+                        }
+                    }
+                    h3 {
+                        margin: 0 0 0 100px;
+                        font-size: 35px;
+                        @media (max-width: 640px) {
+                            margin: 0 !important;
+                        }
+                    }
+                    @media (max-width: 640px) {
+                        background: url("/arquivos/SwaMX_WomensDay_759x950_Mobile.jpg") center center no-repeat;            
+                        height: 100vh;
+                        align-items: center;
+                        justify-content: center;
+                        @include propVw('padding-bottom', 70)
+                    }
+                }
                 &-three{
                     @include desktop {
                         @include propVw("height", 715);
