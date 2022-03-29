@@ -172,7 +172,7 @@ Vue.component("minicart-component", {
   },
   filters: {
     removeCents: function (e) {
-      return e === null || e === undefined ? false : e.replace(/\.00$/,'');
+      return e === null || e === undefined ? false : e.replace(/\.00$/, '');
     }
   },
   "methods": {
@@ -194,7 +194,7 @@ Vue.component("minicart-component", {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push(dataLayerObj);
       }
-      
+
     },
     closeCart() {
       this.active = false
@@ -246,13 +246,13 @@ Vue.component("minicart-component", {
       cartItems.items.filter(function (product) {
         let sellingPriceFormated = _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$");
         let listPriceFormated = _this.formatMoney(product.listPrice / 100, 2, ".", ",", "$");
-        
+
         return _this.cart.products.push({
           "sku": product.id,
           "image": product.imageUrl.replace("-80-80/", "-140-140/"),
           "listPrice": listPriceFormated,
-          "price": sellingPriceFormated,          
-          "discount": (100 - ( sellingPriceFormated * 100) / listPriceFormated).toFixed(0).toString(),
+          "price": sellingPriceFormated,
+          "discount": (100 - (sellingPriceFormated * 100) / listPriceFormated).toFixed(0).toString(),
           "name": product.name,
           "quantity": product.quantity,
           "link": product.detailUrl,
@@ -268,7 +268,7 @@ Vue.component("minicart-component", {
 
         var el = document.querySelectorAll('.sy-header__nav--cart-amount');
 
-        for (var i = 0; i < el.length; i++){
+        for (var i = 0; i < el.length; i++) {
           el[i].innerText = vtexjs.checkout.orderForm.items.length;
         }
 
@@ -277,20 +277,20 @@ Vue.component("minicart-component", {
         // }
 
 
-        let qttotal = vtexjs.checkout.orderForm.items.reduce( function( i, el ) {
+        let qttotal = vtexjs.checkout.orderForm.items.reduce(function (i, el) {
           return i + el.price
-        }, 0);   
+        }, 0);
 
         _this.cart.subTotalPrice = _this.formatMoney(qttotal / 100, 2, ".", ",", "$")
 
         for (var i = 0; i < orderForm.totalizers.length; i++) {
-          
+
           if (orderForm.totalizers[i].id == "Shipping") {
             _this.cart.shippingValue = orderForm.totalizers[i].value;
           }
 
           if (orderForm.totalizers[i].id == "Discounts") {
-            _this.cart.discount = _this.formatMoney( (orderForm.totalizers[i].value) / 100, 2, ".", ",", "$");
+            _this.cart.discount = _this.formatMoney((orderForm.totalizers[i].value) / 100, 2, ".", ",", "$");
           }
 
         }
@@ -300,7 +300,7 @@ Vue.component("minicart-component", {
           _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$");
         }
 
-        if (_this.cart.discount !== undefined) {          
+        if (_this.cart.discount !== undefined) {
           _this.cart.discount = _this.cart.discount;
           _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$");
         }
@@ -367,20 +367,38 @@ Vue.component("minicart-component", {
 
     },
     removeItemCart(index) {
-
       var _this = this;
+      let elementToRemove = vtexjs.checkout.orderForm.items[index]
 
       var cartCtrl = new cartController();
 
+      
       cartCtrl.removeItem(index, function (response) {
-
+        
         if (!response)
-          return;
-
+        return;
+        
         _this.buildResponseItemsCart(response, cartCtrl);
-
+        
       });
-
+      
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'removeFromCart',
+        ecommerce: {
+          remove: {
+            actionField: {
+              list: 'Remoção de Produto Minicart'
+            },
+            product: [{
+              'name': elementToRemove.name,
+              'id': elementToRemove.id,
+              'brand': 'Swarovski',
+              'quantity': elementToRemove.quantity
+            }]
+          }
+        }
+      });
     },
     changeQuantity(id, type) {
 
@@ -417,10 +435,13 @@ Vue.component("minicart-component", {
 
       _this.updateItemCart(item, index);
 
+
+
       return null;
 
     },
     handlePlusToCart(item, index) {
+      let elementToUpdate = vtexjs.checkout.orderForm.items[index]
 
       var _this = this;
 
@@ -431,6 +452,18 @@ Vue.component("minicart-component", {
 
       item.quantity = parseInt(item.quantity) + 1;
       _this.updateItemCart(item, index);
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        'event': 'AddToCart',
+        'currencyCode': 'MXN',
+        'product': [{
+          'name': elementToUpdate.name,
+          'id': elementToUpdate.id,
+          'brand': 'Swarovski',
+          'quantity': elementToUpdate.quantity
+        }]
+      });
 
       return null;
 

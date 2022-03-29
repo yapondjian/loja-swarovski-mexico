@@ -225,7 +225,7 @@
                             font-family: $main-font;
                             @include propVw('font-size', 15);
                             @include propVw('line-height', 20);
-                            display: none;
+                            // display: none;
                         }
 
                         input {
