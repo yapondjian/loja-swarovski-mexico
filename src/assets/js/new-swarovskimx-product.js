@@ -142,6 +142,7 @@ var newSwarovskiProduct = {
       }
     });
   },
+
   tab: function () {
     $(".tab").on("click", function (evt) {
       evt.preventDefault();
@@ -163,85 +164,100 @@ var newSwarovskiProduct = {
       $('.produto-container--descricao, .overlay').fadeToggle();
     })
   },
-  toggleSpecification: function(){
-    $('.produto-description-shipping h2').click(function(){
+  toggleSpecification: function () {
+    $('.produto-description-shipping h2').click(function () {
       $(this).closest('div').siblings().find('h2').removeClass('atv');
       $(this).toggleClass('atv');
     })
   },
-  CopyPaste:function(){
+  CopyPaste: function () {
     // var copyShipping = $('td.value-field.Frete-e-Devolucao').text();
     // var copyCare = $('.value-field.Garantia-e-Cuidados').text();
-    
+
     $.ajax({
       url: '/api/catalog_system/pub/products/search/?fq=productId:' + skuJson_0.productId
     }).then(function (data) {
-      console.log(data,"data")
-      if(data[0]){
-        var copyShipping = data[0]["Envíos y devoluciones"] ? data[0] ["Envíos y devoluciones"]:"--";
-        var copyCare = data[0]["Cuidados con los produtos"]? data[0] ["Cuidados con los produtos"]:"--";
+      console.log(data, "data")
+      if (data[0]) {
+        var copyShipping = data[0]["Envíos y devoluciones"] ? data[0]["Envíos y devoluciones"] : "--";
+        var copyCare = data[0]["Cuidados con los produtos"] ? data[0]["Cuidados con los produtos"] : "--";
         var reference = data[0].items[0].referenceId[0].Value;
-        var tamano = data[0]["Tamaños y medidas"] ? data[0]["Tamaños y medidas"]:"--";
-        var copyEspc =  `<br /><br/>Referencia: ${reference}<br /><br/>Color: ${ data[0].Color ? data[0].Color:"--"}
-        <br /><br/>Material: ${data[0].Material ? data[0].Material:"--"}<br /><br/>Tamaños y medidas: ${tamano}`;
-         
+        var tamano = data[0]["Tamaños y medidas"] ? data[0]["Tamaños y medidas"] : "--";
+        var copyEspc = `<br /><br/>Referencia: ${reference}<br /><br/>Color: ${data[0].Color ? data[0].Color : "--"}
+        <br /><br/>Material: ${data[0].Material ? data[0].Material : "--"}<br /><br/>Tamaños y medidas: ${tamano}`;
+
         $('.produto-description-shipping-frete').html(copyShipping);
         $('.produto-description-shipping-garantia').html(copyCare);
-        $('.productDescription').each(function(){
+        $('.productDescription').each(function () {
           $(this).append(copyEspc);
         })
       }
     })
   },
-  guiadeMedidas: function(){
-    if((vtxctx.categoryName ==  "Anillos") || (vtxctx.categoryName == "Collares y Colgantes") || (vtxctx.categoryName == "Pulseras")) {
+  guiadeMedidas: function () {
+    if ((vtxctx.categoryName == "Anillos") || (vtxctx.categoryName == "Collares y Colgantes") || (vtxctx.categoryName == "Pulseras")) {
       $('.produto-container--info--size-selection-links p+p').show();
     } else {
       $('.produto-container--info--size-selection-links p+p').hide();
     }
   },
-  discount: function() {
-    $('.skuListPrice').each(function() {
-      let oldPrice = parseFloat($(this).text().replace(',','').trim().split('$')[1]);
-      let newPrice = parseFloat($(this).parents('.descricao-preco').find('.skuBestPrice').text().replace(',','').trim().split('$')[1]);
+  discount: function () {
+    $('.skuListPrice').each(function () {
+      let oldPrice = parseFloat($(this).text().replace(',', '').trim().split('$')[1]);
+      let newPrice = parseFloat($(this).parents('.descricao-preco').find('.skuBestPrice').text().replace(',', '').trim().split('$')[1]);
       let percentage = parseFloat(((oldPrice - newPrice) / oldPrice) * 100);
-          percentage = Math.round(percentage);
+      percentage = Math.round(percentage);
       $('<div class="percentage">-' + percentage + '% |</div>').insertBefore($(this));
     });
   },
-  changeFormatPrice: function(element){
+  changeFormatPrice: function (element) {
     var element = element.first().text();
-	  var priceFormat = element;
-	  priceFormat = priceFormat.replace(/\..*/g, "");
-	  return priceFormat;
+    var priceFormat = element;
+    priceFormat = priceFormat.replace(/\..*/g, "");
+    return priceFormat;
   },
-  ganttEach: function() {
+  ganttEach: function () {
     $(".productPrice").each(function () {
       $(this).find(".skuListPrice").html(newSwarovskiProduct.changeFormatPrice($(this).find(".skuListPrice")));
       $(this).find(".skuBestPrice").html(newSwarovskiProduct.changeFormatPrice($(this).find(".skuBestPrice")));
     });
   },
   dataLayerSku : function () {
-    let disp = !skuJson.skus[0].available ? 'indisponivel' : 'disponivel';
-    let skuID = skuJson.skus[0].sku;
-    let skuName = skuJson.skus[0].skuname;
-    let bestPrice = skuJson.skus[0].bestPriceFormated
-    $.ajax({
-      url: '/api/catalog_system/pub/products/search?fq=skuId:'+skuID
-    }).then(function (data) {
-      let qtd = data[0].items[0].sellers[0].commertialOffer.AvailableQuantity;
-      console.log('data[0]', data[0])
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        'event':'productView',
-        'productID': data[0].productId,
-        'disponibilidade': disp,
-        'quantidadeDisponivel': qtd,
-        'skuName': skuName,
-        'skuID': skuID,
-        'price': bestPrice
-      });
-    })
+    for (var i = 0; i < skuJson.skus.length; i++){
+      let disp = !skuJson.skus[i].available ? 'unavailable' : 'available';
+      let skuID = skuJson.skus[i].sku;
+      let skuName = skuJson.skus[i].skuname;
+      let bestPrice = skuJson.skus[i].bestPriceFormated;
+      bestPrice = bestPrice.replace('R$ ', '').replace(',','.');
+      $.ajax({
+        url: '/api/catalog_system/pub/products/search?fq=skuId:'+skuID
+      }).then(function (data) {
+        let qtd = data[0].items[0].sellers[0].commertialOffer.AvailableQuantity;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          'event':'productView',
+          'skuID': skuID,
+          'disponibilidade': disp,
+          'quantidadeDisponivel': qtd,
+          'skuName': skuName
+        });
+        window.dataLayer.push({
+          event: 'productDetail',
+          ecommerce: {
+            detail: {
+              products: [{
+                'id': skuID,
+                'name': skuName,
+                'price': bestPrice,
+                'disponibility': disp,
+                'availableProducts': qtd,
+                'brand': 'Swarovski',
+              }]
+            }
+          }
+        });
+      })
+    }
   },
 }
 
@@ -249,10 +265,10 @@ $doc.ready(function () {
   newSwarovskiProduct.init();
 })
 
-$doc.ajaxStop(function(){
-	newSwarovskiProduct.ganttEach();	
+$doc.ajaxStop(function () {
+  newSwarovskiProduct.ganttEach();
 });
 
-$win.load(function(){
+$win.load(function () {
   newSwarovskiProduct.discount();
 })
