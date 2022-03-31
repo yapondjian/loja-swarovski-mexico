@@ -6,9 +6,9 @@ $(document).ready(function(){
       "@type": "Organization",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Vila Guilherme, São Pualo - SP, Brazil",
-        "postalCode": "02052000",
-        "streetAddress": "R DOZE DE SETEMBRO, 1119"
+        "addressLocality": "",
+        "postalCode": "",
+        "streetAddress": ""
       },
       "email": "",
       "member": [{
@@ -19,7 +19,7 @@ $(document).ready(function(){
         }
       ],
       "name": "SWAROVSKI CRYSTAL COMPONENTS LTDA",
-      "telephone": "(11) 4637–3934"
+      "telephone": "52 55 8438-1802"
     });
   
     document.querySelector('head').appendChild(el);
