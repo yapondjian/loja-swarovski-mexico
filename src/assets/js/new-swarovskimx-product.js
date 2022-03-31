@@ -13,6 +13,67 @@ var newSwarovskiProduct = {
     this.CopyPaste();
     this.guiadeMedidas();
     this.dataLayerSku();
+    this.dadoEstruturados();
+  },
+  dadoEstruturados:function(){
+    let brand, name, image, link, bestPrice, priceValidUntil, availability, description,price;
+      let el = document.createElement('script');
+  
+      $.ajax({
+        url: '/api/catalog_system/pub/products/search/?fq=productId:' + skuJson_0.productId
+      }).then(function (data) {
+        name = data[0].productName;
+        brand = data[0].brand;
+        image = data[0].items[0].images[0].imageUrl;
+        link = data[0].link;
+        console.log(link)
+        availability = data[0].items[0].sellers[0].commertialOffer.AvailableQuantity;
+        description = $('.productDescription').text();
+  
+        priceValidUntil = data[0].items[0].sellers[0].commertialOffer.PriceValidUntil;
+        if (priceValidUntil) {
+          console.log("teste1")
+          priceValidUntil = priceValidUntil.split(':').slice('0', '1').toString();
+        }
+  
+        (data[0].items).forEach(function (item, value) {
+          console.log("teste2")   
+          price = item.sellers[0].commertialOffer.PriceWithoutDiscount
+          console.log(price,"teste2") 
+          console.log(price,"teste322")
+          if (price > 0) {
+            bestPrice = price;
+          }
+        })
+  
+        el.type = 'application/ld+json';
+        el.text = JSON.stringify({
+          "@context": "http://schema.org",
+          "@type": "Product",
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": "1"
+          },
+          "description": description,
+          "name": name,
+          "image": image,
+          "brand": brand,
+          "itemCondition": "http://schema.org/NewCondition",
+          "offers": {
+            "@type": "Offer",
+            "url": link,
+            "availability": "https://schema.org/InStock",
+            "price": bestPrice,
+            "priceValidUntil": priceValidUntil,
+            "priceCurrency": "BRL",
+            "itemCondition": "http://schema.org/NewCondition"
+          }
+        });
+  
+        document.querySelector('head').appendChild(el);
+      });
+      console.log("teste")
   },
   toggleAvailable: function () {
     if ($(window).width() > 767) {
