@@ -1050,7 +1050,7 @@
                         }
                     }
                     @media (max-width: 640px) {
-                        background: url("https://swarovski.vteximg.com.br/arquivos/FW20_FALL_BACKGROUND-TWIST_NP_GL_72DPI_sRGB-mob.jpg?v=3") center center no-repeat;            
+                        background: url("https://newswarovskiargentina.vteximg.com.br/arquivos/B2C_MD_TT_MOB.jpg") center center no-repeat;            
                         height: 100vh;
                         align-items: center;
                         justify-content: center;
@@ -4585,6 +4585,7 @@
 
             @include mobile {
                 width: 100%;
+                height: auto;
             }
         }
     }
@@ -4622,6 +4623,7 @@
             
             img {
                 width: 100%;
+                height: auto;
             }
 
             &:before {
@@ -4966,5 +4968,12 @@ section.home-headline-secound {
 .mothers-day .sy-header .sy-icon--logo svg path {
     @include mobile {
         fill: #000;
+    }
+}
+
+.home-collection-vertical--reverse-mobile > div {
+    @media (max-width: 640px) {
+        display: flex;
+        flex-direction: column-reverse;
     }
 }

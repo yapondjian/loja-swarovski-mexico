@@ -281,9 +281,9 @@ var newSwarovskilp1 = {
             <h4>${arr.productName}</h4>
             <p>White, Rose-Gold Tone Plated</p>
             <p class="big-shelf-products__price">
-            ${arr.items[0].sellers[0].commertialOffer.Price.toLocaleString('pt-br',{style: 'currency', currency: 'BRL'})}
+              ${arr.items[0].sellers[0].commertialOffer.Price.toLocaleString('es-AR', {currency: 'ARS', style: 'currency'})}
             </p>
-            <a href="${arr.link}">comprar agora <img src="/arquivos/seta-botao.png?v=637777873201630000" /></a>
+            <a href="${arr.link}">Comprar ahora <img src="/arquivos/seta-botao.png?v=637777873201630000" /></a>
         </div>
       `)
     }
