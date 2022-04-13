@@ -350,7 +350,7 @@
             } 
         }
         &-perfect-gift.banner-one {
-            background:url('/arquivos/B2C_PACKAGING_VISUAL-PACK-5-HOR_SL_GL_300DPI_RGB.tif_GL_TT_LD_v1.jpg') center center no-repeat;
+            background:url('/arquivos/TT_presentes_desktop.png') center center no-repeat;
             background-size: cover;
             width: 100%;
             display: flex;
@@ -359,7 +359,7 @@
                 @include propVw("height", 650);
             }
             @include mobile {
-                background:url('/arquivos/B2C_PACKAGING_VISUAL-PACK-5-HOR_SL_GL_300DPI_RGB.tif_GL_TT_MOB_v1.jpg') center center no-repeat;
+                background:url('/arquivos/TT_presentes_mobile.png') center center no-repeat;
                 height: 500px;
                 background-size: contain;
             }
