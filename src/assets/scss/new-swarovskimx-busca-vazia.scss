@@ -28,39 +28,51 @@
         }
     }
 
-    .empty-search-container{
-        h3{
-            color: $swan-black;
-            @include propVw('font-size', 24);
-            @include propVw('line-height', 32);
-            @include propVw('margin-bottom', 25);
-            text-align: center;
-        }
+    .empty-search {
 
-        p{
-            color: $swan-grey;
-            @include propVw('font-size', 24);
-            @include propVw('line-height', 32);
-            text-align: center;
-
-            span{
+        &-container{
+            h3{
                 color: $swan-black;
                 @include propVw('font-size', 24);
                 @include propVw('line-height', 32);
+                @include propVw('margin-bottom', 25);
+                text-align: center;
+            }
+    
+            p{
+                color: $swan-grey;
+                @include propVw('font-size', 24);
+                @include propVw('line-height', 32);
+                text-align: center;
+    
+                span{
+                    color: $swan-black;
+                    @include propVw('font-size', 24);
+                    @include propVw('line-height', 32);
+                }
+            }
+    
+            a{
+                @extend %reset-link;
+                @include propVw('font-size', 21);
+                width: 250px;
+                height: 48px;
+                background: #000;
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-transform: uppercase;
             }
         }
 
-        a{
-            @extend %reset-link;
-            @include propVw('font-size', 21);
-            width: 250px;
-            height: 48px;
-            background: #000;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-transform: uppercase;
+        &-prateleira {
+            background-color: transparent;
+            min-height: auto;
+
+            .vtexHomolog & {
+                display: block !important;
+            }
         }
     }
 }

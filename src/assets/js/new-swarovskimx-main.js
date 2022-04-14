@@ -424,6 +424,9 @@ $doc.ready(function () {
   newSwarovskiHeader.init();
   newSwarovskiLogin.init();
   newSwarovskiDataLayer.init();
+  if(window.location.href.indexOf('vtex') > 0 ) {
+    $('html,body').addClass('vtexHomolog');
+  }
 })
 
 $doc.ajaxStop(function () {
