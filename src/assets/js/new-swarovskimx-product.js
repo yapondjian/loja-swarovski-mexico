@@ -14,6 +14,73 @@ var newSwarovskiProduct = {
     this.guiadeMedidas();
     this.dataLayerSku();
     this.dadoEstruturados();
+    this.mostrarJunto();
+  },
+  mostrarJunto: function() {
+    const htmlItemIMg = data => {
+
+      //img 1
+      var imgArray,
+          imgHtml = '';
+
+      var imgUrl = data[0].imageUrl;
+      var imgId  = data[0].imageId;                    
+      imgArray = imgUrl.split(imgId);
+      imgId    = imgId+'-'+lazyObj.imgWidth+'-'+lazyObj.imgHeight+'';
+      imgUrl   = imgArray[0]+imgId+imgArray[1];                    
+      imgHtml += `<img src="${imgUrl}" class="lazed" />`;
+      
+      //img 2
+      var dataImgLength = data.length;
+      if( dataImgLength >= 2 ) {
+          var imgArray2,
+              imgUrl2 = dataImgLength < 4 ? data[1].imageUrl : data[3].imageUrl,
+              imgId2  = dataImgLength < 4 ? data[1].imageId : data[3].imageId;
+
+              imgArray2 = imgUrl2.split(imgId2);
+              imgId2    = imgId2+'-'+lazyObj.imgWidth+'-'+lazyObj.imgHeight+'';
+              imgUrl2   = imgArray2[0]+imgId2+imgArray2[1];
+          imgHtml += `<div class="hover"><img src="${imgUrl2}" class="img-hover" /></div>`;
+      }
+
+      return imgHtml;
+    };
+
+    const htmlItem = data => {
+      return `<li>
+      <div class="prateleira-categoria--box-produto">
+          <div class="prateleira-categoria--foto">
+            <a href="${data.link}">
+              ${htmlItemIMg(data.imgs)}
+            </a>
+          </div>
+          
+          <div class="prateleira-categoria--sale-product">
+              <p class="prateleira-categoria--name-product">
+                <a href="${data.link}"><span class="escapedName">${data.titulo}</span></a>
+              </p>
+          </div>
+      </div>
+      </li>`;
+    };
+
+    const montaPrateleira = itens => {
+      var itensPrateleira = '';
+      for( var i=0; i<itens.length; i++ ) {
+        let objDataItem = {};
+            objDataItem.titulo = itens[i].productTitle;
+            objDataItem.imgs = itens[i].items[0].images;
+            objDataItem.link = itens[i].link;
+       
+            itensPrateleira += htmlItem(objDataItem);
+      }
+      
+      $('.mostrar-junto-wrapper').html(`<div class="prateleira-categoria vitrine"><ul>${itensPrateleira}</ul></div>`);
+    };
+
+    fetch("/api/catalog_system/pub/products/crossselling/showtogether/"+skuJson.productId)
+      .then(response => response.json())
+      .then( jsonBody => montaPrateleira(jsonBody) );
   },
   dadoEstruturados:function(){
     let brand, name, image, link, bestPrice, priceValidUntil, availability, description,price;

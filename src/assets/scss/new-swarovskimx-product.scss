@@ -913,6 +913,43 @@ header {
             }
         }   
     }
+
+    .mostrar-junto-prateleira,
+    .sugestoes-prateleira {
+        .vtexHomolog & {
+            display: block !important;
+        }
+
+        @include desktop {
+            @include propVw("padding-top", 20);
+            @include propVw("padding-bottom", 20);
+            @include propVw("padding-right", 100);
+            @include propVw("padding-left", 100);
+        }
+
+        .prateleira-categoria--name-product {
+            a {
+                display: block;
+                width: 100%;
+            }
+            .escapedName {
+                text-align: center;
+                display: block;
+            }
+        }
+
+        h3 {
+            font-size: 27px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 32.4px;
+            margin-bottom: 20px;
+        }
+    }
+
+    .sugestoes-prateleira {}
+
+    .mostrar-junto-prateleira {}
 }
 
 .product-especification {

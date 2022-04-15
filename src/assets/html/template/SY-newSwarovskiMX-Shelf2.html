@@ -1,0 +1,38 @@
+#set($id = $product.Id)
+#set($idSku = $product.productVariantId)
+#set($uri = $product.Uri)
+#set($escapedName = $product.HtmlEscapedName)
+#set($productDescriptionShort = $product.DescriptionShort)
+<div class="prateleira-categoria--box-produto" data-product-id="$id" data-sku="$idSku">
+    <div class="prateleira-categoria--foto">
+        <a href="$product.Uri">
+            <img src="/arquivos/loading.gif?v=1" class="lazyPlaceholder" data-lazy="$id" />
+            <!-- $product.GetImageTag(220,220) -->
+        </a>
+    </div>
+    <div class="prateleira-categoria--sale-product">
+        #if ($product.IsInStock)
+            
+            #if ($product.ListPriceMinusBestPriceInPercent > 0)
+            <div>
+                <p class="prateleira-categoria--sale"><span class="saleTitle">$product.ListPriceMinusBestPriceInPercent</span></p>
+                <p class="prateleira-categoria--colors"></p>
+            </div>
+            #else
+            <p class="prateleira-categoria--colors"></p>
+            #end
+                    
+            <p class="prateleira-categoria--name-product">
+                <a href="$product.Uri">
+                    <span class="escapedName">$product.HtmlEscapedName</span>
+		        </a>
+		    </p>
+            
+            <p class="prateleira-categoria--color">
+                <span class="color-selection"></span>
+            </p>
+        #else
+            <p class="prateleira-categoria--sale-sem-estoque">Producto Agotado</p>
+        #end
+    </div>
+</div>
