@@ -1,0 +1,779 @@
+@import "config";
+header {
+    position: relative;
+    z-index: 1001;
+}
+.overlay {
+    z-index: 999;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vw;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+}
+
+@include desktop {
+    .bg-hover {
+        background-color: transparent;
+        transition: background-color .5s;
+        
+        &:hover {
+            background-color: #F0EEE4;
+        }
+    }
+}
+
+.header-menu--filtros {
+    background: #F0EEE4;
+    z-index: 1000;
+    border-top: 1px #e5e3d6 solid;
+    padding-top: 10px 0 0px;
+    position: relative;
+    height: 70px;
+    display: flex;
+    align-items: center;
+}
+body.collection{
+    .categoria-filtros {
+        .filter{
+            display: none!important;
+        }
+        @include mobile{
+            .categoria-filtros--breadcrumb+div .list-orderby {
+                margin-right: 6rem;
+            }
+        }
+    }
+}
+.categoria {
+    background: $swan_white;
+    &-filtros {
+        width: 100%;
+        @include desktop {
+            @include propVw("max-width", 1100);
+        }
+        margin: 0 auto;
+        .filter {
+            @include mobile {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            cursor: pointer;
+        }
+
+        div {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            p {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                @include desktop {
+                    @include propVw("margin-left", 20);
+                }
+                @include mobile {
+                    margin-left: 20px;
+                }
+                span {
+                    margin: 0 0 0 5px;
+                    @include desktop {
+                        @include propVw("font-size", 12);
+                    }
+                    @include mobile {
+                        font-size: 12px;
+                    }
+                    color: $swan_grey;
+                    font-family: "Noto Sans", serif;
+                    font-weight: 400;
+                    display: flex;
+                }
+            }
+            .list-orderby {
+                width: 100%;
+                @include desktop {
+                    max-width: 160px;
+                }
+                @include mobile {
+                    max-width: 160px;
+                }
+                .select {
+                    position: relative;
+                    .btn-orderby {
+                        display: flex;
+                        align-items: center;
+                        span {
+                            @include desktop {
+                                @include propVw("font-size", 11);
+                            }
+                            @include mobile {
+                                font-size: 11px;
+                            }
+                            color: $swan_grey;
+                            font-family: "Noto Sans", serif;
+                            text-decoration: none;
+                            font-weight: 400;
+                            margin: 0 0 0 5px;
+                        }
+                        .selected {
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            white-space: nowrap;
+                        }
+                        &:after {
+                            position: absolute;
+                            background: url("/arquivos/seta-select.svg") center center no-repeat;
+                            width: 10px;
+                            height: 6px;
+                            content: "";
+                            right: 10px;
+                            top: 50%;
+                            margin-top: -3px;
+                        }
+                        &.click-close {
+                            &:after {
+                                transform: rotate(180deg);
+                            }
+                        }
+                    }
+                    .field-orderby {
+                        position: absolute;
+                        top: 100%;
+                        z-index: 10;
+                        background: $branco;
+                        box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.3);
+                        @include desktop {
+                            @include propVw("width", 220);
+                            @include propVw("right", -80);
+                            @include propVw("padding-left", 15);
+                            @include propVw("padding-right", 15);
+                            @include propVw("padding-top", 15);
+                            @include propVw("padding-bottom", 15);
+                            @include propVw("margin-top", 10);
+                        }
+                        @include mobile {
+                            width: 220px;
+                            right: -80px;
+                            padding: 15px;
+                            margin-top: 10px;
+                        }
+                        ul {
+                            padding: 0;
+                            margin: 0;
+                            li {
+                                list-style: none;
+                                a {
+                                    @include desktop {
+                                        @include propVw("font-size", 11);
+                                    }
+                                    @include mobile {
+                                        font-size: 11px;
+                                    }
+                                    text-decoration: none;
+                                    color: $swan_black;
+                                }
+                            }
+                        }
+                    }
+                    .select-orderby {
+                        li {
+                            padding: 3px 0;
+                            
+                            .Melhor.Desconto{
+                                color: #A30000;
+                            }
+                        }
+                    }
+                }
+                .hide {
+                    display: none;
+                }
+            }
+        }
+    }
+    &-resultado {
+        width: 100%;
+        position: relative;
+        @include desktop {
+            @include propVw("margin-top", 22);
+            margin-right: auto;
+            margin-left: auto;
+            margin-bottom: 0;
+        }
+        .content {
+            width: 100%;
+            @include desktop {
+                @include propVw("max-width", 1100);
+            }
+            margin: 0 auto;
+        }
+        &--filtro {
+            background: $branco;
+            position: absolute;
+            right: 0px;
+            top: 100%;
+            z-index: 1000;
+            display: none;
+            @include mobile {
+                width: 100%;
+                height: 100vh;
+            }
+            @include desktop {
+                @include propVw("width", 610);
+                @include propVw("padding-top", 20);
+                @include propVw("padding-right", 15);
+                @include propVw("padding-bottom", 20);
+                @include propVw("padding-left", 15);
+                // @include propVw("min-height", 1000);
+            }
+            #admake-advanced-filter {
+                h2 {
+                    display: none;
+                }
+                .sub-titulo {
+                    h2,
+                    h3,
+                    h4,
+                    h5 {
+                        color: $swan_black;
+                        font-family: "Noto Sans", serif;
+                        text-decoration: none;
+                        font-weight: 700;
+                        width: 100%;
+                        border-bottom: 1px $grey solid;
+                        padding: 0 0 5px 0;
+                        margin: 0 0 5px 0;
+                        background-image: url("https://swarovskimexico.myvtex.com/arquivos/plus_tide.png");
+                        background-position: 100% 50%;
+                        background-repeat: no-repeat;
+                        background-size: 13px;
+                        cursor: pointer;
+                        @include desktop {
+                            @include propVw("font-size", 12);
+                        }
+                        @include mobile {
+                            font-size: 12px;
+                        }
+                    }
+                }
+                .box-filtro {
+                    @include desktop {
+                        @include propVw("margin-bottom", 40);
+                    }
+                    @include mobile {
+                        padding: 20px 10px;
+                    }
+                    ul {
+                        li {
+                            a {
+                                @include desktop {
+                                    @include propVw("font-size", 12);
+                                }
+                                @include mobile {
+                                    font-size: 12px;
+                                }
+                                color: $swan_black;
+                                font-family: "Noto Sans", serif;
+                                text-decoration: none;
+                                font-weight: 400;
+                            }
+                        }
+                    }
+                    &.filtro-cor {
+                        .opcoes {
+                            ul {
+                                li {
+                                    a {
+                                        i {
+                                            @include desktop {
+                                                @include propVw("width", 15);
+                                                @include propVw("height", 15);
+                                                @include propVw("margin-right", 10);
+                                            }
+                                            @include mobile {
+                                                width: 10px;
+                                                height: 10px;
+                                                margin-right: 5px;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .closed-filter {
+                        h3 {
+                            background-image: url("https://swarovskimexico.myvtex.com/arquivos/minus_tide.png");
+                        }
+                        + .opcoes {
+                            display: block;
+                        }
+                    }
+                    .opcoes {
+                        display: none;
+                    }
+                }
+            }
+        }
+        .main {
+            position: relative;
+            .searchResultsTime:first-of-type,
+            .sub:first-of-type,
+            .pager:first-of-type,
+            .pages .first,
+            .pages .last {
+                display: none;
+            }
+            .searchResultsTime:last-of-type,
+            .sub:last-of-type {
+                display: none;
+            }
+            .pages {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 40px 0 60px;
+                li {
+                    list-style: none;
+                    font-size: 13px;
+                    color: #757982;
+                    width: 20px;
+                    height: 20px;
+                    text-align: center;
+                    line-height: 20px;
+                    border-radius: 4px;
+                    &.pgCurrent {
+                        font-size: 14px;
+                        font-weight: 700;
+                    }
+                    &.next,
+                    &.previous {
+                        font-size: 0;
+                    }   
+                    &.next {
+                        background: url("/arquivos/seta-direita-footer.svg") center center no-repeat;
+                    }
+                    &.previous {
+                        background: url("/arquivos/seta-esquerda-footer.svg") center center no-repeat;
+                    } 
+                }
+            }
+            
+        }
+    }
+
+    .filtro-lateral .menu-departamento{
+        display: none;
+    }
+
+    .texto-seo{
+        @include propVw('margin-top', 40);
+        @include propVw('margin-bottom', 60);
+        padding: 0 15px;
+
+        h1{
+            color: $swan_black;
+            @include propVw('font-size', 20);
+            @include propVw('line-height', 28);
+            @include propVw('margin-bottom', 18);
+            text-transform: capitalize;
+            text-align: left;
+
+            strong{
+                font-family: $main-font-bold;
+            }
+        }
+
+        p{
+            color: $swan_grey;
+            @include propVw('font-size', 16);
+            @include propVw('line-height', 22);
+            text-align: left;
+
+            strong{
+                color: $swan_black;
+                font-family: $main-font-bold;
+            }
+            a{
+                color: #757982;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+#admake-advanced-filter .box-filtro.checkbox li a,
+#admake-advanced-filter .box-filtro.checkbox li.filtro-ativo,
+#admake-advanced-filter .box-filtro.range li.filtro-ativo {
+    align-items: center;
+    display: flex;
+    justify-content: flex-start;
+}
+
+#admake-advanced-filter .filtro-color i.fa {
+    color: transparent;
+    display: inline-block;
+    font-size: 0;
+    @include desktop {
+        @include propVw("height", 30);
+        @include propVw("width", 30);
+        @include propVw("margin-right", 25);
+    }
+}
+
+#admake-advanced-filter .filtro-color ul li a {
+    align-items: center;
+    display: flex;
+}
+
+#admake-advanced-filter .box-filtro.checkbox li {
+    display: block;
+    @include desktop {
+        @include propVw("margin-top", 10);
+        @include propVw("margin-bottom", 10);
+    }
+    @include mobile {
+        margin: 10px 0;
+    }
+}
+
+.category .prateleira-categoria .product-name a,
+.resultado-busca-filtro > fieldset {
+    display: inline-block;
+    font-size: 0;
+    padding: 0;
+}
+
+.resultado-busca-filtro > fieldset select {
+    display: inline-block;
+    @include desktop {
+        @include propVw("width", 250);
+        @include propVw("height", 55);
+        @include propVw("font-size", 18);
+    }
+}
+
+.resultado-busca-filtro > fieldset label {
+    font-size: 0;
+}
+
+#admake-advanced-filter .filtro-color i.fa {
+    @include desktop {
+        @include propVw("width", 22);
+        @include propVw("height", 22);
+    }
+}
+
+#admake-advanced-filter .filtro-color i.fa {
+    color: transparent;
+    display: inline-block;
+    font-size: 0;
+    @include desktop {
+        @include propVw("height", 30);
+        @include propVw("width", 30);
+        @include propVw("margin-right", 25);
+    }
+}
+
+a.button-filtrar {
+    width: 90%;
+    display: block;
+    text-align: center;
+    background: #fff;
+    color: #000;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px #000 solid;
+    position: relative;
+    @include desktop {
+        margin-right: auto;
+        margin-left: auto;
+        margin-bottom: 0;
+        @include propVw("margin-top", 60);
+        @include propVw("font-size", 13);
+        @include propVw("line-height", 48);
+        @include propVw("height", 50);
+    }
+    @include mobile {
+        margin-right: auto;
+        margin-left: auto;
+        margin-bottom: 0;
+        margin-top: 60px;
+        font-size: 13px;
+        line-height: 48px;
+        height: 50px;
+    }
+    &:after {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        @include desktop {
+            @include propVw("top", -20);
+        }
+        @include mobile {
+            top: -20px;
+        }
+        background: $grey;
+        content: "";
+    }
+}
+
+#lower-value,
+#upper-value {
+    display: block;
+    margin-top: 0;
+    color: $swan_black;
+    font-family: "Noto Sans", serif;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+
+@media screen and (min-width: 100px) and (max-width: 1080px) {
+    .categoria-resultado .main .prateleira-categoria--name-product {
+        height: auto !important;
+        line-height: 16px;
+    }
+}
+
+.categoria-seo {
+    .vtexHomolog & {
+        display: block !important;
+    }
+    background: #F0EEE4;
+    padding: 0 20px;
+
+    .wrapper {
+        margin: 0 auto;        
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        width: 100%;
+    }
+
+    h2, h3, h4 {
+        color: #000000;
+        font-size: 23px;
+        line-height: 120%;
+        margin-bottom: 25px;
+    }
+
+    p {
+        letter-spacing: 0.025em;
+        line-height: 160%;
+        color: #000000;
+        font-size: 16px;
+        margin-top: 15px;
+    }
+
+    .plink {
+        margin-top: 10px;
+        a {
+            letter-spacing: 0.025em;
+            text-decoration: none;
+            line-height: 140%;
+            color: #000000;
+            font-size: 16px;
+
+            &:after {
+                margin-left: 5px;
+                display: inline-block;
+                content: url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M11.7135 1.56996C11.897 1.39706 12 1.16375 12 0.920641C12 0.677531 11.897 0.444221 11.7135 0.271251C11.626 0.185571 11.5207 0.11732 11.404 0.0706999C11.2873 0.0240799 11.1616 0 11.0345 0C10.9075 0 10.7819 0.0240799 10.6651 0.0706999C10.5484 0.11732 10.4431 0.185571 10.3556 0.271251L6.00098 4.3939L1.63702 0.271251C1.54957 0.185571 1.44427 0.11732 1.3275 0.0706999C1.2108 0.0240799 1.0851 0 0.958125 0C0.831075 0 0.705376 0.0240799 0.588675 0.0706999C0.471975 0.11732 0.366675 0.185571 0.27915 0.271251C0.0999746 0.446321 0 0.678861 0 0.920641C0 1.16242 0.0999746 1.39489 0.27915 1.56996L6.01973 7L7.39635 5.70129L11.7509 1.56996H11.7135Z' fill='black'/%3E%3C/svg%3E%0A");
+            }
+        }
+    }
+
+    .block-texto {
+        padding-left: 20px;
+    }
+    
+    @media (max-width: 889px) {
+        .block-texto {
+            padding: 20px 0 0;
+        }
+    }
+
+    @media (min-width: 890px) {
+        .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
+    @include desktop {
+        padding: 0;
+
+        h2, h3, h4 {
+            color: #000000;
+            font-size: 27px;
+            line-height: 120%;
+            margin-bottom: 40px;
+        }
+
+        .block-texto {
+            padding-left: 48px;
+            width: 56.4%;
+        }
+    
+        .box-banner {
+            width: 43.6%;
+        }
+
+        .wrapper {
+            @include propVw("max-width", 1100);
+        }
+    }
+}
+
+.sy-header {
+    background-position: center center;
+    background-size:  cover;
+}
+
+#banner-testeira {
+    padding: 20px 0 63.9px;
+    @media (max-width: 1080px) {
+        padding: 63.9px 0 20px;
+    }
+    
+    .wrapper {
+        @extend %container-main;
+        color: #fff;
+        
+        @media (max-width: 1080px) {
+            text-align: center;
+    
+            br {
+                display: none;
+            }
+            p {
+                margin: 0 auto;
+            }
+        }
+
+        
+        h2 {
+            font-size: 27px;
+            line-height: 120%;
+            margin-bottom: 7px;
+        }
+        
+        p {
+            font-size: 13px;
+            line-height: 160%;
+            letter-spacing: 0.025em;
+            max-width: 500px;
+        }
+
+        @include desktop {
+            color: #000000;
+
+            h2 {
+                font-size: 47px;
+                margin-bottom: 16px;
+            }
+        }
+
+    }
+
+    .bread-crumb {
+        margin-bottom: 45px;
+        color: #000000;
+
+        @include mobile {
+            display: none;
+        }
+
+        ul {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+            li {
+                @include mobile {
+                    &:first-child, &:last-child {
+                        display: flex;
+                    }
+                    display: none;
+                }
+                list-style: none;
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+                margin: 0 3px 0 0;
+                &:after {
+                    content: "|";
+                    margin: 0 0 0 3px;
+                    color: inherit;
+                    @include desktop {
+                        @include propVw("font-size", 12);
+                    }
+                    @include mobile {
+                        font-size: 12px;
+                    }
+                }
+                &:last-child {
+                    &:after {
+                        content: "";
+                    }
+                    strong{
+                        display: flex;
+                    }
+                }
+                &:first-child {
+                    a {
+                        font-size: 0;
+                        @include mobile {
+                            display: flex;;
+                        }
+                        &:after {
+                            content: "Home";
+                            position: relative;
+                            @include desktop {
+                                @include propVw("font-size", 12);
+                                @include propVw("top", 2);
+                            }
+                            @include mobile {
+                                font-size: 12px;
+                            }
+                            @include tablet {
+                                @include propVw("top", 2);
+                            }
+                            color: #000;
+                            font-family: "Noto Sans", serif;
+                        }
+                    }
+                }
+                &:last-child {
+                    a {
+                        display: flex;
+                    }
+                }
+                a {
+                    @include desktop {
+                        @include propVw("font-size", 12);
+                    }
+                    @include mobile {
+                        font-size: 12px;
+                    }
+                    color: #000;
+                    font-family: "Noto Sans", serif;
+                    text-decoration: none;
+                    font-weight: 400;
+                }
+                + li {
+                    &:before {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+}
