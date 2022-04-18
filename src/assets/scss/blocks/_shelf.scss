@@ -96,29 +96,31 @@
         }
 
         @include not-mobile {
-            position: relative;
-        
-            .hover {
-                display: block;
-                position: absolute;
-                visibility: hidden;
-                transition: .5s;
-                height: 100%;
-                width: 100%;
-                opacity: 0;
-                left: 0;
-                top: 0;
-            }
+            .vtexHomolog & {
+                position: relative;
             
-            &:hover {
-                
                 .hover {
-                    visibility: visible;
-                    z-index: 5;
-                    opacity: 1;
-
-                    & + img.lazyPlaceholder {
-                        opacity: 0;
+                    display: block;
+                    position: absolute;
+                    visibility: hidden;
+                    transition: .5s;
+                    height: 100%;
+                    width: 100%;
+                    opacity: 0;
+                    left: 0;
+                    top: 0;
+                }
+                
+                &:hover {
+                    
+                    .hover {
+                        visibility: visible;
+                        z-index: 5;
+                        opacity: 1;
+    
+                        & + img.lazyPlaceholder {
+                            opacity: 0;
+                        }
                     }
                 }
             }
