@@ -193,54 +193,10 @@ let newSwarovskiDataLayerCategory = {
     }
   }
 }
-var dadosEstruturados_category = {
-  init: function () {
-    var departmentName = vtxctx.departmentName;
-    var categoryName = vtxctx.categoryName;
-    var urlDepartment = window.location.pathname.split("/");
-    var el = document.createElement("script");
-
-    el.type = "application/ld+json";
-    el.text = JSON.stringify({
-      "@context": "https://schema.org/",
-      "image":"https://www.swarovski.com.mx//arquivos/swa-mexico-logo-image.jpg",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          item: {
-            "@id": window.location.origin,
-            name: "Home",
-          },
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          item: {
-            "@id": window.location.origin + "/" + urlDepartment[1],
-            name: departmentName,
-          },
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          item: {
-            "@id": window.location.href,
-            name: categoryName,
-          },
-        },
-      ],
-    });
-
-    document.querySelector("head").appendChild(el);
-  },
-};
 
 $doc.ready(function () {
   newSwarovskiCategory.init();
   newSwarovskiDataLayerCategory.init();
-  dadosEstruturados_category.init();
 })
 
 $win.load(function () {
