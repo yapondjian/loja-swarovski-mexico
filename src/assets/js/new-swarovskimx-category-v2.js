@@ -203,6 +203,7 @@ var dadosEstruturados_category = {
     el.type = "application/ld+json";
     el.text = JSON.stringify({
       "@context": "https://schema.org/",
+      "image":"https://www.swarovski.com.mx//arquivos/swa-mexico-logo-image.jpg",
       "@type": "BreadcrumbList",
       itemListElement: [
         {

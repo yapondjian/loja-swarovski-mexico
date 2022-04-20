@@ -430,6 +430,7 @@ $(document).ready(function(){
         "postalCode": "",
         "streetAddress": ""
       },
+      "image":"https://www.swarovski.com.mx//arquivos/swa-mexico-logo-image.jpg",
       "email": "",
       "member": [{
           "@type": "Organization"
