@@ -307,6 +307,14 @@ let newSwarovskiHeader = {
       event.preventDefault();
       $(this).parents('.menu-third-level-drop').toggleClass('active');
     })
+
+    $('.sy-header__nav .menu-item').each(
+      (k,v) => {
+        if ( $(v).find('.menu-second-level-drop').length > 0 ) {
+          $(v).addClass('hasSubItem');
+        }
+      }
+    )
   },
   controleBannerMenu: function () {
     $('.menu-column.image-control').each(function () {

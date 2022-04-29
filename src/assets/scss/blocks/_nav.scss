@@ -125,7 +125,7 @@
                         style: solid;
                     }
 
-                    &:after {
+                    &.hasSubItem:after {
                         content: '';
                         width: 8px;
                         height: 13px;
@@ -199,7 +199,7 @@
                             style: solid;
                         }
 
-                        &:after {
+                        &.sub-title:after {
                             content: '';
                             width: 8px;
                             height: 13px;
