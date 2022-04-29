@@ -186,18 +186,22 @@ var newSwarovskiProduct = {
           });
 
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-            'event': 'AddToCart',
-            'currencyCode': 'MXN',
-            'products': [{
-              'name': skuJson_0.skus[0].skuname,
-              'id': skuId,
-              'price': skuJson_0.skus[0].bestPriceFormated,
-              'brand': 'Swarovski',
-              'quantity': 1
-            }]
+          window.dataLayer.push({ 
+            event: 'AddToCart',
+            currencyCode: 'MXN',
+            ecommerce: {
+              add: {
+                products: [{
+                  id: skuId,
+                  name: skuJson_0.skus[0].skuname,
+                  category: window.productCat,
+                  brand: 'Swarovski',
+                  quantity: 1,
+                  price:  skuJson_0.skus[0].bestPriceFormated
+                }]
+              }  
+            }
           });
-
         });
       } else {
         Swal.fire({
@@ -244,7 +248,8 @@ var newSwarovskiProduct = {
     $.ajax({
       url: '/api/catalog_system/pub/products/search/?fq=productId:' + skuJson_0.productId
     }).then(function (data) {
-      console.log(data, "data")
+      window.productCat = data[0].categories[0].split('/')[1] || [];
+
       if (data[0]) {
         var copyShipping = data[0]["Envíos y devoluciones"] ? data[0]["Envíos y devoluciones"] : "--";
         var copyCare = data[0]["Cuidados con los produtos"] ? data[0]["Cuidados con los produtos"] : "--";
