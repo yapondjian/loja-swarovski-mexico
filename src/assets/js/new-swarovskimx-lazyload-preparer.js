@@ -1,8 +1,8 @@
 //lazyload preparer
 var lazyObj = {
     store       : 'newswarovski',
-    imgWidth    : '355',
-    imgHeight   : '355',
+    imgWidth    : '220',
+    imgHeight   : '220',
     prepareTags : function(){
         jQuery('.lazyPlaceholder').not('.lazed').each(function(){
             var lazyProdId = jQuery(this).data('lazy');
