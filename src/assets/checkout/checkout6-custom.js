@@ -39,22 +39,23 @@ var swarovskiCheckout = {
 			$('.client-profile-email .link-logout').attr('href', link + vtexjs.checkout.orderForm.orderFormId)
 		}
 	},
-	
-	alertCheckbox: function (){
-		$('body').on('click', '.btn-place-order-wrapper', function () {
-			let checkbox = $("#cartAgreement");
-			
-			if(checkbox.is(":checked")) {
-				// console.log("O cliente marcou o checkbox");
-			} else {
-				// console.log("O cliente não marcou o checkbox");
-				alert("Para finalizar la compra, usted deberá hacer clic en el botón y aceptar los términos y condiciones")
-			}
-		});
-	},
 }
 
+function alertCheckbox(){
+	$('body').on('click', '.btn-place-order-wrapper', function () {
+		let checkbox = $("#cartAgreement");
+		
+		if(checkbox.is(":checked")) {
+			// console.log("O cliente marcou o checkbox");
+		} else {
+			// console.log("O cliente não marcou o checkbox");
+			alert("Para finalizar la compra, usted deberá hacer clic en el botón y aceptar los términos y condiciones")
+		}
+	});
+};
+
 $doc.ready(function () {
+	alertCheckbox();
 	swarovskiCheckout.init();
 	
 	var pageHref = document.location.href;
@@ -186,6 +187,7 @@ function decimals() {
 	});
 	
 };
+
 
 setInterval(function () {
 	decimals();
