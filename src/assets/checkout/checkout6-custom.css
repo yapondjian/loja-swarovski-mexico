@@ -2289,12 +2289,10 @@ button#payment-data-submit {
     height: 50px;
 }
 
-/* span.btn-place-order-wrapper {
-    width: 100%;
-    max-width: 240px;
-    display: block;
-    margin: 0 auto;
-} */
+span.btn-place-order-wrapper {
+    display: flex;
+    height: 50px;
+}
 
 .span5.totalizers.summary-totalizers.cart-totalizers.pull-right {
     min-width: 300px;
