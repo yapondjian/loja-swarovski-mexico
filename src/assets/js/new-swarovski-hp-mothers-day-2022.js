@@ -231,8 +231,8 @@ var newSwarovskilp1 = {
         })
 
         $('.home-collection-vertical .prateleira-categoria ul').slick({
-          slidesToShow: 2,
-          slidesToScroll: 2,
+          slidesToShow: 1,
+          slidesToScroll: 1,
           vertical:false,
           arrows: true,
           autoplay: false,
