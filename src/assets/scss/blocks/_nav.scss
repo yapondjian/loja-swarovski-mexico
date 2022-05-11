@@ -34,6 +34,7 @@
             @include propVw('line-height', 17);
             cursor: pointer;
             padding: 20px;
+            z-index: 1;
 
             &::before {
                 content: '';

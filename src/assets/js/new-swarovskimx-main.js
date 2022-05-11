@@ -289,21 +289,24 @@ let newSwarovskiHeader = {
     })
   },
   menuMobileNav: function () {
-    $('.menu-item__first-level:not(.off), .menu-item__first-level:not(.off) a').on('click', function (e) {
+    $('body').on('click', '.menu-item__first-level:not(.off), .menu-item__first-level:not(.off) a', function (e) {
       e.preventDefault();
       var drop = $(this).parent().find('.menu-second-level-drop');
       drop.toggleClass('active');
     })
 
+    $('.menu-third-level-drop .menu-go-back').addClass("menu-go-back--third")
+    $('.menu-second-level-drop .menu-go-back:not(.menu-go-back--third)').addClass("menu-go-back--secound")
+    
     $('.menu-item__second-level.sub-title').on('click', function () {
       $(this).next('.menu-third-level-drop').toggleClass('active');
     })
 
-    $('.menu-second-level-drop .menu-go-back').on('click', function () {
+    $('body').on('click', '.menu-second-level-drop .menu-go-back--secound', function () {
       $(this).parents('.menu-second-level-drop ').toggleClass('active');
     })
 
-    $('.menu-third-level-drop .menu-go-back').on('click', function (event) {
+    $('body').on('click', '.menu-third-level-drop .menu-go-back--third', function (event) {
       event.preventDefault();
       $(this).parents('.menu-third-level-drop').toggleClass('active');
     })
