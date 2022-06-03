@@ -56,7 +56,18 @@ var newSwarovskiProduct = {
           
           <div class="prateleira-categoria--sale-product">
               <p class="prateleira-categoria--name-product">
-                <a href="${data.link}"><span class="escapedName">${data.titulo}</span></a>
+                <a href="${data.link}">
+                    <span class="escapedName">${data.titulo}</span>
+                    <div class="prateleira-categoria--price-product">
+                        ${data.oldPrice !== data.bestPrice ? `<span class="oldPrice">${formatMoney(data.oldPrice)}</span>` : '' }
+                        <span class="bestPrice">${formatMoney(data.bestPrice)}</span>
+                    </div>
+                    <!-- div class="prateleira-categoria--price-product-installment">
+                        <span class="installment">
+                            ou ${data.NumberOfInstallments}x de <strong>${formatMoney(data.InstallmentValue)}</strong>
+                        </span>
+                    </div -->
+                </a>
               </p>
           </div>
       </div>
@@ -66,12 +77,18 @@ var newSwarovskiProduct = {
     const montaPrateleira = itens => {
       var itensPrateleira = '';
       for( var i=0; i<itens.length; i++ ) {
+        let filtraJuros = itens[i].items[0].sellers[0].commertialOffer.Installments.filter(element => element.InterestRate == 0 );
+
         let objDataItem = {};
             objDataItem.titulo = itens[i].productTitle;
             objDataItem.imgs = itens[i].items[0].images;
             objDataItem.link = itens[i].link;
-       
-            itensPrateleira += htmlItem(objDataItem);
+            objDataItem.bestPrice = itens[i].items[0].sellers[0].commertialOffer.Price;
+            objDataItem.oldPrice = itens[i].items[0].sellers[0].commertialOffer.ListPrice;
+            objDataItem.NumberOfInstallments = filtraJuros.map( X => X.NumberOfInstallments ).reduce( (max, cur) => Math.max(max, cur), -Infinity );
+            objDataItem.InstallmentValue = filtraJuros.filter( X => X.NumberOfInstallments == objDataItem.NumberOfInstallments )[0].Value;
+
+        itensPrateleira += htmlItem(objDataItem);
       }
       
       $('.mostrar-junto-wrapper').html(`<div class="prateleira-categoria vitrine"><ul>${itensPrateleira}</ul></div>`);
@@ -80,6 +97,34 @@ var newSwarovskiProduct = {
     fetch("/api/catalog_system/pub/products/crossselling/showtogether/"+skuJson.productId)
       .then(response => response.json())
       .then( jsonBody => montaPrateleira(jsonBody) );
+    
+      const formatMoney = (number) => {
+        if (!number) return;
+  
+        number = (number + '').replace(',', '').replace(' ', '');
+        
+        let n = !isFinite(+number) ? 0 : +number,
+            prec = !isFinite(+2) ? 0 : Math.abs(0),
+            sep = (typeof "." === 'undefined') ? ',' : ".",
+            dec = (typeof "," === 'undefined') ? '.' : ",",
+            s = '',
+            toFixedFix = function (n, prec) {
+                let k = Math.pow(10, prec);
+                return '' + Math.round(n * k) / k;
+            };
+  
+        s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
+        if (s[0].length > 3) {
+            s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
+        }
+  
+        if ((s[1] || '').length < prec) {
+            s[1] = s[1] || '';
+            s[1] += new Array(prec - s[1].length + 1).join('0');
+        }
+  
+        return "$ " + s.join(dec);
+      }
   },
   toggleAvailable: function () {
     if ($(window).width() > 767) {
