@@ -39,6 +39,14 @@ main {
     }
 }
 
+@media (max-width: 1081px) {
+    .only-desk {display:none!important;}
+}
+
+@media (min-width: 1080px) {
+    .only-mobile {display:none!important;}
+}
+
 .overlay-menu-mobile {
     display: none;
     position: fixed;
