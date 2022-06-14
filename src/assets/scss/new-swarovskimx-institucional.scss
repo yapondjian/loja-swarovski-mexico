@@ -157,6 +157,12 @@
                 text-transform: capitalize;
             }
         }
+
+        .bread-crumb ul li+li:before {
+            content: "|";
+            margin-left: 0.83333vw!important;
+            margin-right: 0.83333vw!important;
+        }
     }
 
     .accordion {

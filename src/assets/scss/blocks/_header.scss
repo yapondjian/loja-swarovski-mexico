@@ -1,5 +1,12 @@
 .sy-header {
     background: $swan_white;
+    // z-index: 11;
+    position: relative;
+    transition: all .45s ease-in-out;
+
+    .brand-campaign & {
+        z-index: 1001;
+    }
 
     &__image {
         display: none;
@@ -61,6 +68,13 @@
     }
 
     &__logo {
+        transition: all .45s ease-in-out;
+        
+        &.animation {
+            transform: scale(0.9) translateY(-100%);
+            opacity: 0;
+        }
+        
         @include mobile {
             display: none;
         }
@@ -137,5 +151,11 @@
         position: relative;
         top: 0;
         z-index: 50;
+    }
+    
+    &.opacity0,
+    .opacity0 {
+        opacity: 0;
+        pointer-events: none;
     }
 }

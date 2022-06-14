@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce">
+
+<head>
+    <vtex:contentPlaceHolder id="title" />
+    <vtex:metaTags />
+    <vtex:template id="SY-newSwarovskiMX-styles" />
+    <link href="/arquivos/new-swarovskimx-product-v2.css?v=06062022v1" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <div class="overlay"></div>
+  <main class="wrap" id="component-app">
+    <vtex:template id="SY-newSwarovskiMX-header" />
+
+    <section class="produto-container section-01">
+        <div>
+            <div class="produto-container--image">
+                <div class="apresentacao">
+                    <div id="show">
+                        <div id="include" class="lazyload"></div>
+                        <ul class="thumbs lazyload"></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="produto-container--info">
+                <div class="produto-container--info--name">
+                    <vtex.cmc:productName/>
+                </div>
+                <div class="produto-container--info--price">
+                    <vtex.cmc:skuPrice/>
+                </div>
+                <div id="component--new-similar" class="produto-container--info--color-selection">
+                    <similars--new-components></similars--new-components>
+                </div>
+                <div class="produto-container--info--size-selection">
+                    <div class="produto-container--info--size-selection-links">
+                        <p>Selecciona el tamaño</p>
+                        <p><vtex.cmc:guiamedida /> <span>Guía de tamaños</span></p>
+                    </div>
+                    <div class="produto-container--info--size-selection-tamanho">
+                        <vtex.cmc:skuSelection />
+                    </div>
+                </div>
+                <div class="produto-container--description-mobile">
+                    <div class="produto-description-content">
+                        <div class="produto-description">
+                            <h2>Descripción:</h2>
+                            <vtex.cmc:ProductDescription/>
+                        </div>
+                        <div class="produto-specifications"></div>
+                    </div>
+                </div>
+                <div class="produto-container--info-comprar">
+                    <vtex.cmc:BuyButton/>
+                </div>
+                <div class="produto-container--info-frete">
+                    <strong>Envíos estándar gratuitos y devoluciones hasta 30 días para devolver.</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="produto-container--descricao">
+        <div class="produto-container--descricao--button">
+            <p>Guía de tamaños</p>
+            <p><vtex.cmc:botaoFechar /></p>
+        </div>
+        <div class="produto-container--descricao-tab">
+            <a href="" class="tab active" data-toggle-target=".tab-content-1">Anillos</a>
+            <a href="" class="tab" data-toggle-target=".tab-content-2">Collares</a>
+            <a href="" class="tab" data-toggle-target=".tab-content-3">Pulseras</a>
+        </div>
+        <div class="produto-container--descricao-tab-content">
+            <a target="_blank" href="/arquivos/tabelamedidaswa-es.pdf">Guia de Tamaños</a>
+            <div class="tab-content tab-content-1 active">
+            <p>Utilice la siguiente tabla para elegir su talla. Si tiene acceso a una impresora, puede descargar el archivo imprimible para medir su dedo o un anillo existente.</p>
+                <table>
+                    <tr>
+                        <td>Tallas de Swarovski</td>
+                        <td>50</td>
+                        <td>52</td>
+                        <td>55</td>
+                        <td>58</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <td>Diámetro (mm)</td>
+                        <td>15.75mm</td>
+                        <td>16.4mm</td>
+                        <td>17.35mm</td>
+                        <td>18.3mm</td>
+                        <td>18.9mm</td>
+                    </tr>
+                    <tr>
+                        <td>Europa</td>
+                        <td>50</td>
+                        <td>52</td>
+                        <td>55</td>
+                        <td>58</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <td>Reino Unido</td>
+                        <td>J½</td>
+                        <td>L</td>
+                        <td>N</td>
+                        <td>P / Q</td>
+                        <td>R</td>
+                    </tr>
+                    <tr>
+                        <td>EE. UU. / Canadá</td>
+                        <td>4¾ - 5/XS</td>
+                        <td>6/S</td>
+                        <td>7/M</td>
+                        <td>8/L</td>
+                        <td>9/XL</td>
+                    </tr>
+                    <tr>
+                        <td>Australia</td>
+                        <td>J</td>
+                        <td>M</td>
+                        <td>O</td>
+                        <td>Q.5</td>
+                        <td>R.5 - S</td>
+                    </tr>
+                    <tr>
+                        <td>Japón</td>
+                        <td>9</td>
+                        <td>10 - 12</td>
+                        <td>13 - 15</td>
+                        <td>16 - 18</td>
+                        <td>19 - 20</td>
+                    </tr>
+                    <tr>
+                        <td>Corea</td>
+                        <td>50<br />(XS /9-10)</td>
+                        <td>52<br />(S /11-12)</td>
+                        <td>55<br />(M /14-15)</td>
+                        <td>58<br />(L /17-18)</td>
+                        <td>60<br />(XL / 19-20)</td>
+                    </tr>
+                    <tr>
+                        <td>Gran China</td>
+                        <td>9</td>
+                        <td>12</td>
+                        <td>15</td>
+                        <td>18</td>
+                        <td>20</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="tab-content tab-content-2">
+                <p>Swarovski ha elaborado una serie de ilustraciones para mostrar una selección de looks en los que se destacan los distintos largos de collar. Estas ilustraciones se han diseñado para que pueda hacerse una mejor idea de cuál será el aspecto de su próxima pieza favorita. Para su referencia, la altura aproximada de la modelo es de 169 cm (5 ft 5 in).</p>
+                <img src="/arquivos/colar1.png" />
+                <img src="/arquivos/colar2.png" />
+            </div>
+            <div class="tab-content tab-content-3">
+                <p> Imprima esta página en una hoja de papel de tamaño A4 y coloque una de sus pulseras sobre el gráfico que mejor coincida con su diámetro interno. Si su pulsera está entre ambas tallas, le recomendamos que pida la de mayor tamaño.</p>
+                <table>
+                    <tr>
+                        <td>Tallas da Swarovski</td>
+                        <td>S</td>
+                        <td>M</td>
+                    </tr>
+                    <tr>
+                        <td>Diámetro interno (mm)</td>
+                        <td>57</td>
+                        <td>63</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+    <section class="produto-tabs">
+        <div class="produto-tabs-container">
+            <ul id="produto-tabs-nav" class="produto-tabs-nav">
+                <li><a href="#tab1">Descripción</a></li>
+                <li><a href="#tab2">Envíos y devoluciones</a></li>
+                <li><a href="#tab3">Cuidados con los produtos</a></li>
+                <!-- <li><a href="#tab4">Serviços presentes</a></li> -->
+            </ul> <!-- END tabs-nav -->
+            <div id="produto-tabs-content" class="produto-tabs-content">
+                <div id="tab1" class="produto-tabs-item">
+                    <div class="produto-description-content">
+                        <div class="produto-description">
+                            <vtex.cmc:ProductDescription/>
+                        </div>
+                        <div class="produto-specifications"></div>
+                    </div>
+                </div>
+                <div id="tab2" class="produto-tabs-item">
+                    <div class="produto-description-shipping-frete">
+                    </div>
+                </div>
+                <div id="tab3" class="produto-tabs-item">
+                    <div class="produto-description-shipping-garantia">
+                    </div>
+                </div>
+                <div id="tab4" class="produto-tabs-item">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="produto-description produto-description--mobile">
+        <div>
+            <div class="produto-description-shipping">
+                <div>
+                    <div class="produto-description-content">
+                        <div class="produto-description">
+                            <h2>Descripción</h2>
+                            <vtex.cmc:ProductDescription/>
+                        </div>
+                        <div class="produto-specifications"></div>
+                    </div>
+                </div>
+                <div>
+                    <h2>Envíos y devoluciones</h2>
+                    <div class="produto-description-shipping-frete"></div>
+                </div>
+                <div>
+                    <h2>Cuidados con los produtos</h2>
+                    <div class="produto-description-shipping-garantia"></div>
+                </div>
+                
+                <!-- <div>
+                    <h2>Gift-Giving Services</h2>
+                    <div class="produto-description-shipping-garantia"></div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <section class="sugestoes-prateleira">
+        <vtex:contentPlaceHolder id="sugestoes-prateleira-titulo-0" />
+        
+        <div>
+            <vtex:contentPlaceHolder id="sugestoes-prateleira-0" />
+        </div>
+    </section>
+
+    <section class="mostrar-junto-prateleira">
+        <vtex:contentPlaceHolder id="mostrar-junto-prateleira-titulo-0" />
+        
+        <div class="mostrar-junto-wrapper"></div>
+    </section>
+
+    <div class="produto-gifbanner">
+        <div class="produto-gifbanner--content">
+            <div class="produto-gifbanner--content--txt">
+                <vtex:contentPlaceHolder id="txt-gif" />
+            </div>
+            <div class="produto-gifbanner--content--img">
+                <vtex:contentPlaceHolder id="img-gif" />
+            </div>
+        </div>
+    </div>
+    <vtex:template id="SY-newSwarovskiMX-footer" />
+  </main>
+</body>
+
+<vtex:template id="SY-newSwarovskiMX-scripts" />
+<script src="/arquivos/new-swarovskimx-product-v2.js?v=06062022v1" type="text/javascript"></script>
+</html>

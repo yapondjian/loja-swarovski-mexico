@@ -5,6 +5,7 @@ var newSwarovskiInstitucional = {
   init: function () {
     // this.toggleAccordion();
     this.slideNav();
+    this.breadcrumb();
     if ( $('body').hasClass('fatura')){
       this.fatura()
     }
@@ -103,6 +104,22 @@ var newSwarovskiInstitucional = {
         }
       });
     }
+  },
+
+  breadcrumb: function() {
+    $(".bread-crumb ul").html(`
+      <li>
+          <a href="/">
+              <span>Home</span>
+          </a>
+      </li>
+      <li>
+          <a href="${window.location.pathname}">
+              <span>${vtxctx.searchTerm}</span>
+          </a>
+      </li>
+    `)
+    $(".institucional__breadcrumb").show()
   }
 }
 

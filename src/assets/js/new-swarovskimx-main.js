@@ -9,8 +9,9 @@ var newSwarovskiMain = {
     this.toggleLinkRodape();
     this.submitForm()
     this.handleUTM();
-  
     this.enableButton();
+    this.removeDecimals();
+    this.ativaNoScroll();
     if (window.location.host === "newswarovskimexico.vtexcommercestable.com.br" || window.location.host === "newswarovskimexico.myvtex.com") {
       this.pluginJira();
     }
@@ -199,7 +200,94 @@ var newSwarovskiMain = {
       }
     });
   },
- 
+  removeDecimals: function() {
+    $(`
+        .skuBestPrice,
+        .skuBestInstallmentValue,
+        .js-RemoveDecimals, 
+        .bestPrice,
+        .installment strong,  
+        .swa-product-tile__information:not(.active) .swa-product-price--bestPrice, 
+        .swa-product-tile__information:not(.active) .swa-product-price--oldPrice, 
+        .swa-product-tile__information:not(.active) .swa-product-tile__information__price-installment strong
+    `).each(function() {
+        var valorSplit = $(this).text().split(".")
+        var preco = valorSplit[0]
+        var precoDecimal = valorSplit[1]
+    
+        var renderPrice = `
+            ${preco}<span style="display: none;">.${precoDecimal}</span>
+        `
+        
+        $(this).html(renderPrice)
+        $(`.swa-product-tile__information`).addClass("active")
+        $(`.produto-container--info--price`).addClass("modified")
+    })
+  },
+  formatDiscount: function () {
+      $(".swa-flags__discount:not(.active)").each(function() {
+          var $this = $(this)
+          var value = +$this.attr("value").replace(" %", "").replace(",", ".")
+          
+          value != 0 ? $this.text("-"+Math.round(value)+"%").addClass("active") : null
+      })
+  },
+  ativaNoScroll: function() {
+    function showScroll() {
+        document.querySelectorAll('.swa-product-shelf > ul').forEach((shelfUl, index) => {
+            // console.log(this)
+            if(shelfUl.getBoundingClientRect().top < (window.innerHeight - 200)) {
+                shelfUl.querySelectorAll(".swa-product-tile-wrapper:not(.loaded)").forEach((shelfLi, index) => {
+                    const $shelfLi = shelfLi
+                    $shelfLi.classList.add("loaded");
+                    $shelfLi.style.transitionDelay = (index+1)+'50ms';
+                    
+                    setTimeout(() => {
+                        $shelfLi.style.transitionDelay = "100ms";
+                    }, 1000);
+                })
+            };		
+        })
+        document.querySelectorAll('.mostrar-junto-wrapper > ul').forEach((shelfUl, index) => {
+            // console.log(this)
+            if(shelfUl.getBoundingClientRect().top < (window.innerHeight - 100)) {
+                shelfUl.querySelectorAll("li").forEach((shelfLi, index) => {
+                    const $shelfLi = shelfLi
+                    $shelfLi.classList.add("loaded");
+                    $shelfLi.style.transitionDelay = (index+1)+'50ms';
+                    
+                    $shelfLi.querySelector(".js-swa-product-tile-wrapper").classList.add("loaded");
+                    $shelfLi.querySelector(".js-swa-product-tile-wrapper").style.transitionDelay = (index+1)+'50ms';
+                    
+                    setTimeout(() => {
+                        $shelfLi.style.transitionDelay = "100ms";
+                    }, 1000);
+                })
+            };		
+        })
+        document.querySelectorAll('.produto-gifbanner').forEach((item, index) => {
+            if(item.getBoundingClientRect().top < (window.innerHeight - 200)) {
+                item.classList.add("loaded");
+                item.style.transitionDelay = (index+1)+'50ms';
+            };		
+        })
+        document.querySelectorAll('.animate:not(.animate--slick)').forEach((item, index) => {
+            if(item.getBoundingClientRect().top < (window.innerHeight - 200)) {
+                item.classList.add("animated");
+                item.style.transitionDelay = (index+1)+'50ms';
+            }		
+        })
+    }
+    showScroll()
+    this.formatDiscount()
+    this.removeDecimals();
+
+    window.addEventListener('scroll', showScroll)
+    
+    setTimeout(() => {
+        $(".swa-product-shelf ul:first-child .swa-product-tile-wrapper").addClass("loaded")
+    }, 300);
+  }
 }
 
 let newSwarovskiHeader = {
@@ -213,10 +301,18 @@ let newSwarovskiHeader = {
   menuFixo: function () {
     let headerH = $('.sy-header').height();
     $(window).scroll(function () {
-      if ($(this).scrollTop() > headerH) {
-        $('.sy-header__nav-fixed').show();
+      if ($(this).scrollTop() > 1) {
+        $('.sy-header__nav-fixed').fadeIn();
+        $('body:not(.categoria):not(.productEp):not(.produto):not(.institucional) .sy-header, body.home .sy-header').addClass("opacity0");
+        
+        $('.categoria:not(.collection) .sy-header__logo, body.home .sy-header__logo').addClass("animation")
+        $('.categoria:not(.collection) .sy-header__nav').addClass("opacity0")
       } else {
-        $('.sy-header__nav-fixed').hide();
+        $('.sy-header__nav-fixed').fadeOut();
+        $('body:not(.categoria):not(.productEp):not(.produto):not(.institucional) .sy-header, body.home .sy-header').removeClass("opacity0");
+
+        $('.categoria:not(.collection) .sy-header__logo, body.home .sy-header__logo').removeClass("animation")
+        $('.categoria:not(.collection) .sy-header__nav').removeClass("opacity0")
       }
     });
   },
@@ -441,6 +537,8 @@ $doc.ready(function () {
 
 $doc.ajaxStop(function () {
   newSwarovskiMain.deleteDiscount();
+  newSwarovskiMain.formatDiscount();
+  newSwarovskiMain.removeDecimals();
 });
 const cookieRead = (_name) => {
 	let nameEQ = _name + "=";

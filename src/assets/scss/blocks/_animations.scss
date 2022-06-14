@@ -1,0 +1,28 @@
+.fadeInUp {
+    transform: translateY(30px);
+    opacity: 0;
+}
+.fadeInDown {
+    transform: translateY(-30px);
+    opacity: 0;
+}
+.fadeInLeft {
+    transform: translateX(30px);
+    opacity: 0;
+}
+.fadeInRight {
+    transform: translateX(-30px);
+    opacity: 0;
+}
+.fadeIn {
+    opacity: 0;
+}
+
+.animate {
+    transition: all 0.55s ease-in-out;
+
+    &.animated {
+        transform: translate(0);
+        opacity: 1;
+    }
+}

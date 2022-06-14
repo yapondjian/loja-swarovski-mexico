@@ -4,6 +4,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    transition: all .45s ease-in-out;
 
     @include mobile {
         display: none;
@@ -554,7 +555,16 @@
         @include propVw('padding-right', 15);
         @include propVw('padding-top', 6);
         @include propVw('padding-bottom', 6);
-        z-index: 10;
+        z-index: 9991;
+
+        .produto &,
+        .productEp &,
+        .collection & {
+            z-index: 10;
+        }
+        .brand-campaign & {
+            z-index: 10;
+        }
 
         .sy-header__nav--logo {
             flex-basis: 20%;
