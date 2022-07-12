@@ -71,8 +71,10 @@ body.collection{
             display: flex;
             justify-content: flex-end;
             align-items: center;
+            justify-content: space-between;
             @include mobile {
                 justify-content: center;
+                flex-direction: column-reverse;
             }
             > div {
                 @include mobile {
@@ -106,9 +108,9 @@ body.collection{
             }
             .list-orderby {
                 width: 100%;
-                @include desktop {
-                    max-width: 160px;
-                }
+                // @include desktop {
+                //     max-width: 160px;
+                // }
                 @include mobile {
                     width: 50%;
                 }
@@ -244,6 +246,7 @@ body.collection{
                             margin-bottom: 10px;
                             border-bottom: 1px #eee solid;
                             padding-bottom: 15px;
+                            flex-direction: row;
 
                             @include desktop {
                                 display: none;
@@ -273,6 +276,14 @@ body.collection{
                 background: #fff;
                 width: calc(100% - 20px);
                 margin-bottom: 20px;        
+            }
+        }
+        &__results {
+            color: #383838;
+
+            @include mobile {
+                width: 100%;
+                margin-bottom: 10px;
             }
         }
     }

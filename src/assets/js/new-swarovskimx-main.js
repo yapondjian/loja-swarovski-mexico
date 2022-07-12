@@ -15,6 +15,12 @@ var newSwarovskiMain = {
     if (window.location.host === "newswarovskimexico.vtexcommercestable.com.br" || window.location.host === "newswarovskimexico.myvtex.com") {
       this.pluginJira();
     }
+
+    $(document).on("skuSelected", (ev, b, sku) => {
+      setTimeout(() => {
+        this.removeDecimals();
+      }, 200);
+    })
   },
   enableButton: function () {
     $(document).on('change', '.form-group input', function () {
@@ -202,6 +208,7 @@ var newSwarovskiMain = {
   },
   removeDecimals: function() {
     $(`
+        .skuListPrice,
         .skuBestPrice,
         .skuBestInstallmentValue,
         .js-RemoveDecimals, 
@@ -211,7 +218,7 @@ var newSwarovskiMain = {
         .swa-product-tile__information:not(.active) .swa-product-price--oldPrice, 
         .swa-product-tile__information:not(.active) .swa-product-tile__information__price-installment strong
     `).each(function() {
-        var valorSplit = $(this).text().split(".")
+        var valorSplit = $(this).text().trim().split(".")
         var preco = valorSplit[0]
         var precoDecimal = valorSplit[1]
     
@@ -530,6 +537,7 @@ $doc.ready(function () {
   newSwarovskiHeader.init();
   newSwarovskiLogin.init();
   newSwarovskiDataLayer.init();
+
   if(window.location.href.indexOf('vtex') > 0 ) {
     $('html,body').addClass('vtexHomolog');
   }

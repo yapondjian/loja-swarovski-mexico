@@ -12,6 +12,7 @@ var newSwarovskiCategory = {
     this.toggleFilter();
     this.filterFadeInFadeOut();
     this.removeHelper();
+    this.numberResultsProds();
     //this.colors();
   },
   bannerTesteira: function() {
@@ -243,6 +244,10 @@ var newSwarovskiCategory = {
             target.find(".swa-flags__colors").text(data.length+" Colores").addClass("active")
             : null
     }
+  },
+  numberResultsProds: function () {
+    var value = $(".resultado-busca-numero:eq(1)").text()
+    $(".categoria-filtros__results").text(value)
   }
 }
 $doc.ready(function () {
