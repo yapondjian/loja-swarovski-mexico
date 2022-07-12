@@ -13,10 +13,18 @@ class Product {
         this.toggleSpecification();
         this.guiadeMedidas();
         this.dataLayerSku();
+        this.discount();
         this.slickDefault('.prateleira-categoria > ul:not(.slick-initialized)');
         // this.ativaNoScroll();
 
         window.addEventListener('scroll', this.showScroll)
+
+
+        $(document).on("skuSelected", (ev, b, sku) => {
+            setTimeout(() => {
+                this.discount();
+            }, 200);
+        })
     }
     getProductData() {
         try {
@@ -477,6 +485,15 @@ class Product {
             ]
         })
     }
+    discount() {
+        $('.produto-container--info .skuListPrice').each(function() {
+            let oldPrice = +$(".skuListPrice").text().trim().replace("$ ","").replace(",","").replace(".","");
+            let newPrice = +$(".skuBestPrice").text().trim().replace("$ ","").replace(",","").replace(".","");
+            let percentage = parseFloat(((oldPrice - newPrice) / oldPrice) * 100);
+            percentage = Math.round(percentage);
+            $('<div class="percentage">-' + percentage + '% |</div>').insertBefore($(this));
+        });
+    }
 }
 
 $(() => {
@@ -485,29 +502,20 @@ $(() => {
 
 $doc.ajaxStop(function(){
     // new Product()
-    function changeFormatPrice(element){
-        var element = element.first().text();
-        var priceFormat = element;
-        priceFormat = priceFormat.replace(/,.*/g, "");
-        return priceFormat;
-    }
-    (function ganttEach() {
-        $(".productPrice").each(function () {
-            $(this).find(".skuListPrice").html(
-                changeFormatPrice($(this).find(".skuListPrice"))
-            );
-        });
-    })()
+    // function changeFormatPrice(element){
+    //     var element = element.first().text();
+    //     var priceFormat = element;
+    //     priceFormat = priceFormat.replace(/,.*/g, "");
+    //     return priceFormat;
+    // }
+    // (function ganttEach() {
+    //     $(".productPrice").each(function () {
+    //         $(this).find(".skuListPrice").html(
+    //             changeFormatPrice($(this).find(".skuListPrice"))
+    //         );
+    //     });
+    // })()
 });
 
 $win.load(function(){
-    (function discount() {
-        $('.skuListPrice').each(function() {
-            let oldPrice = parseFloat($(this).text().trim().split('$')[1]);
-            let newPrice = parseFloat($(this).parents('.descricao-preco').find('.skuBestPrice').text().trim().split('$')[1]);
-            let percentage = parseFloat(((oldPrice - newPrice) / oldPrice) * 100);
-            percentage = Math.round(percentage);
-            $('<div class="percentage">-' + percentage + '% |</div>').insertBefore($(this));
-        });
-    })()
 })
