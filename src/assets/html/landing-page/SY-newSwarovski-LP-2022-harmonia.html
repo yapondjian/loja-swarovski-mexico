@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce">
+
+<head>
+  <vtex:contentPlaceHolder id="title" />
+  <vtex:metaTags />
+  <vtex:template id="SY-newSwarovski-styles" />
+  <link href="/arquivos/new-swarovski-lp-harmonia.css?v=44" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <main class="wrap" id="component-app">
+    <vtex:template id="SY-newSwarovski-header" />
+    
+    <section class="brand-banner--principal">
+        <div class="visible-desk">
+            <vtex:contentPlaceHolder id="Banner-principal" />
+        </div>
+        <div class="visible-mobile">
+            <vtex:contentPlaceHolder id="Banner-principal-mobile" />
+        </div>
+        <div class="brand-banner--principal--txt">
+            <vtex:contentPlaceHolder id="txt-Banner-principal" />
+        </div>
+    </section>
+    
+    
+    
+    <section class="home-headline animate fadeIn">
+        <vtex:contentPlaceHolder id="headline" />
+    </section>
+    
+
+    <section class="home-collection-vertical home-collection-vertical--reverse-mobile  animate fadeIn">
+        <div>
+            <div>
+                <vtex:contentPlaceHolder id="Collection card 1" />
+            </div>
+            <div>
+                <vtex:contentPlaceHolder id="card 1" />
+            </div>
+        </div>
+    </section>
+    
+    <section class="home-headline animate fadeIn">
+        <vtex:contentPlaceHolder id="headline 2" />
+    </section>
+
+    <section class="brand-banner--principal animate fadeIn">
+        <div class="visible-desk">
+            <vtex:contentPlaceHolder id="Banner full principal" />
+        </div>
+        <div class="visible-mobile">
+            <vtex:contentPlaceHolder id="Banner full principal-mobile" />
+        </div>
+    </section>
+
+    <section class="brand-prateleira">
+        <vtex:contentPlaceHolder id="colecao-prateleira titulo" />
+        <div>
+            <vtex:contentPlaceHolder id="colecao-prateleira" />
+        </div>
+    </section>
+    
+    <section class="brand-stories brand-stories--white animate fadeIn">
+        <div class="brand-stories--content">
+            <div class="brand-stories--content--img">
+                <div class="visible-desk"><vtex:contentPlaceHolder id="img-forever-forward" /></div>
+                <div class="visible-mobile"><vtex:contentPlaceHolder id="img-forever-forward-mob" /></div>
+            </div>
+            <div class="brand-stories--content--txt">
+                <vtex:contentPlaceHolder id="txt-forever-forward" />
+            </div>
+        </div>
+    </section>
+    
+    <!-- Adicionando novo template -->
+    <section class="brand-stories animate fadeIn">
+        <div class="brand-stories--content">
+            <div class="brand-stories--content--txt">
+                <vtex:contentPlaceHolder id="txt-forever-forward 2" />
+            </div>
+
+            <div class="brand-stories--content--img">
+                <div class="visible-desk"><vtex:contentPlaceHolder id="img-forever-forward 2" /></div>
+                <div class="visible-mobile"><vtex:contentPlaceHolder id="img-forever-forward-mob 2" /></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-wonders animate fadeIn">
+        <h2><vtex:contentPlaceHolder id="Titulo cards categoria" /></h2>
+        <div>
+            <div>
+                <vtex:contentPlaceHolder id="categoria 01" />
+            </div>
+            <div>
+                <vtex:contentPlaceHolder id="categoria 02" />
+            </div>
+            <div>
+                <vtex:contentPlaceHolder id="categoria 03" />
+            </div>
+            <div>
+                <vtex:contentPlaceHolder id="categoria 04" />
+            </div>
+        </div>
+    </section>
+
+    <vtex:template id="SY-newSwarovski-footer" />
+  </main>
+</body>
+<vtex:template id="SY-newSwarovski-scripts" />
+<script src="/arquivos/new-swarovski-lp-harmonia.js?v=2" type="text/javascript"></script>
+</html>
