@@ -150,91 +150,81 @@ var cartTemplate = `
 
 Vue.component("minicart-component", {
   template: cartTemplate,
-  "data"() {
+  data() {
     return {
-      "cart": {
-        "show": false,
-        "products": [],
-        "amount": null,
-        "subTotalPrice": null,
-        "totalPrice": 0.00,
-        "shippingValue": null,
-        "discount": null
+      cart: {
+        show: false,
+        products: [],
+        amount: null,
+        subTotalPrice: null,
+        totalPrice: 0.0,
+        shippingValue: null,
+        discount: null,
       },
-      'zipcode': '',
-      'coupon': '',
-      'cannotBeDelivered': false,
-      'active': false
+      zipcode: "",
+      coupon: "",
+      cannotBeDelivered: false,
+      active: false,
     };
   },
-  "created"() {
+  created() {
     this.getProducts();
   },
   filters: {
     removeCents: function (e) {
-      return e === null || e === undefined ? false : e.replace(/\.00$/, '');
-    }
+      return e === null || e === undefined ? false : e.replace(/\.00$/, "");
+    },
   },
-  "methods": {
+  methods: {
     openCart() {
-      this.active = true
-      this.$forceUpdate()
+      this.active = true;
+      this.$forceUpdate();
 
       var _this = this;
-      if ($('.overlay-minicart.active').length) {
+      if ($(".overlay-minicart.active").length) {
         let dataLayerObj = {
-          'event': 'Click_Preview_Carrinho',
-          'products': _this.cart.products,
-          'amount': _this.cart.amount == 0 ? 'Carrinho vazio' : _this.cart.amount,
-          'subTotalPrice': _this.cart.subTotalPrice,
-          'totalPrice': _this.cart.totalPrice,
-          'shippingValue': _this.cart.amount,
-          'discount': _this.cart.discount,
-        }
+          event: "Click_Preview_Carrinho",
+          products: _this.cart.products,
+          amount: _this.cart.amount == 0 ? "Carrinho vazio" : _this.cart.amount,
+          subTotalPrice: _this.cart.subTotalPrice,
+          totalPrice: _this.cart.totalPrice,
+          shippingValue: _this.cart.amount,
+          discount: _this.cart.discount,
+        };
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push(dataLayerObj);
       }
-
     },
     closeCart() {
-      this.active = false
-      document.querySelector(".cart__box").classList.remove('active');
+      this.active = false;
+      document.querySelector(".cart__box").classList.remove("active");
       document.querySelector(".sy-header").classList.remove("active");
       document.querySelector(".overlay-minicart").classList.remove("active");
       document.querySelector("body").classList.remove("componente-active");
       document.querySelector("main.wrap").classList.remove("componente-active");
 
-      this.$forceUpdate()
+      this.$forceUpdate();
     },
     getProducts() {
-
       var _this = this;
 
       vtexjs.checkout.getOrderForm().then((orderForm) => {
-
         var cartCtrl = new cartController();
 
         cartCtrl.getItemsCart(function (response) {
-
           if (!response) {
             return;
           }
 
           _this.buildResponseItemsCart(response, cartCtrl);
-
         });
-
       });
-
     },
     buildResponseItemsCart(response, cart_ctrl) {
-
       var _this = this;
 
       if (!response) {
-
         return;
-
       }
 
       var cartItems = cart_ctrl.setPriceItems(response);
@@ -244,209 +234,236 @@ Vue.component("minicart-component", {
       _this.cart.products = [];
 
       cartItems.items.filter(function (product) {
-        let sellingPriceFormated = _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$");
-        let listPriceFormated = _this.formatMoney(product.listPrice / 100, 2, ".", ",", "$");
+        let sellingPriceFormated = _this.formatMoney(
+          product.sellingPrice / 100,
+          2,
+          ".",
+          ",",
+          "$"
+        );
+        let listPriceFormated = _this.formatMoney(
+          product.listPrice / 100,
+          2,
+          ".",
+          ",",
+          "$"
+        );
 
         return _this.cart.products.push({
-          "sku": product.id,
-          "image": product.imageUrl.replace("-80-80/", "-140-140/"),
-          "listPrice": listPriceFormated,
-          "price": sellingPriceFormated,
-          "discount": (100 - (sellingPriceFormated * 100) / listPriceFormated).toFixed(0).toString(),
-          "name": product.name,
-          "quantity": product.quantity,
-          "link": product.detailUrl,
-          "id": product.id,
-          "seller": product.seller,
-          "refid": product.refId
+          sku: product.id,
+          image: product.imageUrl.replace("-80-80/", "-140-140/"),
+          listPrice: listPriceFormated,
+          price: sellingPriceFormated,
+          discount: (100 - (sellingPriceFormated * 100) / listPriceFormated)
+            .toFixed(0)
+            .toString(),
+          name: product.name,
+          quantity: product.quantity,
+          link: product.detailUrl,
+          id: product.id,
+          seller: product.seller,
+          refid: product.refId,
         });
       });
 
       vtexjs.checkout.getOrderForm().then(function (orderForm) {
-
         _this.cart.amount = vtexjs.checkout.orderForm.items.length;
 
-        var el = document.querySelectorAll('.sy-header__nav--cart-amount');
+        var el = document.querySelectorAll(".sy-header__nav--cart-amount");
+
+        var items = orderForm.items;
+        var sum = 0;
+        var total = 0;
+        items.forEach(function (item) {
+          total = sum += item.quantity;
+        });
 
         for (var i = 0; i < el.length; i++) {
-          el[i].innerText = vtexjs.checkout.orderForm.items.length;
+          el[i].innerText = total;
         }
 
         // if (vtexjs.checkout.orderForm.items.length > 0){
         //   _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$")
         // }
 
-
         let qttotal = vtexjs.checkout.orderForm.items.reduce(function (i, el) {
-          return i + el.price
+          return i + el.price;
         }, 0);
 
-        _this.cart.subTotalPrice = _this.formatMoney(qttotal / 100, 2, ".", ",", "$")
+        _this.cart.subTotalPrice = _this.formatMoney(
+          qttotal / 100,
+          2,
+          ".",
+          ",",
+          "$"
+        );
 
         for (var i = 0; i < orderForm.totalizers.length; i++) {
-
           if (orderForm.totalizers[i].id == "Shipping") {
             _this.cart.shippingValue = orderForm.totalizers[i].value;
           }
 
           if (orderForm.totalizers[i].id == "Discounts") {
-            _this.cart.discount = _this.formatMoney((orderForm.totalizers[i].value) / 100, 2, ".", ",", "$");
+            _this.cart.discount = _this.formatMoney(
+              orderForm.totalizers[i].value / 100,
+              2,
+              ".",
+              ",",
+              "$"
+            );
           }
-
         }
 
         if (_this.cart.shippingValue != null) {
-          _this.cart.shippingValue = _this.formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$");
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$");
+          _this.cart.shippingValue = _this.formatMoney(
+            _this.cart.shippingValue / 100,
+            2,
+            ".",
+            ",",
+            "$"
+          );
+          _this.cart.totalPrice = _this.formatMoney(
+            orderForm.value / 100,
+            2,
+            ".",
+            ",",
+            "$"
+          );
         }
 
         if (_this.cart.discount !== undefined) {
           _this.cart.discount = _this.cart.discount;
-          _this.cart.totalPrice = _this.formatMoney((orderForm.value) / 100, 2, ".", ",", "$");
+          _this.cart.totalPrice = _this.formatMoney(
+            orderForm.value / 100,
+            2,
+            ".",
+            ",",
+            "$"
+          );
         }
-
       });
 
       return null;
-
     },
     addSkuToCart(data, fn) {
-
       var _this = this;
 
       if (!data) {
-        return
+        return;
       }
 
       var cartCtrl = new cartController();
 
       var data = {
-        'id': parseInt(data.idSKU),
-        'quantity': parseInt(data.qnty),
-        'seller': '1'
+        id: parseInt(data.idSKU),
+        quantity: parseInt(data.qnty),
+        seller: "1",
       };
 
-      cartCtrl.addCart({
-        'items': [data]
-      }, function (response) {
+      cartCtrl.addCart(
+        {
+          items: [data],
+        },
+        function (response) {
+          _this.buildResponseItemsCart(response, cartCtrl);
 
-        _this.buildResponseItemsCart(response, cartCtrl);
-
-        fn(response)
-
-      });
+          fn(response);
+        }
+      );
     },
     updateItemCart(item, index) {
-
       if (!item) {
-
         return;
-
       }
 
       var cartCtrl = new cartController();
 
       var data = {
-        'index': index,
-        'quantity': item.quantity
+        index: index,
+        quantity: item.quantity,
       };
 
-      cartCtrl.updateCart({
-        "items": [data]
-      }, (response) => {
+      cartCtrl.updateCart(
+        {
+          items: [data],
+        },
+        (response) => {
+          if (!response) {
+            return;
+          }
 
-        if (!response) {
-
-          return;
-
+          this.buildResponseItemsCart(response, cartCtrl);
         }
-
-        this.buildResponseItemsCart(response, cartCtrl);
-
-      });
-
+      );
     },
     removeItemCart(index) {
       var _this = this;
-      let elementToRemove = vtexjs.checkout.orderForm.items[index]
+      let elementToRemove = vtexjs.checkout.orderForm.items[index];
 
       var cartCtrl = new cartController();
 
-      
       cartCtrl.removeItem(index, function (response) {
-        
-        if (!response)
-        return;
-        
+        if (!response) return;
+
         _this.buildResponseItemsCart(response, cartCtrl);
-        
       });
-      
+
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
-        event: 'removeFromCart',
+        event: "removeFromCart",
         ecommerce: {
           remove: {
             actionField: {
-              list: 'Remoção de Produto Minicart'
+              list: "Remoção de Produto Minicart",
             },
-            product: [{
-              'name': elementToRemove.name,
-              'id': elementToRemove.id,
-              'brand': 'Swarovski',
-              'quantity': elementToRemove.quantity
-            }]
-          }
-        }
+            product: [
+              {
+                name: elementToRemove.name,
+                id: elementToRemove.id,
+                brand: "Swarovski",
+                quantity: elementToRemove.quantity,
+              },
+            ],
+          },
+        },
       });
     },
     changeQuantity(id, type) {
-
       if (!id || !type || !$(".item-" + id).find("a.plus").length) {
-
         return;
-
       }
 
       if (type == "plus") {
-
-        $('.item-' + id).find('a.plus')[0].click();
-
+        $(".item-" + id)
+          .find("a.plus")[0]
+          .click();
       } else if (type == "minus") {
-
-        $('.item-' + id).find('a.minus')[0].click();
-
+        $(".item-" + id)
+          .find("a.minus")[0]
+          .click();
       }
-
     },
     handleMinusToCart(item, index) {
-
       var _this = this;
 
-      if (!item)
-        return;
+      if (!item) return;
 
       this.changeQuantity(item.id, "minus");
 
       item.quantity = parseInt(item.quantity) - 1;
 
-      if (item.quantity <= 0)
-        item.quantity = 1;
+      if (item.quantity <= 0) item.quantity = 1;
 
       _this.updateItemCart(item, index);
 
-
-
       return null;
-
     },
     handlePlusToCart(item, index) {
-      let elementToUpdate = vtexjs.checkout.orderForm.items[index]
+      let elementToUpdate = vtexjs.checkout.orderForm.items[index];
 
       var _this = this;
 
-      if (!item)
-        return;
+      if (!item) return;
 
       this.changeQuantity(item.id, "plus");
 
@@ -455,137 +472,146 @@ Vue.component("minicart-component", {
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
-        'event': 'AddToCart',
-        'currencyCode': 'MXN',
-        'product': [{
-          'name': elementToUpdate.name,
-          'id': elementToUpdate.id,
-          'brand': 'Swarovski',
-          'quantity': elementToUpdate.quantity
-        }]
+        event: "AddToCart",
+        currencyCode: "MXN",
+        product: [
+          {
+            name: elementToUpdate.name,
+            id: elementToUpdate.id,
+            brand: "Swarovski",
+            quantity: elementToUpdate.quantity,
+          },
+        ],
       });
 
       return null;
-
     },
     shippingCalculate(postalCode) {
-
       var _this = this;
       var cartCtrl = new cartController();
 
       var data = {
-        'addressType': 'residential',
-        'country': 'BRA',
-        'postalCode': postalCode
-      }
+        addressType: "residential",
+        country: "BRA",
+        postalCode: postalCode,
+      };
 
-      cartCtrl.calculateShipping({
-        'data': data
-      }, function (response) {
-
-        fn(response);
-
-      });
-
+      cartCtrl.calculateShipping(
+        {
+          data: data,
+        },
+        function (response) {
+          fn(response);
+        }
+      );
     },
     checkShipping() {
-
       var _this = this;
 
       var cartCtrl = new cartController();
 
       vtexjs.checkout.getOrderForm().then(function (orderForm) {
-
         if (orderForm.items.length > 0) {
+          cartCtrl.simulationShipping(
+            {
+              data: {
+                country: "BRA",
+                idSku: orderForm.items[0].id,
+                quantity: orderForm.items[0].quantity,
+                seller: orderForm.sellers[0].id,
+                zipcode: _this.zipcode,
+              },
+            },
+            function (response) {
+              console.log("retorno -> ", response);
 
-          cartCtrl.simulationShipping({
-            'data': {
-              'country': 'BRA',
-              'idSku': orderForm.items[0].id,
-              'quantity': orderForm.items[0].quantity,
-              'seller': orderForm.sellers[0].id,
-              'zipcode': _this.zipcode
+              if (!response) return;
+
+              if (response.items[0].availability !== "cannotBeDelivered") {
+                _this.cannotBeDelivered = false;
+
+                document
+                  .getElementById("txtShipping")
+                  .classList.remove("cannotBeDelivered");
+
+                var postalCode = _this.zipcode;
+
+                _this.shippingCalculate(postalCode);
+              } else {
+                _this.cannotBeDelivered = true;
+
+                console.log("não tá disponivel");
+
+                document
+                  .getElementById("txtShipping")
+                  .classList.add("cannotBeDelivered");
+              }
             }
-          }, function (response) {
-
-            console.log('retorno -> ', response)
-
-            if (!response)
-              return;
-
-            if (response.items[0].availability !== 'cannotBeDelivered') {
-
-              _this.cannotBeDelivered = false;
-
-              document.getElementById('txtShipping').classList.remove('cannotBeDelivered');
-
-              var postalCode = _this.zipcode;
-
-              _this.shippingCalculate(postalCode);
-
-            } else {
-
-              _this.cannotBeDelivered = true;
-
-              console.log("não tá disponivel")
-
-              document.getElementById('txtShipping').classList.add('cannotBeDelivered');
-
-            }
-
-
-          });
+          );
         }
-
       });
-
     },
     addCoupon() {
-
       var _this = this;
 
-      vtexjs.checkout.addDiscountCoupon(_this.coupon).then(function (orderForm) {
-
-        for (var i = 0; i < orderForm.totalizers.length; i++) {
-
-          if (orderForm.totalizers[i].id == "Discounts") {
-            _this.cart.discount = _this.formatMoney(orderForm.totalizers[i].value / 100, 2, ".", ",", "$");
+      vtexjs.checkout
+        .addDiscountCoupon(_this.coupon)
+        .then(function (orderForm) {
+          for (var i = 0; i < orderForm.totalizers.length; i++) {
+            if (orderForm.totalizers[i].id == "Discounts") {
+              _this.cart.discount = _this.formatMoney(
+                orderForm.totalizers[i].value / 100,
+                2,
+                ".",
+                ",",
+                "$"
+              );
+            }
           }
 
-        }
-
-        _this.cart.discount = _this.formatMoney(_this.cart.discount / 100, 2, ".", ",", "$");
-        _this.cart.totalPrice = _this.formatMoney(orderForm.value / 100, 2, ".", ",", "$");
-
-      });
-
+          _this.cart.discount = _this.formatMoney(
+            _this.cart.discount / 100,
+            2,
+            ".",
+            ",",
+            "$"
+          );
+          _this.cart.totalPrice = _this.formatMoney(
+            orderForm.value / 100,
+            2,
+            ".",
+            ",",
+            "$"
+          );
+        });
     },
     formatMoney(number, decimals, dec_point, thousands_sep, symbol) {
-      if (!number || !decimals || !dec_point || !thousands_sep || !symbol) return;
+      if (!number || !decimals || !dec_point || !thousands_sep || !symbol)
+        return;
 
-      number = (number + '').replace(',', '').replace(' ', '');
+      number = (number + "").replace(",", "").replace(" ", "");
 
       let n = !isFinite(+number) ? 0 : +number,
         prec = !isFinite(+decimals) ? 0 : Math.abs(decimals),
-        sep = (typeof thousands_sep === 'undefined') ? ',' : thousands_sep,
-        dec = (typeof dec_point === 'undefined') ? '.' : dec_point,
-        s = '',
+        sep = typeof thousands_sep === "undefined" ? "," : thousands_sep,
+        dec = typeof dec_point === "undefined" ? "." : dec_point,
+        s = "",
         toFixedFix = function (n, prec) {
           let k = Math.pow(10, prec);
-          return '' + Math.round(n * k) / k;
+          return "" + Math.round(n * k) / k;
         };
 
-      s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
+      s = (prec ? toFixedFix(n, prec) : "" + Math.round(n)).split(".");
       if (s[0].length > 3) {
         s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
       }
 
-      if ((s[1] || '').length < prec) {
-        s[1] = s[1] || '';
-        s[1] += new Array(prec - s[1].length + 1).join('0');
+      if ((s[1] || "").length < prec) {
+        s[1] = s[1] || "";
+        s[1] += new Array(prec - s[1].length + 1).join("0");
       }
 
       return symbol + " " + s.join(dec);
-    }
-  }
+    },
+  },
 });
