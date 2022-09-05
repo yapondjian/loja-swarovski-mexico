@@ -282,9 +282,15 @@ Vue.component("minicart-component", {
           el[i].innerText = total;
         }
 
-        // if (vtexjs.checkout.orderForm.items.length > 0){
-        //   _this.cart.subTotalPrice = _this.formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$")
-        // }
+        var totalValue = vtexjs.checkout.orderForm.value;
+
+        document
+          .querySelectorAll(".cart__foot-content h4 span")
+          .forEach(function (item) {
+            item.innerText = _this
+              .formatMoney(totalValue / 100, 2, ".", ",", "$")
+              .replace(/\.00$/, "");
+          });
 
         let qttotal = vtexjs.checkout.orderForm.items.reduce(function (i, el) {
           return i + el.price;
