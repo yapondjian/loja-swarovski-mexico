@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 
 ### Fixed
+
+## [1.0.5] 2022-09-08
+- Ajuste na quantidade de itens no minicart **DLIFC-1477**
+
 ## [1.0.4] 2022-09-02
-- - Ajuste na quantidade de itens no minicart **DLIFC-1477**
+ - Ajuste na quantidade de itens no minicart **DLIFC-1477**
 
 ### Added
 ## [1.0.3] 2022-08-25
