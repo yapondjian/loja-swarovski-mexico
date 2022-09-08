@@ -157,7 +157,7 @@ Vue.component("minicart-component", {
         products: [],
         amount: null,
         subTotalPrice: null,
-        totalPrice: 0.0,
+        totalPrice: null,
         shippingValue: null,
         discount: null,
       },
@@ -169,11 +169,6 @@ Vue.component("minicart-component", {
   },
   created() {
     this.getProducts();
-  },
-  filters: {
-    removeCents: function (e) {
-      return e === null || e === undefined ? false : e.replace(/\.00$/, "");
-    },
   },
   methods: {
     openCart() {
@@ -234,27 +229,16 @@ Vue.component("minicart-component", {
       _this.cart.products = [];
 
       cartItems.items.filter(function (product) {
-        let sellingPriceFormated = _this.formatMoney(
-          product.sellingPrice / 100,
-          2,
-          ".",
-          ",",
-          "$"
-        );
-        let listPriceFormated = _this.formatMoney(
-          product.listPrice / 100,
-          2,
-          ".",
-          ",",
-          "$"
-        );
-
         return _this.cart.products.push({
           sku: product.id,
-          image: product.imageUrl.replace("-80-80/", "-140-140/"),
-          listPrice: listPriceFormated,
-          price: sellingPriceFormated,
-          discount: (100 - (sellingPriceFormated * 100) / listPriceFormated)
+          image: product.imageUrl.replace("-120-120/", "-300-300/"),
+          listPrice: _this
+            .formatMoney(product.listPrice / 100, 2, ".", ",", "$")
+            .replace(/\.00$/, ""),
+          price: _this
+            .formatMoney(product.sellingPrice / 100, 2, ".", ",", "$")
+            .replace(/\.00$/, ""),
+          discount: (100 - (product.sellingPrice * 100) / product.listPrice)
             .toFixed(0)
             .toString(),
           name: product.name,
@@ -282,27 +266,10 @@ Vue.component("minicart-component", {
           el[i].innerText = total;
         }
 
-        var totalValue = vtexjs.checkout.orderForm.value;
-
-        document
-          .querySelectorAll(".cart__foot-content h4 span")
-          .forEach(function (item) {
-            item.innerText = _this
-              .formatMoney(totalValue / 100, 2, ".", ",", "$")
-              .replace(/\.00$/, "");
-          });
-
-        let qttotal = vtexjs.checkout.orderForm.items.reduce(function (i, el) {
-          return i + el.price;
-        }, 0);
-
-        _this.cart.subTotalPrice = _this.formatMoney(
-          qttotal / 100,
-          2,
-          ".",
-          ",",
-          "$"
-        );
+        if (vtexjs.checkout.orderForm.items.length > 0)
+          _this.cart.subTotalPrice = _this
+            .formatMoney(orderForm.totalizers[0].value / 100, 2, ".", ",", "$")
+            .replace(/\.00$/, "");
 
         for (var i = 0; i < orderForm.totalizers.length; i++) {
           if (orderForm.totalizers[i].id == "Shipping") {
@@ -310,42 +277,26 @@ Vue.component("minicart-component", {
           }
 
           if (orderForm.totalizers[i].id == "Discounts") {
-            _this.cart.discount = _this.formatMoney(
-              orderForm.totalizers[i].value / 100,
-              2,
-              ".",
-              ",",
-              "$"
-            );
+            _this.cart.discount = orderForm.totalizers[i].value;
           }
         }
 
         if (_this.cart.shippingValue != null) {
-          _this.cart.shippingValue = _this.formatMoney(
-            _this.cart.shippingValue / 100,
-            2,
-            ".",
-            ",",
-            "$"
-          );
-          _this.cart.totalPrice = _this.formatMoney(
-            orderForm.value / 100,
-            2,
-            ".",
-            ",",
-            "$"
-          );
+          _this.cart.shippingValue = _this
+            .formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$")
+            .replace(/\.00$/, "");
+          _this.cart.totalPrice = _this
+            .formatMoney(orderForm.value / 100, 2, ".", ",", "$")
+            .replace(/\.00$/, "");
         }
 
-        if (_this.cart.discount !== undefined) {
-          _this.cart.discount = _this.cart.discount;
-          _this.cart.totalPrice = _this.formatMoney(
-            orderForm.value / 100,
-            2,
-            ".",
-            ",",
-            "$"
-          );
+        if (_this.cart.discount != null) {
+          _this.cart.discount = _this
+            .formatMoney(_this.cart.discount / 100, 2, ".", ",", "- $")
+            .replace(/\.00$/, "");
+          _this.cart.totalPrice = _this
+            .formatMoney(orderForm.value / 100, 2, ".", ",", "$")
+            .replace(/\.00$/, "");
         }
       });
 
@@ -465,8 +416,6 @@ Vue.component("minicart-component", {
       return null;
     },
     handlePlusToCart(item, index) {
-      let elementToUpdate = vtexjs.checkout.orderForm.items[index];
-
       var _this = this;
 
       if (!item) return;
@@ -565,30 +514,16 @@ Vue.component("minicart-component", {
         .then(function (orderForm) {
           for (var i = 0; i < orderForm.totalizers.length; i++) {
             if (orderForm.totalizers[i].id == "Discounts") {
-              _this.cart.discount = _this.formatMoney(
-                orderForm.totalizers[i].value / 100,
-                2,
-                ".",
-                ",",
-                "$"
-              );
+              _this.cart.discount = orderForm.totalizers[i].value;
             }
           }
 
-          _this.cart.discount = _this.formatMoney(
-            _this.cart.discount / 100,
-            2,
-            ".",
-            ",",
-            "$"
-          );
-          _this.cart.totalPrice = _this.formatMoney(
-            orderForm.value / 100,
-            2,
-            ".",
-            ",",
-            "$"
-          );
+          _this.cart.discount = _this
+            .formatMoney(_this.cart.discount / 100, 2, ".", ",", "$")
+            .replace(/\.00$/, "");
+          _this.cart.totalPrice = _this
+            .formatMoney(orderForm.value / 100, 2, ".", ",", "$")
+            .replace(/\.00$/, "");
         });
     },
     formatMoney(number, decimals, dec_point, thousands_sep, symbol) {
