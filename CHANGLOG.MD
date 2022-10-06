@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
+## [1.0.7] 2022-10-06
+- Ajuste no atributo hreflang na home **DLIFC-3483**
+
+### Fixed
+
 ## [1.0.6] 2022-09-26
 - Ajuste na quantidade de itens no minicart **DLIFC-2377**
 
