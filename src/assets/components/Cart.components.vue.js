@@ -229,15 +229,14 @@ Vue.component("minicart-component", {
       _this.cart.products = [];
 
       cartItems.items.filter(function (product) {
+        let thisPrice = product.sellingPrice != 0 ? _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$").replace(/\.00$/, "") : _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$");
         return _this.cart.products.push({
           sku: product.id,
           image: product.imageUrl.replace("-120-120/", "-300-300/"),
           listPrice: _this
             .formatMoney(product.listPrice / 100, 2, ".", ",", "$")
             .replace(/\.00$/, ""),
-          price: _this
-            .formatMoney(product.sellingPrice / 100, 2, ".", ",", "$")
-            .replace(/\.00$/, ""),
+          price: thisPrice,
           discount: (100 - (product.sellingPrice * 100) / product.listPrice)
             .toFixed(0)
             .toString(),
