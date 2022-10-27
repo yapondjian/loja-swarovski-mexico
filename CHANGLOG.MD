@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
+## [1.0.9] 2022-10-27
+
+- Ajuste na renderização dos preços dos produtos no minicart **DLIFC-4353**
+
+### Fixed
+
 ## [1.0.8] 2022-10-06
 - Ajuste na sacola de compras **DLIFC-3901**
 
