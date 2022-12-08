@@ -138,7 +138,7 @@
                 margin-right: auto;
                 margin-left: auto;
             } 
-            h2 {
+            > p {
                 color: #000;
                 font-family: "Noto Sans";
                 text-transform: uppercase;
@@ -154,7 +154,7 @@
                     text-align: center;
                 }
             }
-            h3 {
+            h2 {
                 color: #000;
                 font-family: "Noto Serif";
                 @include desktop {

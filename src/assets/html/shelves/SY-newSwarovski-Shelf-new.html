@@ -1,0 +1,57 @@
+#set($id = $product.Id)
+#set($idSku = $product.productVariantId)
+#set($uri = $product.Uri)
+#set($escapedName = $product.HtmlEscapedName)
+#set($productDescriptionShort = $product.DescriptionShort)
+<div class="swa-product-tile-wrapper js-swa-product-tile-wrapper" data-product-id="$id" data-sku="$idSku">
+    <div class="swa-product-tile js-swa-product-tile">
+        <a href="$product.Uri" class="js-swa-product-tile-link">
+            <div class="prateleira-categoria--foto">
+                <img src="/arquivos/loading.gif?v=1" class="lazyPlaceholder" data-lazy="$id" />
+            </div>
+        </a>
+        
+        <a href="$product.Uri">
+            <div class="swa-product-tile__information">
+                <div class="swa-flags js-swa-flags">
+                    <div class="swa-flags__labeled">
+                        $product.HightLight
+                        <span class="swa-flags__discount" value="$product.ListPriceMinusBestPriceInPercent"></span>
+                        <span class="swa-flags__colors"></span>
+                    </div>
+                </div>
+                <p>
+                    <span class="swa-product-tile__information__title swa-labelflex-sans--small-strong">
+                        $escapedName
+                    </span>
+                </p>
+
+                #if ($product.IsInStock)
+                    #if ($product.HasBestPrice)
+                        <div class="swa-product-tile__information__price js-swa-product-tile-price swa-label-sans--small">
+                            <span class="swa-product-tile__information__price-current">
+                                <span class="swa-product-price--oldPrice">$product.ListPrice</span>
+                                <span class="swa-product-price--bestPrice">$product.BestPrice</span>
+                            </span>
+                        </div>
+                    #else
+                        <div class="swa-product-tile__information__price js-swa-product-tile-price swa-label-sans--small">
+                            <span class="swa-product-tile__information__price-current">
+                                <span class="swa-product-price--bestPrice">$product.BestPrice</span>
+                            </span>
+                        </div>
+                    #end
+                #else
+                    <p class="swa-product-price--soldOut">Produto Esgotado</p>
+                #end
+            </div>
+        </a>
+    </div>
+
+    <div class="swa-product-tile__model-shot">
+        $product.GetImageTag(560,560, "modelshoot")
+    </div>
+
+    <span class="wishlist-button" data-skuid="$idSku"></span>
+    
+</div>
