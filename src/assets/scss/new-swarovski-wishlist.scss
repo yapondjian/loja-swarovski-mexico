@@ -1,0 +1,26 @@
+.wishlist {
+    .column-wrapper {
+        text-align: center;
+    }
+    .category {
+        &__showcase {
+            text-align: center;
+            padding: 2rem 0;
+            max-width: 1430px;
+            margin: 0 auto;
+            
+            @media (min-width: 641px) {
+                padding: 4rem 0;
+            }
+        }
+    
+        &__content {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+    }
+
+    .vitrine.resultItemsWrapper:empty {
+        min-height: 300px;
+    }
+}
