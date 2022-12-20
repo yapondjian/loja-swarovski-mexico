@@ -301,11 +301,9 @@ Vue.component("minicart-component", {
 
         if (_this.cart.shippingValue != null) {
           _this.cart.shippingValue = _this
-            .formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$")
-            .replace(/\.00$/, "");
+            .formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$");
           _this.cart.totalPrice = _this
-            .formatMoney(orderForm.value / 100, 2, ".", ",", "$")
-            .replace(/\.00$/, "");
+            .formatMoney(orderForm.value / 100, 2, ".", ",", "$");
         }
 
         if (_this.cart.discount != null) {
