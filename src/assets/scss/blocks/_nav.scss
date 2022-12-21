@@ -542,6 +542,38 @@
         }
     }
 
+    &--wishlist {
+        position: relative;
+        display: flex;
+        align-items: center;
+        display: block;
+
+        .wishlist__btn-badge {
+            position: absolute;
+            color: #fff;
+            font-family: $main-font-bold;
+            font-size: 11px;
+            line-height: 14px;
+            background: $swan_black;
+            border-radius: 80%;
+            min-width: 18px;
+            height: auto;
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            padding: 2px 3px;
+            bottom: 1px;
+            right: -10px;
+            z-index: 1;
+            right: 0px;
+            transform: scale(0.8);
+
+            &:empty {
+                display: none;
+            }
+        }
+    }
+    
     /* menu fixo */
     &-fixed {
         background: $branco;
@@ -654,6 +686,7 @@
                 order: 2;
             }
 
+            .sy-header__nav--wishlist,
             .sy-header__nav--cart {
                 @include propVw('margin-left', 20);
             }

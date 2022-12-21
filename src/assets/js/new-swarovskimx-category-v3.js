@@ -13,6 +13,7 @@ var newSwarovskiCategory = {
     this.filterFadeInFadeOut();
     this.removeHelper();
     this.numberResultsProds();
+    this.inputDatRelPagination();
     //this.colors();
   },
   bannerTesteira: function() {
@@ -248,6 +249,12 @@ var newSwarovskiCategory = {
   numberResultsProds: function () {
     var value = $(".resultado-busca-numero:eq(1)").text()
     $(".categoria-filtros__results").text(value)
+  },
+  inputDatRelPagination: function() {
+    $(".pages .pgCurrent").each(function() {
+      $(this).prev().attr("rel", "prev")
+      $(this).next().attr("rel", "next")
+    })
   }
 }
 $doc.ready(function () {
@@ -269,6 +276,7 @@ $win.on('hashchange', function (e) {
 });
 
 $doc.ajaxStop(function () {
+    newSwarovskiCategory.inputDatRelPagination();
     // newSwarovskiCategory.formatDiscount();
     // newSwarovskiCategory.removeDecimals();
 });

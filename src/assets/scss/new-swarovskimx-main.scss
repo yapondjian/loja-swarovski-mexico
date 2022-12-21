@@ -905,3 +905,107 @@ p#title-input2 {
         height: 40px;
     }
 }
+
+.sy-popup-alert {
+    &.invert {
+        filter: invert(1);
+    }
+    &__content {
+        background: white;
+        width: 100%;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        display: none;
+    }
+    &__close {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        border: 0;
+        background: none;
+        padding: 10px;
+    }
+    &__buttons {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 30px;
+    
+        .btn {
+            padding: 0.6rem 1.5rem;
+            // font-family: 'Euclid Ignited';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+            letter-spacing: 0.025em;
+            border: 1px solid transparent;
+            text-decoration: none;
+        }
+        
+        .btn.btn--primary {
+            background: #000;
+            color: #fff;
+        }
+        
+        .btn.btn--secondary {
+            background: #ffff;
+            border-color: #000;
+            color: #000;
+        }
+    }
+    &__container {
+        h3 {
+            // font-family: 'Euclid Ignited';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 140%;
+            text-align: center;
+            letter-spacing: 0.025em;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            // font-family: 'Euclid Ignited';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 13px;
+            line-height: 120%;
+            text-align: center;
+            letter-spacing: 0.025em;
+            color: #000000;
+            margin-bottom: 20px;
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+.wishlist-button {
+    display: block;
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='23' viewBox='0 0 24 23' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.4726 3.51569C20.9252 2.95065 20.2754 2.50242 19.5601 2.19661C18.8449 1.8908 18.0782 1.7334 17.304 1.7334C16.5298 1.7334 15.7631 1.8908 15.0479 2.19661C14.3326 2.50242 13.6828 2.95065 13.1354 3.51569L11.9995 4.68779L10.8636 3.51569C9.75804 2.37489 8.25856 1.73399 6.69505 1.73399C5.13153 1.73399 3.63205 2.37489 2.52648 3.51569C1.42091 4.65649 0.799805 6.20375 0.799805 7.81709C0.799805 9.43043 1.42091 10.9777 2.52648 12.1185L3.66239 13.2906L11.9995 21.8934L20.3366 13.2906L21.4726 12.1185C22.0201 11.5537 22.4545 10.8832 22.7509 10.1451C23.0473 9.40706 23.1998 8.61599 23.1998 7.81709C23.1998 7.01819 23.0473 6.22712 22.7509 5.48908C22.4545 4.75103 22.0201 4.08046 21.4726 3.51569V3.51569Z' stroke='%23242424' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C/path%3E%3C/svg%3E");
+    border: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all .15s ease-in-out;
+    
+    &.active {
+        background-image: url("data:image/svg+xml,%3Csvg width='24' height='23' viewBox='0 0 24 23' fill='%23242424' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.4726 3.51569C20.9252 2.95065 20.2754 2.50242 19.5601 2.19661C18.8449 1.8908 18.0782 1.7334 17.304 1.7334C16.5298 1.7334 15.7631 1.8908 15.0479 2.19661C14.3326 2.50242 13.6828 2.95065 13.1354 3.51569L11.9995 4.68779L10.8636 3.51569C9.75804 2.37489 8.25856 1.73399 6.69505 1.73399C5.13153 1.73399 3.63205 2.37489 2.52648 3.51569C1.42091 4.65649 0.799805 6.20375 0.799805 7.81709C0.799805 9.43043 1.42091 10.9777 2.52648 12.1185L3.66239 13.2906L11.9995 21.8934L20.3366 13.2906L21.4726 12.1185C22.0201 11.5537 22.4545 10.8832 22.7509 10.1451C23.0473 9.40706 23.1998 8.61599 23.1998 7.81709C23.1998 7.01819 23.0473 6.22712 22.7509 5.48908C22.4545 4.75103 22.0201 4.08046 21.4726 3.51569V3.51569Z' stroke='%23242424' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C/path%3E%3C/svg%3E");
+    }
+    &.disabled {
+        pointer-events: none;
+        opacity: 0.4;
+    }
+}

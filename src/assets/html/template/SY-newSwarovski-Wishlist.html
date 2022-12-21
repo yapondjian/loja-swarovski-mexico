@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce">
+
+<head>
+  <vtex:contentPlaceHolder id="title" />
+  <vtex:metaTags />
+  <vtex:template id="SY-newSwarovskiMX-styles" />
+
+  <link href="/arquivos/new-swarovski-wishlist.css?v=15102022" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <div class="overlay"></div>
+  <main class="wrap" id="component-app">
+    <vtex:template id="SY-newSwarovskiMX-header" />
+
+
+    <div class="fullbanner">
+      <vtex:contentPlaceHolder id="banner" />
+    </div>
+  
+    <vtex:contentPlaceHolder id="breadcrumb" />
+
+    <section class="categoria-resultado">
+			<div class="content">
+        
+        <div class="column-wrapper mt-5 mb-5">
+          <h1 class="ls-default store-H-XL lh-1-4 text-center">LISTA DE DESEOS</h1>
+          <h2 class="text-center">Consulta los productos añadidos a tus favoritos</h2>
+        </div>
+        
+        <div class="category__content column-wrapper">
+          <div class="category__showcase col-md-12">
+            <div class="main">
+              <div class="vitrine resultItemsWrapper">
+                <div id="" class="shelf">
+                  <div class="wishlist__empty mw-560 text-center hidden">
+                    <p class="wishlist__empty-title">¡No hay productos en tu lista de deseos!</p>
+                    <p class="wishlist__empty-text">
+                      Para agregar productos, simplemente haga clic en el icono del corazón en el
+                      abajo a la derecha de tu producto favorito.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+          </div>
+        </div>
+  
+      </div>
+    </section>
+
+    <vtex:template id="SY-newSwarovskiMX-footer" />
+  </main>
+</body>
+
+<script src="/arquivos/new-swarovski-wishlist-page.js?v=15102022" type="text/javascript"></script>
+<vtex:template id="SY-newSwarovskiMX-scripts" />
+
+</html>

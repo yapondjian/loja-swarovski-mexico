@@ -69,22 +69,15 @@
       <div class="close-menu"><i class="icon-close"></i></div>
       <vtex.cmc:menuNewSwarovski />
     </div>
-    <div class="sy-header__nav--group">
-      <div class="sy-header__nav--search">
-        <i class="sy-icon--search"><vtex.cmc:iconSearch /></i>
+    <div class="sy-header__mobile--wishlist">
+      <i class="sy-icon--wishlist"><vtex.cmc:iconWishlist /></i>
+      <div class="wishlist__btn-badge">
+        <span class="wishlist__btn-badge-number">0</span>
       </div>
-      <div class="sy-header__nav--wishlist" style="display:none;">
-        <a href="/wishlist" class="wishlist__btn">
-          <i class="sy-icon--wishlist"><vtex.cmc:iconWishlist /></i>
-          <div class="sy-header__nav--cart-amount wishlist__btn-badge">
-            <span class="wishlist__btn-badge-number">0</span>
-          </div>
-        </a>
-      </div>
-      <div class="sy-header__nav--cart">
-        <i class="sy-icon--cart"><vtex.cmc:iconBag /></i>
-        <span class="sy-header__nav--cart-amount">0</span>
-      </div>
+    </div>
+    <div class="sy-header__mobile--cart">
+      <i class="sy-icon--cart"><vtex.cmc:iconBag /></i>
+      <span class="sy-header__nav--cart-amount">0</span>
     </div>
 
     <div  class="sy-header__nav--group group-mobile-footer">
@@ -128,10 +121,10 @@
     <div class="sy-header__nav--search">
       <i class="sy-icon--search"><vtex.cmc:iconSearch /></i>
     </div>
-    <div class="sy-header__nav--wishlist" style="display:none;">
+    <div class="sy-header__nav--wishlist">
       <a href="/wishlist" class="wishlist__btn">
         <i class="sy-icon--wishlist"><vtex.cmc:iconWishlist /></i>
-        <div class="sy-header__nav--cart-amount wishlist__btn-badge">
+        <div class="wishlist__btn-badge">
           <span class="wishlist__btn-badge-number">0</span>
         </div>
       </a>
@@ -141,4 +134,44 @@
       <span class="sy-header__nav--cart-amount">0</span>
     </div>
   </div>
+</nav>
+
+<div class="sy-header_components" id="component-app-vue">
+  <div class="sy-header_components--search">
+    <search-component></search-component>
+  </div>
+  <div class="sy-header_components--minicart">
+    <minicart-component ref="cart"></minicart-component>
+  </div>
+</div>
+</div>
+
+</header>
+<div class="overlay-menu-mobile"></div>
+<nav class="sy-header__nav-fixed" style="display:none;">
+<div class="sy-header__nav--logo">
+  <a href="/"><i class="sy-icon--logo">
+      <vtex.cmc:imgLogoHome /></i></a>
+</div>
+<div class="sy-header__nav--menu">
+  <div class="fixed-menu-mobile"><i class="sy-icon--menu"><vtex.cmc:iconBurger /></i></div>
+  <vtex.cmc:menuNewSwarovski />
+</div>
+<div class="sy-header__nav--group">
+  <div class="sy-header__nav--search">
+    <i class="sy-icon--search"><vtex.cmc:iconSearch /></i>
+  </div>
+  <div class="sy-header__nav--wishlist">
+    <a href="/wishlist" class="wishlist__btn">
+      <i class="sy-icon--wishlist"><vtex.cmc:iconWishlist /></i>
+      <div class="wishlist__btn-badge">
+        <span class="wishlist__btn-badge-number">0</span>
+      </div>
+    </a>
+  </div>
+  <div class="sy-header__nav--cart">
+    <i class="sy-icon--cart"><vtex.cmc:iconBag /></i>
+    <span class="sy-header__nav--cart-amount">0</span>
+  </div>
+</div>
 </nav>

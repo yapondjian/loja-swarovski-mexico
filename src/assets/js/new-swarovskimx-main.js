@@ -498,25 +498,25 @@ let newSwarovskiLogin = {
       newSwarovskiLogin.setMenuLogin();
     });
   },
-  setMenuLogin: function () {
-    $.ajax({
-      url: "/no-cache/profileSystem/getProfile",
-      type: "GET",
-      success: function (user) {
+    setMenuLogin: function (urlReturnSuccess, urlReturnError) {
+      $.ajax({
+        url: "/no-cache/profileSystem/getProfile",
+        type: "GET",
+        success: function (user) {
         if (user.IsUserDefined == false) {
           vtexid.start({
-            returnUrl: "/account",
+            returnUrl: urlReturnSuccess ? location.replace(urlReturnSuccess) : "/account",
             userEmail: "",
             locale: "es-MX",
             forceReload: false
           });
-        } else {
-          window.location.href = "/account";
-          return true;
+          } else {
+            location.replace(urlReturnError ? urlReturnError : "/account");
+            return true;
+          }
         }
-      }
-    });
-  },
+      });
+    },
   setLoginPopup: function () {
     vtexid.start();
   },
