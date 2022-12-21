@@ -338,7 +338,6 @@ header {
                                         }
             
                                         label {
-                                           
                                             display: flex;
                                             flex-flow: column wrap;
                                             align-items: center;
@@ -350,21 +349,54 @@ header {
                                             position: relative;
                                             cursor: pointer;
                                             font-family: "Noto Sans";
-                                            @include desktop {
-                                                @include propVw("font-size", 12);
-                                            }
                                             font-weight: 400;
+                                            text-align: center;
+                                            width: 55px;
+                                            height: 55px;
+                                            border: 1px solid #BAB8B6;
+                                            font-size: 14px;
                                             color: $swan_black;
-            
-                                            &:hover,
-                                            &.checked {
-                                                text-decoration: underline;
+                                            user-select: none;
+                                            transition: font-weight .15s ease-in-out;
+                                            padding: 0 5px;
+
+                                            &.skuespec_Tamanoúnico {
+                                                font-size: 0;
+
+                                                &:before {
+                                                    font-size: 14px;
+                                                    content: 'U';
+                                                }
+                                            }
+                                            
+                                            &:hover:not(.item_unavailable),
+                                            &.checked:not(.item_unavailable) {
+                                                border: 2px solid $swan_black;
+                                                
+                                            }
+
+                                            &.checked:not(.item_unavailable) {
+                                                font-weight: 600;
                                             }
             
                                             &.item_unavailable {
-                                                text-decoration: line-through;
-                                                opacity: 0.6;
+                                                color: #D1D0CE;
+                                                // opacity: 0.6;
                                                 /*pointer-events: none;*/
+                                                &:hover,
+                                                &.checked {
+                                                    background: #f7f7f7;
+                                                }
+
+                                                &::before {
+                                                    content: '';
+                                                    width: 2px;
+                                                    height: 100%;
+                                                    background: #D1D0CE;
+                                                    display: block;
+                                                    position: absolute;
+                                                    transform: skew(45deg, 10deg);
+                                                }
                                             }
                                         }
                                     }

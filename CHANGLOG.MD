@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+### Fixed
+
+## [1.1.4] 2022-12-21
+- Ajustes wishlist
+
+### Fixed
+
+## [1.1.3] 2022-12-20
+- corrige preços aparecendo errados no flying cart  **DLIFC-7048** 
+
+### Added
+
+## [1.1.2] 2022-12-08
+- Release 17
+
+### Fixed
+
+## [1.1.1] 2022-12-02
+
+- Ajuste pesquisa na busca  **DLIFC-6376** 
+### Fixed
+
+## [1.1.0] 2022-10-27
+
+- Ajuste página decoração **DLIFC-4441**
+### Fixed
+
+## [1.0.9] 2022-10-27
+
+- Ajuste na renderização dos preços dos produtos no minicart **DLIFC-4353**
 
 ### Fixed
 

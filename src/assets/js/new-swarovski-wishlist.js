@@ -67,14 +67,19 @@ const WISHLIST = {
 
             WISHLIST.wishlistID = valueFiltered[0].id
             
+            localStorage.setItem("wishlist_id", valueFiltered[0].id)
+            
             if (valueFiltered[0].skuIds != null) {
+            
               WISHLIST.listItems = JSON.stringify(valueFiltered[0].skuIds)
               window.localStorage.setItem("wishlist_items", JSON.stringify(valueFiltered[0].skuIds))
-              // WISHLIST.colorizeIcon()
               WISHLIST.updateCountIcon(valueFiltered[0].skuIds)
+            
             } else {
+            
               WISHLIST.updateCountIcon([])
               WISHLIST.emptyContent()
+            
             }
 
             $(document).trigger('wishlistPopulated')
@@ -85,7 +90,7 @@ const WISHLIST = {
             WISHLIST.CREATE_masterDataItems()
           }
           
-          resolve(response, $(document).trigger('wishlistPopulated'));
+          resolve(response);
         },
         error: function (err) {
           console.log('❌ Wishlist error', err);
@@ -133,7 +138,10 @@ const WISHLIST = {
         // console.log("🚀 ~ file: new-swarovski-wishlist.js ~ line 89 ~ response", response)
         localStorage.setItem("wishlist_items", data.skuIds)
         WISHLIST.updateCountIcon(data.skuIds)
+        
         $(document).trigger('wishlistPopulated')
+        
+        console.log("User Update => wishlistPopulated")
       },
       error: function (err) {
         console.log('❌ Wishlist error', err);
@@ -152,7 +160,7 @@ const WISHLIST = {
   },
   
   getWishlistFromLocalStorage: () => {
-    return JSON.parse(window.localStorage.getItem('wishlist'));
+    return JSON.parse(window.localStorage.getItem('wishlist_items'));
   },
 
   checkLogin: () => {
@@ -190,9 +198,12 @@ const WISHLIST = {
       
       WISHLIST.getProductInfoById(dataSku)
       
-      $(this).addClass('disabled')
+      // $(this).addClass('disabled')
+      $(".wishlist-button").addClass("disabled")
+      
       setTimeout(() => {
-        $(this).removeClass('disabled')
+        // $(this).removeClass('disabled')
+        $(".wishlist-button").removeClass("disabled")
       }, 1500);
 
       // $(document).trigger('wishlistPopulated')

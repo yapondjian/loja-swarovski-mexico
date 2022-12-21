@@ -23,4 +23,9 @@
     .vitrine.resultItemsWrapper:empty {
         min-height: 300px;
     }
+
+    .swa-product-tile-wrapper {
+        opacity: 1!important;
+        transform: translateX(0)!important;
+    }
 }

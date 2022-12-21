@@ -1,49 +1,73 @@
 <script>
-  window.bannerMenuBijuterias = '<vtex:bannerMenuBijuterias />';
-  window.bannerMenuRelogio = '<vtex:bannerMenuRelogio />';
-  window.bannerMenuAcessorios = '<vtex:bannerMenuAcessorios />';
-  window.bannerMenuDecoracoes = '<vtex:bannerMenuDecoracoes />';
-  window.bannerMenuPresentes = '<vtex:bannerMenuPresentes />';
-  window.bannerMenuColecoes = '<vtex:bannerMenuColecoes />';
+    window.bannerMenuBijuterias = '<vtex:bannerMenuBijuterias />';
+    window.bannerMenuRelogio = '<vtex:bannerMenuRelogio />';
+    window.bannerMenuAcessorios = '<vtex:bannerMenuAcessorios />';
+    window.bannerMenuDecoracoes = '<vtex:bannerMenuDecoracoes />';
+    window.bannerMenuPresentes = '<vtex:bannerMenuPresentes />';
+    window.bannerMenuColecoes = '<vtex:bannerMenuColecoes />';
 </script>
 <div style="display: none"><vtex.cmc:welcomeMessage /></div>
 <header class="sy-header">
 <div class="bg-hover">
-<div class="sy-header__top-bar">
-  <div class="sy-header__top-bar--lojas">
-    <div>
-      <span><i class="sy-icon--globo"><vtex.cmc:iconGlobo /></i> México</span>
+  <div class="sy-header__top-bar">
+    <div class="sy-header__top-bar--lojas">
+      <div>
+        <span><i class="sy-icon--globo"><vtex.cmc:iconGlobo /></i> México</span>
+      </div>
+      <div>
+        <a href="/tiendas"><i class="sy-icon--location"><vtex.cmc:iconLocation /></i> Tiendas</a>
+      </div>
     </div>
-    <div>
-      <a href="/tiendas"><i class="sy-icon--location"><vtex.cmc:iconLocation /></i> Tiendas</a>
+
+    <div class="sy-header__top-bar--info">
+      <span>6 y 12 MSI sin mínimo de compra</span>
+    </div>
+
+    <div class="sy-header__top-bar--account">
+      <!--div><span>Swarovski Club</span></div>
+      <div><a href="/crystalsociety">SCS</a></div>-->
+      <div>
+        <a class="sy-header__account-login"><i class="sy-icon--user">
+            <vtex.cmc:iconUser /></i> <span>Login</span> </a>
+      </div>
+      <!--<div><a><i class="sy-icon- -wishlist"><vtex.cmc:iconWishlist /></i></a></div>-->
     </div>
   </div>
 
-  <div class="sy-header__top-bar--info">
-    <span>6 y 12 MSI sin mínimo de compra</span>
-  </div>
-
-  <div class="sy-header__top-bar--account">
-    <!--div><span>Swarovski Club</span></div>
-    <div><a href="/crystalsociety">SCS</a></div>-->
-    <div>
-      <a class="sy-header__account-login"><i class="sy-icon--user">
-          <vtex.cmc:iconUser /></i> <span>Login</span> </a>
+  <div class="sy-header__mobile" style="display:none;">
+    <div class="sy-header__mobile--menu">
+      <i class="sy-icon--menu"><vtex.cmc:iconBurger /></i>
     </div>
-    <!--<div><a><i class="sy-icon- -wishlist"><vtex.cmc:iconWishlist /></i></a></div>-->
+    <div class="sy-header__mobile--logo">
+      <a href="/"><i class="sy-icon--logo"><vtex.cmc:imgLogoHome /></i></a>
+    </div>
+    <div class="sy-header__mobile--group">
+      <div class="sy-header__mobile--search">
+        <i class="sy-icon--search"><vtex.cmc:iconSearch /></i>
+      </div>
+      <div class="sy-header__mobile--wishlist" style="display:none;">
+        <i class="sy-icon--wishlist"><vtex.cmc:iconWishlist /></i>
+        <div class="sy-header__nav--cart-amount wishlist__btn-badge">
+          <span class="wishlist__btn-badge-number">0</span>
+        </div>
+      </div>
+      <div class="sy-header__mobile--cart">
+        <i class="sy-icon--cart"><vtex.cmc:iconBag /></i>
+        <span class="sy-header__nav--cart-amount">0</span>
+      </div>
+    </div>
   </div>
-</div>
 
-<div class="sy-header__mobile" style="display:none;">
-  <div class="sy-header__mobile--menu">
-    <i class="sy-icon--menu"><vtex.cmc:iconBurger /></i>
+  <div class="sy-header__logo">
+    <div>
+      <a href="/"><i class="sy-icon--logo"><vtex.cmc:imgLogoHome /></i></a>
+    </div>
   </div>
-  <div class="sy-header__mobile--logo">
-    <a href="/"><i class="sy-icon--logo"><vtex.cmc:imgLogoHome /></i></a>
-  </div>
-  <div class="sy-header__mobile--group">
-    <div class="sy-header__mobile--search">
-      <i class="sy-icon--search"><vtex.cmc:iconSearch /></i>
+
+  <nav class="sy-header__nav">
+    <div class="sy-header__nav--menu">
+      <div class="close-menu"><i class="icon-close"></i></div>
+      <vtex.cmc:menuNewSwarovski />
     </div>
     <div class="sy-header__mobile--wishlist">
       <i class="sy-icon--wishlist"><vtex.cmc:iconWishlist /></i>
@@ -55,18 +79,42 @@
       <i class="sy-icon--cart"><vtex.cmc:iconBag /></i>
       <span class="sy-header__nav--cart-amount">0</span>
     </div>
-  </div>
-</div>
 
-<div class="sy-header__logo">
-  <div>
-    <a href="/"><i class="sy-icon--logo"><vtex.cmc:imgLogoHome /></i></a>
-  </div>
-</div>
+    <div  class="sy-header__nav--group group-mobile-footer">
+      <!--<div>-->
+      <!--  <a><i class="sy-icon- -wishlist"><vtex.cmc:iconWishlist /></i> Wishlist</a>-->
+      <!--</div>-->
+      <div>
+        <a class="sy-header__account-login"><i class="sy-icon--user"><vtex.cmc:iconUser /></i> <span>Login/Regístrate</span></a>
+      </div>        
+      <div>
+        <a href="/tiendas"><i class="sy-icon--location"><vtex.cmc:iconLocation /></i> Tiendas</a>
+      </div>
+      <div>
+        <a><i class="sy-icon--globo"><vtex.cmc:iconGlobo /></i> México</a>
+      </div>
+    </div>
+  </nav>
 
-<nav class="sy-header__nav">
+  <div class="sy-header_components" id="component-app-vue">
+    <div class="sy-header_components--search">
+      <search-component></search-component>
+    </div>
+    <div class="sy-header_components--minicart">
+      <minicart-component ref="cart"></minicart-component>
+    </div>
+  </div>
+  </div>
+
+</header>
+<div class="overlay-menu-mobile"></div>
+<nav class="sy-header__nav-fixed" style="display:none;">
+  <div class="sy-header__nav--logo">
+    <a href="/"><i class="sy-icon--logo">
+        <vtex.cmc:imgLogoHome /></i></a>
+  </div>
   <div class="sy-header__nav--menu">
-    <div class="close-menu"><i class="icon-close"></i></div>
+    <div class="fixed-menu-mobile"><i class="sy-icon--menu"><vtex.cmc:iconBurger /></i></div>
     <vtex.cmc:menuNewSwarovski />
   </div>
   <div class="sy-header__nav--group">
@@ -84,21 +132,6 @@
     <div class="sy-header__nav--cart">
       <i class="sy-icon--cart"><vtex.cmc:iconBag /></i>
       <span class="sy-header__nav--cart-amount">0</span>
-    </div>
-  </div>
-
-  <div  class="sy-header__nav--group group-mobile-footer">
-    <!--<div>-->
-    <!--  <a><i class="sy-icon- -wishlist"><vtex.cmc:iconWishlist /></i> Wishlist</a>-->
-    <!--</div>-->
-    <div>
-      <a class="sy-header__account-login"><i class="sy-icon--user"><vtex.cmc:iconUser /></i> <span>Login/Regístrate</span></a>
-    </div>        
-    <div>
-      <a href="/tiendas"><i class="sy-icon--location"><vtex.cmc:iconLocation /></i> Tiendas</a>
-    </div>
-    <div>
-      <a><i class="sy-icon--globo"><vtex.cmc:iconGlobo /></i> México</a>
     </div>
   </div>
 </nav>

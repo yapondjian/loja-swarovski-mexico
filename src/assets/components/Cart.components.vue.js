@@ -216,27 +216,33 @@ Vue.component("minicart-component", {
       });
     },
     buildResponseItemsCart(response, cart_ctrl) {
+    
       var _this = this;
 
       if (!response) {
         return;
       }
 
-      var cartItems = cart_ctrl.setPriceItems(response);
+      var cartItems = cart_ctrl.setPriceItems(response, _this.formatMoney);
 
       cartItems.items = cart_ctrl.addQuantityOnItem(cartItems.items);
 
       _this.cart.products = [];
 
       cartItems.items.filter(function (product) {
-        let thisPrice = product.sellingPrice != 0 ? _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$").replace(/\.00$/, "") : _this.formatMoney(product.sellingPrice / 100, 2, ".", ",", "$");
+        
+        let price = (vtexjs.checkout.orderForm.items.find(i => i.id === product.id) || {}).price;
+        let thisPrice =
+          price && price != 0
+            ? _this
+                .formatMoney(price / 100, 2, ".", ",", "$")
+                .replace(/\.00$/, "")
+            : _this.formatMoney(price / 100, 2, ".", ",", "$");
         return _this.cart.products.push({
           sku: product.id,
           image: product.imageUrl.replace("-120-120/", "-300-300/"),
-          listPrice: _this
-            .formatMoney(product.listPrice / 100, 2, ".", ",", "$")
-            .replace(/\.00$/, ""),
-          price: thisPrice,
+          listPrice: product.listPriceFormated,
+          price: product.priceFormated,
           discount: (100 - (product.sellingPrice * 100) / product.listPrice)
             .toFixed(0)
             .toString(),
@@ -249,7 +255,20 @@ Vue.component("minicart-component", {
         });
       });
 
+
+
       vtexjs.checkout.getOrderForm().then(function (orderForm) {
+        orderForm.items.map(function (item, index) {
+           let thisPrice =
+             item.price && item.price != 0
+               ? _this
+                   .formatMoney(item.price / 100, 2, ".", ",", "$")
+                   .replace(/\.00$/, "")
+               : _this.formatMoney(item.price / 100, 2, ".", ",", "$");
+            $(`.product--cart[data-index=${index}]`)
+              .find(".bestPrice")
+              .text(thisPrice);
+        })
         _this.cart.amount = vtexjs.checkout.orderForm.items.length;
 
         var el = document.querySelectorAll(".sy-header__nav--cart-amount");
@@ -282,11 +301,9 @@ Vue.component("minicart-component", {
 
         if (_this.cart.shippingValue != null) {
           _this.cart.shippingValue = _this
-            .formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$")
-            .replace(/\.00$/, "");
+            .formatMoney(_this.cart.shippingValue / 100, 2, ".", ",", "$");
           _this.cart.totalPrice = _this
-            .formatMoney(orderForm.value / 100, 2, ".", ",", "$")
-            .replace(/\.00$/, "");
+            .formatMoney(orderForm.value / 100, 2, ".", ",", "$");
         }
 
         if (_this.cart.discount != null) {
@@ -477,7 +494,6 @@ Vue.component("minicart-component", {
               },
             },
             function (response) {
-              console.log("retorno -> ", response);
 
               if (!response) return;
 

@@ -9,7 +9,7 @@ let searchTemplate = `
 
         <div class="header-search--group">
         
-            <input type="text" id="searchtyped" class="header-search--group-input " placeholder="Buscar un producto ..." autocomplete="off" v-model="search" v-on:keypress="beforeSearch()" />
+            <input type="text" id="searchtyped" class="header-search--group-input " placeholder="Buscar un producto ..." autocomplete="off" v-model="search" v-on:keypress="beforeSearch()" @keyup.17="beforeSearch()" @keyup.91="beforeSearch()" />
             
             <input type="submit" class="header-search--group-button glass" id="searchsubmit" value="" />
 

@@ -4,8 +4,11 @@ $(document).ready(function () {
 
 var PAGEWISHLIST = {
   init: function () {
-    PAGEWISHLIST.doWishlistSearch();
-    // WISHLIST.whenRemoveFromWishlist();
+    $(document).on('wishlistPopulated', function (e) {
+      PAGEWISHLIST.doWishlistSearch();
+      // WISHLIST.whenRemoveFromWishlist();
+      console.log("🚀 ~ file: new-swarovski-wishlist-page.js:11 ~ e", e)
+    });
   },
 
   options: {
@@ -22,52 +25,49 @@ var PAGEWISHLIST = {
     //   $(document).trigger('wishlistPopulated');
     // }
     
-    $(document).on('wishlistPopulated', function () {
-    
-      console.log("🚀 ~ file: new-swarovski-wishlist-page.js ~ line 30 ~ JSON.parse(WISHLIST.listItems)", JSON.parse(WISHLIST.listItems))
-      if (JSON.parse(WISHLIST.listItems).length == 0) {
-        WISHLIST.emptyContent()
-  
-        return false
+    // console.log("🚀 ~ file: new-swarovski-wishlist-page.js ~ line 29 ~ WISHLIST.listItems", WISHLIST.listItems)
+    let emptyWishlist = document.querySelector('.wishlist__empty');
+    let skuIds = JSON.parse(WISHLIST.listItems) || [];
+    // console.log("🚀 ~ file: new-swarovski-wishlist-page.js:30 ~ skuIds", skuIds)
+
+    if (JSON.parse(WISHLIST.listItems).length == 0) {
+      WISHLIST.emptyContent()
+
+      return false
+    }
+
+    let skuParameter = '';
+    if (skuIds.length) {
+      for(var i = 0; i < skuIds.length; i++){
+        skuParameter += `fq=skuId:${skuIds[i].id}&`;
       }
 
-      // console.log("🚀 ~ file: new-swarovski-wishlist-page.js ~ line 29 ~ WISHLIST.listItems", WISHLIST.listItems)
-      let emptyWishlist = document.querySelector('.wishlist__empty');
-      let skuIds = JSON.parse(WISHLIST.listItems) || [];
-      // console.log("🚀 ~ file: new-swarovski-wishlist-page.js ~ line 28 ~ skuIds", skuIds)
-      let skuParameter = '';
-      if (skuIds.length) {
-        for(var i = 0; i < skuIds.length; i++){
-          skuParameter += `fq=skuId:${skuIds[i].id}&`;
+      $.ajax({
+        type: 'GET',
+        url: `/buscapagina`,
+        data: `${skuParameter}PS=${PAGEWISHLIST.options.productsPerPage}&sl=${PAGEWISHLIST.options.templateId}&cc=${PAGEWISHLIST.options.productsPerPage}&sm=0&pageNumber=${PAGEWISHLIST.options.pageNumber}`,
+        success: function (response) {
+          $('.category__showcase .shelf').html(response);
+          PAGEWISHLIST.activateHeartIcons();
+
+          setTimeout(() => {
+            var y = $(window).scrollTop(); // script para resolver a animação da shelf
+            $(window).scrollTop(y+1);
+            $(window).scrollTop(y+0);
+          }, 800);
+        },
+        complete: function() {
+          PAGEWISHLIST.filterProductsSoldOut();
+          PAGEWISHLIST.mountShelfSoldOut();
         }
+      });
 
-        $.ajax({
-          type: 'GET',
-          url: `/buscapagina`,
-          data: `${skuParameter}PS=${PAGEWISHLIST.options.productsPerPage}&sl=${PAGEWISHLIST.options.templateId}&cc=${PAGEWISHLIST.options.productsPerPage}&sm=0&pageNumber=${PAGEWISHLIST.options.pageNumber}`,
-          success: function (response) {
-            $('.category__showcase .shelf').html(response);
-            PAGEWISHLIST.activateHeartIcons();
-
-            setTimeout(() => {
-              var y = $(window).scrollTop(); // script para resolver a animação da shelf
-              $(window).scrollTop(y+1);
-              $(window).scrollTop(y+0);
-            }, 2000);
-          },
-          complete: function() {
-            PAGEWISHLIST.filterProductsSoldOut();
-            PAGEWISHLIST.mountShelfSoldOut();
-          }
-        });
-
-      } else {
-        // WISHLIST.checkIfWishlistIsEmpty();
-        if(!emptyWishlist){
-          // WISHLIST.emptyContent();
-        }
+    } else {
+      // WISHLIST.checkIfWishlistIsEmpty();
+      if(!emptyWishlist){
+        // WISHLIST.emptyContent();
       }
-    });
+    }
   },
 
 

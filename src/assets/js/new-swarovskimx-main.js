@@ -301,14 +301,19 @@ let newSwarovskiHeader = {
   init: function () {
     this.searchEvents()
     this.minicartEvents();
+    this.alertTop();
     this.menuFixo();
     this.menuMobile();
-    this.controleBannerMenu()
+    this.controleBannerMenu();
   },
   menuFixo: function () {
     let headerH = $('.sy-header').height();
+    
     $(window).scroll(function () {
-      if ($(this).scrollTop() > 1) {
+    let alertTopH = $(".sy-popup-alert").height()
+    let heightScroll = alertTopH != 0 ? alertTopH : 1;
+    
+    if ($(this).scrollTop() > heightScroll) {
         $('.sy-header__nav-fixed').fadeIn();
         $('body:not(.categoria):not(.productEp):not(.produto):not(.institucional) .sy-header, body.home .sy-header').addClass("opacity0");
         
@@ -447,6 +452,18 @@ let newSwarovskiHeader = {
       if ($(this).attr('id') === 'colecoes') {
         $(this).append(window.bannerMenuColecoes);
       }
+    })
+  },
+  alertTop: function() {
+    var LOCALSTORAGE_alertTop = localStorage.getItem("swa-alertTop")
+
+    if (LOCALSTORAGE_alertTop == null) {
+        $(".sy-popup-alert__content").slideDown()
+    }
+
+    $("body").on("click", ".sy-popup-alert__close", function() {
+        $(".sy-popup-alert__content").slideUp()
+        localStorage.setItem("swa-alertTop", "false")
     })
   }
 }
