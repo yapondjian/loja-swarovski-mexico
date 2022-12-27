@@ -11106,3 +11106,24 @@ width: 180px;text-align: center;}
         padding: 20px;
     }
 }
+
+@media(min-width:1025px){
+    body.productEp.s-jewelry-styling-glam {
+        section.home-video div:empty{
+            display: none !important;
+        }
+        .banner-principal{
+            height: 73vh;  
+        }
+        .home-banner--principal .box-banner img,
+        .banner-principal__content{
+            height: unset;
+        } 
+        .banner-principal, .home-banner--principal{
+            height: 73vh;
+        }
+        .banner-principal__title{
+            margin-top: 30vh !important;
+        }
+    }  
+}
