@@ -3,6 +3,7 @@
 ## Pre-requisites
 
 * Node - http://nodejs.org/
+* Node 12.0.0
 
 ## Install
 
