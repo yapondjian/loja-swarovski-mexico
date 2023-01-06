@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ### Fixed
+## [1.2.0] 2022-01-06
+- Ajustes Lp Valentines Day **DLIFC-7520**
+
 ## [1.1.5] 2022-12-27
 - Ajustes header e espaço em branco na página **DLIFC-7334**
 
