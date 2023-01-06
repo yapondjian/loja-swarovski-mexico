@@ -1,0 +1,34 @@
+.sy-header
+  .sy-header__top-bar
+  .sy-header__top-bar--countrySelector
+  .country-selector__button {
+  display: flex;
+  color: inherit;
+  align-items: center;
+  color: #fff;
+  transition: all 0.45s ease-in-out;
+  font-size: 11px;
+}
+
+.country-wrapper__link--flag,
+.country-selector__button--flag {
+  width: 14px;
+  height: 12px;
+  object-fit: cover;
+}
+
+@media (min-width: 1081px) {
+  .sy-header:hover .sy-header__top-bar > .country-selector__button {
+    color: #757982;
+  }
+}
+
+@media (max-width: 1080px) {
+  .sy-header__nav--group.group-mobile-footer > a.country-selector__button {
+    padding: 20px;
+    color: #757982;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+  }
+}
