@@ -1,4 +1,5 @@
 @import "config";
+
 %cta-img{
     @extend %reset-link;
     color: $branco;
@@ -18,12 +19,19 @@
     @include propVw("bottom", 25);
     z-index: 1;
 }
-
-.prateleira-categoria ul {
-    
-    @include mobile {
-        //display: flex;
+section.home-headline:empty {
+    display: none;
+}
+section.home-prateleira.favoritos .prateleira-categoria > ul {
+    display: grid;
+}
+.prateleira-categoria{
+    @media(max-width:500px){
+        width: 100% !important;
     }
+}
+.productEp .home-collection-vertical ul li .prateleira-categoria--name-product a .escapedName{
+    max-width: unset !important;
 }
 
 .productEp {
@@ -93,6 +101,8 @@
                     color: $swan_black;
                     font-family: "Noto Sans";
                     text-align: center;
+                    line-height: unset;
+                    min-height: unset;
     
                     @include desktop {
                         @include propVw("margin-top", 10);
@@ -115,7 +125,7 @@
                     display: grid;
                     align-items: flex-start;
                     //grid-template-columns: 1fr 1fr;
-                    grid-template-columns: 1fr;
+                    grid-template-columns:1fr;
                     gap: 20px;
                     @include mobile {
                         grid-template-columns: 1fr;
@@ -132,6 +142,8 @@
                     h2 {
                         color: #000;
                         font-family: "Noto Serif";
+                        line-height: unset;
+                        min-height: unset;
                         @include desktop {
                             // @include propVw("font-size", 12);
                             font-size: 21px;
@@ -148,6 +160,8 @@
                         color: #000;
                         font-family: "Noto Sans";
                         text-align: left;
+                        line-height: unset;
+                        min-height: unset;
                         @include desktop {
                             font-size: 13px;
                             // @include propVw("font-size", 13);
@@ -1763,5 +1777,25 @@
         &__container{
             padding-top: 20px;
         }
+    }
+}
+
+@media(max-width:1079px){
+    .prateleira-categoria--sale span.saleTitle{
+        display:flex !important;
+    }
+    .prateleira-categoria--sale span.saleTitle:before{
+        top:10px;
+    }
+}
+
+@media(min-width:1081px){
+    .banner-principal__title{
+        margin-left: 30% !important;
+        width: 100%;
+        margin-top: 50% !important;
+    }
+    .banner-principal__actions {
+        margin-left: 30% !important;
     }
 }

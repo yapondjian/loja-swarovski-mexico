@@ -11126,4 +11126,13 @@ width: 180px;text-align: center;}
             margin-top: 30vh !important;
         }
     }  
+    body.s-swarovski-valentines-day{
+        .banner-principal, .home-banner--principal{
+            height: 73vh;
+        }
+        .home-banner--principal .box-banner img,
+        .banner-principal__content{
+            height: unset;
+        } 
+    }
 }
