@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ### Fixed
+
+## [1.3.0] 2023-01-06
+### Added
+- Seletor de país com modal no header **DEV-6578**
 ## [1.2.0] 2022-01-06
 - Ajustes Lp Valentines Day **DLIFC-7520**
 
