@@ -11136,3 +11136,7 @@ width: 180px;text-align: center;}
         } 
     }
 }
+
+.home .brand-stories:has(.brand-stories--content .brand-stories--content--img div:empty) {
+    display: none !important;
+}
