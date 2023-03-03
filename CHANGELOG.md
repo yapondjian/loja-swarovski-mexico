@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.5.1] - 2023-03-03
+### Changed
+- Alteração de arquivo favicon **VTEX-168**
+
 ### Fixed
 ## [1.5.0] 2023-02-01
 - Ajustes de placeholder banner-middle no layout Home-Novembro-2022 - **DLIFC-7987**
