@@ -1009,3 +1009,13 @@ p#title-input2 {
         opacity: 0.4;
     }
 }
+
+@media(max-width:1080px){
+    .home .home-collection-vertical > div{
+        display:flex;
+        flex-direction:column;
+    }
+    .home .home-collection-vertical > div div:first-child{
+        order:2;
+    }
+}
