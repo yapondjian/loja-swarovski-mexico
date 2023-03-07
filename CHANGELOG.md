@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.6.0] - 2023-03-07
+### Changed
+- Mudar posição da vitrine coleção colocando banner em primeiro no mobile **VTEX-192**
+
 ## [1.5.1] - 2023-03-03
 ### Changed
 - Alteração de arquivo favicon **VTEX-168**
