@@ -484,6 +484,10 @@
     a {
         text-decoration: none;
         color: currentColor;
+        &:is(:hover, :focus) {
+            text-decoration: none;
+            color: currentColor;
+        }
     }
 
     ul:first-child, &.loaded {
