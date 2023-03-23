@@ -315,8 +315,8 @@ class Product {
         $('.produto-tabs-item:first').show();
 
         // Click function
-        $('body').on('click', '.produto-tabs li', function(){
-            $('.produto-tabs li').removeClass('active');
+        $('body').on('click', '.produto-tabs-nav li', function(){
+            $('.produto-tabs-nav li').removeClass('active');
             $(this).addClass('active');
             $('.produto-tabs-item').hide();
         
