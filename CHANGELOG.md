@@ -7,8 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.6.2] - 2023-03-23
 ### Fixed
 - Correção abas descrição do produto pdp **VTEX-466**
+
 ## [1.6.1] - 2023-03-08
 ### Changed
 - Ajuste hover página departamento e categoria **VTEX-261**
