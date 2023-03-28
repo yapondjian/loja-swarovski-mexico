@@ -7077,12 +7077,16 @@
     font-family: "Noto Sans";
     text-align: left;
 }
-
+@media screen and (min-width: 1081px) and (max-width: 1149px){
+    .home-collection-season.prateleira-one>div p{
+        min-height: 180px !important;
+    }
+}
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
     .home-collection-season.prateleira-one>div p {
         font-size: 16px;
         line-height: 5.55556vw;
-        min-height: 140px;
+        min-height: 160px;
     }
 }
 
@@ -7329,7 +7333,7 @@
     .home-collection-season.prateleira-two>div p {
         font-size: 16px;
         line-height: 5.55556vw;
-        min-height: 140px;
+        min-height: 160px;
     }
 }
 
@@ -7564,7 +7568,7 @@
     .home-collection-season>div p {
         font-size: 16px;
         line-height: 5.55556vw;
-        min-height: 140px;
+        min-height: 160px;
     }
 }
 
@@ -7587,7 +7591,9 @@
         text-align: left;
     }
 }
-
+.home-collection-season>div p:has(a){
+    min-height: fit-content !important;
+}
 .home-collection-season>div p a {
     border: 1px #000 solid;
     display: inline-block;
