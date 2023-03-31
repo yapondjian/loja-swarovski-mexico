@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+## [1.8.0] - 2023-03-31
+### Fixed
+- Alinhando flag de % nas shelfs **VTEX-651**
+
+## [1.7.0] - 2023-03-30
+### Fixed
+- Ajuste breadcrumb que estava desalinhado **VTEX-652**
+
 ## [1.6.3] - 2023-03-28
 ### Fixed
 - Ajuste botão do banner na home/ ajuste botões 3 card da home **VTEX-585**
