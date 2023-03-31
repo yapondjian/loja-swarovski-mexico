@@ -43,7 +43,8 @@
 
     &--flags{
         position: absolute;
-        top: -25px;
+        width: 100%;
+        justify-content: center;
     }
 
     &--sale {
@@ -52,8 +53,7 @@
         display: flex;
         justify-content: flex-start;
         align-items: center;
-        margin-right: 10px;
-
+        margin: 0 10px;
         span.saleTitle {
             background: #A30000;
             padding: 1px 5px 1px 8px;
