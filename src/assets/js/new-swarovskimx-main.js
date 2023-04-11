@@ -4,6 +4,7 @@ var $win = $(window);
 var newSwarovskiMain = {
   init: function () {
     this.removeHelpers();
+    this.threeBannersCarrossel();
     this.deleteDiscount();
     this.footerCarousel();
     this.toggleLinkRodape();
@@ -37,6 +38,19 @@ var newSwarovskiMain = {
   },
   removeHelpers: function () {
     $('li.helperComplement').remove();
+  },
+  threeBannersCarrossel: function(){
+    $('.three-banners-carrossel .container').slick({
+      infinite: true,
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      dots:true,
+      arrows: true,
+      prevArrow:
+        '<button type="button" class="slick-prev"><svg xmlns="http://www.w3.org/2000/svg" width="31" height="59" viewBox="0 0 31 59" fill="none"> <path d="M0.675606 28.7714L-0.0314941 29.4785L29.4546 58.9646L30.1617 58.2575L0.675606 28.7714Z" fill="black"/> <path d="M29.4553 0.0432274L-0.0307617 29.5293L0.676338 30.2364L30.1624 0.750327L29.4553 0.0432274Z" fill="black"/> </svg></button>',
+      nextArrow:
+        '<button type="button" class="slick-next"><svg xmlns="http://www.w3.org/2000/svg" width="31" height="59" viewBox="0 0 31 59" fill="none"> <path d="M0.676338 -0.028389L-0.0307617 0.678711L29.4553 30.1648L30.1624 29.4577L0.676338 -0.028389Z" fill="black"/> <path d="M29.4546 28.8421L-0.0314941 58.3281L0.675606 59.0352L30.1617 29.5492L29.4546 28.8421Z" fill="black"/> </svg></button>',
+      });
   },
   deleteDiscount: function () {
     $("body .prateleira-categoria span.saleTitle")
