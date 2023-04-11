@@ -1,0 +1,886 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+
+.wrap {
+    background: #F0EEE4
+}
+
+.wrap .adidas-banners-text-top {
+    position: relative;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-banners-text-top {
+        padding-bottom: 0px
+    }
+}
+
+.wrap .adidas-banners-text-top .box-banner {
+    width: 100%;
+    height: auto
+}
+
+.wrap .adidas-banners-text-top .box-banner:first-child {
+    display: none
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-banners-text-top .box-banner:first-child {
+        display: block
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-banners-text-top .box-banner:last-child {
+        display: none
+    }
+}
+
+.wrap .adidas-banners-text-top .adidas-top-text {
+    position: absolute;
+    text-align: center;
+    color: #fff;
+    top: 225px
+}
+
+@media (max-width: 1280px) {
+    .wrap .adidas-banners-text-top .adidas-top-text {
+        top: 200px
+    }
+}
+
+@media (max-width: 1024px) {
+    .wrap .adidas-banners-text-top .adidas-top-text {
+        top: 5px
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .adidas-banners-text-top .adidas-top-text {
+        top: 90px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-banners-text-top .adidas-top-text {
+        top: 670px;
+        margin: 0px 15px
+    }
+}
+
+.wrap .adidas-banners-text-top .adidas-top-text h1 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    color: #FFFFFF;
+    font-weight: 500;
+    font-size: 61px;
+    line-height: 100%;
+    text-align: center;
+    letter-spacing: 0.025em
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-banners-text-top .adidas-top-text h1 {
+        font-size: 36px
+    }
+}
+
+.wrap .adidas-text-crystal {
+    background: #F0EEE4;
+    color: #000000;
+    text-align: center;
+    margin-top: 150px;
+    margin-bottom: 195px
+}
+
+@media (max-width: 820px) {
+    .wrap .adidas-text-crystal {
+        margin: 0;
+        padding: 55px 10px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-text-crystal {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        margin: 0;
+        padding: 55px 0
+    }
+}
+
+.wrap .adidas-text-crystal p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    text-align: left;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    max-width: 780px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    padding: 0 10px;
+    margin-bottom: 40px
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-text-crystal p {
+        text-align: center
+    }
+}
+
+.wrap .adidas-text-crystal a {
+    color: #000000;
+    background: transparent;
+    text-decoration: none;
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    max-width: 300px;
+    padding: 12px 100px;
+    margin-top: 10px;
+    border: 1px solid #000000
+}
+
+.wrap .adidas-performance,
+.wrap .adidas-sparks,
+.wrap .adidas-zone-of-precision,
+.wrap .adidas-joy-and-light {
+    background: #fff;
+    color: #000000;
+    margin-bottom: 5px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -moz-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between
+}
+
+@media (max-width: 920px) {
+
+    .wrap .adidas-performance,
+    .wrap .adidas-sparks,
+    .wrap .adidas-zone-of-precision,
+    .wrap .adidas-joy-and-light {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 68px 10px;
+        -webkit-box-pack: justify;
+        -moz-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between
+    }
+}
+
+@media (max-width: 820px) {
+
+    .wrap .adidas-performance,
+    .wrap .adidas-sparks,
+    .wrap .adidas-zone-of-precision,
+    .wrap .adidas-joy-and-light {
+        padding-top: 55px;
+        padding: 0 10px;
+        -webkit-box-align: start;
+        -moz-box-align: start;
+        -ms-flex-align: start;
+        align-items: flex-start
+    }
+}
+
+@media (max-width: 450px) {
+
+    .wrap .adidas-performance,
+    .wrap .adidas-sparks,
+    .wrap .adidas-zone-of-precision,
+    .wrap .adidas-joy-and-light {
+        padding: 40px 10px;
+        padding-bottom: 55px;
+        margin-bottom: 55px
+    }
+}
+
+@media (max-width: 1280px) {
+
+    .wrap .adidas-performance .box-banner,
+    .wrap .adidas-sparks .box-banner,
+    .wrap .adidas-zone-of-precision .box-banner,
+    .wrap .adidas-joy-and-light .box-banner {
+        max-width: 630px;
+        width: 100%;
+        height: auto
+    }
+}
+
+.wrap .adidas-performance .box-banner a img,
+.wrap .adidas-sparks .box-banner a img,
+.wrap .adidas-zone-of-precision .box-banner a img,
+.wrap .adidas-joy-and-light .box-banner a img {
+    width: 100%;
+    height: 710px;
+}
+
+@media (max-width: 540px) {
+
+    .wrap .adidas-performance .box-banner,
+    .wrap .adidas-sparks .box-banner,
+    .wrap .adidas-zone-of-precision .box-banner,
+    .wrap .adidas-joy-and-light .box-banner {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        margin-bottom: 35px
+    }
+}
+
+.wrap .adidas-performance .adidas-box-text,
+.wrap .adidas-sparks .adidas-box-text,
+.wrap .adidas-zone-of-precision .adidas-box-text,
+.wrap .adidas-joy-and-light .adidas-box-text {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    max-width: 375px;
+    margin: 0 auto;
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 820px) {
+
+    .wrap .adidas-performance .adidas-box-text,
+    .wrap .adidas-sparks .adidas-box-text,
+    .wrap .adidas-zone-of-precision .adidas-box-text,
+    .wrap .adidas-joy-and-light .adidas-box-text {
+        margin: 20px 30px;
+        -webkit-box-pack: justify;
+        -moz-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between
+    }
+}
+
+@media (max-width: 450px) {
+
+    .wrap .adidas-performance .adidas-box-text,
+    .wrap .adidas-sparks .adidas-box-text,
+    .wrap .adidas-zone-of-precision .adidas-box-text,
+    .wrap .adidas-joy-and-light .adidas-box-text {
+        margin: 20px 2px
+    }
+}
+
+.wrap .adidas-performance .adidas-box-text span,
+.wrap .adidas-sparks .adidas-box-text span,
+.wrap .adidas-zone-of-precision .adidas-box-text span,
+.wrap .adidas-joy-and-light .adidas-box-text span {
+    font-family: "Noto Sans";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #000000
+}
+
+.wrap .adidas-performance .adidas-box-text h2,
+.wrap .adidas-sparks .adidas-box-text h2,
+.wrap .adidas-zone-of-precision .adidas-box-text h2,
+.wrap .adidas-joy-and-light .adidas-box-text h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px
+}
+
+@media (max-width: 540px) {
+
+    .wrap .adidas-performance .adidas-box-text h2,
+    .wrap .adidas-sparks .adidas-box-text h2,
+    .wrap .adidas-zone-of-precision .adidas-box-text h2,
+    .wrap .adidas-joy-and-light .adidas-box-text h2 {
+        font-size: 21px;
+        margin-top: 10px;
+        line-height: 20px
+    }
+}
+
+.wrap .adidas-performance .adidas-box-text p,
+.wrap .adidas-sparks .adidas-box-text p,
+.wrap .adidas-zone-of-precision .adidas-box-text p,
+.wrap .adidas-joy-and-light .adidas-box-text p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 35px;
+    margin-bottom: 35px
+}
+
+@media (max-width: 540px) {
+
+    .wrap .adidas-performance .adidas-box-text p,
+    .wrap .adidas-sparks .adidas-box-text p,
+    .wrap .adidas-zone-of-precision .adidas-box-text p,
+    .wrap .adidas-joy-and-light .adidas-box-text p {
+        margin-top: 20px
+    }
+}
+
+.wrap .adidas-most-opular-pieces {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-top: 55px
+}
+
+.wrap .adidas-most-opular-pieces h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 120%;
+    text-align: center;
+    color: #000000;
+    margin-bottom: 30px
+}
+
+.wrap .adidas-most-opular-pieces .prateleira {
+    max-width: 50.74671vw !important;
+    background: transparent !important
+}
+
+@media (max-width: 820px) {
+    .wrap .adidas-most-opular-pieces .prateleira {
+        max-width: unset !important
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-most-opular-pieces .prateleira .slick-initialized .slick-list .slick-track {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: flex
+    }
+}
+
+.wrap .adidas-most-opular-pieces .prateleira .slick-initialized .slick-list .slick-track li {
+    max-width: 234px !important;
+    width: 100% !important;
+    height: auto;
+    margin: 25px 5px;
+    padding: 20px 0px;
+    background: #fff
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-most-opular-pieces .prateleira .slick-initialized .slick-list .slick-track li {
+        max-width: 190px !important
+    }
+}
+
+.wrap .adidas-most-opular-pieces .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .productImage img {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto
+}
+
+.wrap .adidas-most-opular-pieces .prateleira .slick-initialized .slick-dots {
+    display: none !important
+}
+
+.wrap .adidas-most-opular-pieces .prateleira .slick-initialized .slick-next {
+    font-size: 0;
+    position: absolute;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAASCAYAAABit09LAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABOSURBVHgB5czBDQAQDIVhNYERjGAjq9hMTGAEI7BBvQNH2jNNvvTy5xmjPWZ2kMHfOktEA7+AGO/lBO2L2AptA7cc1yJ0CO9FK6xipL0JLcaU9ZGJV6YAAAAASUVORK5CYII=");
+    top: 50%;
+    right: 0px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 1;
+    display: inline-block;
+    background-color: black;
+    padding: 5px 10px
+}
+
+.wrap .adidas-most-opular-pieces .prateleira .slick-initialized .slick-prev {
+    display: none !important
+}
+
+.wrap .adidas-shop-by-category {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    padding: 40px
+}
+
+.wrap .adidas-shop-by-category h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 120%;
+    text-align: center;
+    color: #000000;
+    margin-bottom: 24px
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-shop-by-category h2 {
+        font-size: 21px
+    }
+}
+
+.wrap .adidas-shop-by-category .img-title-shop-by-category {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center
+}
+
+.wrap .adidas-shop-by-category .img-title-shop-by-category .slick-list .slick-track {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin: 0 3px
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-shop-by-category .img-title-shop-by-category .slick-list .slick-track {
+        display: block;
+        text-align: center
+    }
+}
+
+.wrap .adidas-shop-by-category .img-title-shop-by-category .slick-list .slick-track .slick-slide {
+    text-align: center
+}
+
+@media (max-width: 820px) {
+    .wrap .adidas-shop-by-category .img-title-shop-by-category .slick-list .slick-track .slick-slide {
+        margin: 0 5px
+    }
+}
+
+.wrap .adidas-shop-by-category .img-title-shop-by-category .slick-list .slick-track .slick-slide img {
+    width: 100%;
+    max-width: 285px;
+    height: auto
+}
+
+.wrap .adidas-shop-by-category .img-title-shop-by-category .slick-list .slick-track .slick-slide span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 140%;
+    color: #000000;
+    margin-top: 10px
+}
+
+.wrap .adidas-shop-by-category .img-title-shop-by-category .slick-dots {
+    display: none !important
+}
+
+.wrap .adidas-world-of-swarovski {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    background: #F0EEE4;
+    padding: 50px;
+}
+
+@media (max-width: 820px) {
+    .wrap .adidas-world-of-swarovski {
+        padding: 0 10px;
+        padding-bottom: 55px
+    }
+}
+
+.wrap .adidas-world-of-swarovski h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 40px;
+    text-align: center;
+    text-align: left;
+    line-height: 120%;
+    color: #000000;
+    margin-top: 95px
+}
+
+@media (max-width: 820px) {
+    .wrap .adidas-world-of-swarovski h2 {
+        font-size: 27px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-world-of-swarovski h2 {
+        font-size: 27px;
+        margin-top: 35px;
+        text-align: left
+    }
+}
+
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-top: 55px;
+    -webkit-box-align: start;
+    -moz-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column
+    }
+}
+
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01,
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02,
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    max-width: 443px;
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 540px) {
+
+    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01,
+    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02,
+    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 {
+        margin-bottom: 55px
+    }
+}
+
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 p,
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 p,
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 34px;
+    color: #000000
+}
+
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 a,
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 a,
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 a {
+    color: #000000;
+    background: transparent;
+    text-decoration: none;
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    max-width: 200px;
+    padding: 10px 0px;
+    margin-top: 10px;
+    text-align: center;
+    border: 1px solid #000000
+}
+
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links-02 {
+    margin: 0 55px
+}
+
+@media (max-width: 820px) {
+    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links-02 {
+        margin: 0 25px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links-02 {
+        margin: 0 0px
+    }
+}
+
+.wrap .adidas-club-receive {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    background: #E3B1BA;
+}
+
+.wrap .adidas-club-receive .text-link-sign-up {
+    width: 100%;
+    height: auto;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    padding: 54px;
+    text-align: center;
+}
+
+@media (max-width: 820px) {
+    .wrap .adidas-club-receive {
+        margin: 30px 10px
+    }
+}
+
+.wrap .adidas-club-receive .box-banner {
+    max-width: 488px;
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-club-receive .box-banner {
+        display: none
+    }
+}
+
+.wrap .adidas-club-receive .box-banner a img {
+    width: 100%;
+    height: 25em;
+}
+
+.wrap .adidas-club-receive .text-image-club-receive {
+    max-width: 504px;
+    width: 100%;
+    height: 235px;
+    margin-left: 48px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -ms-flex-pack: distribute;
+    justify-content: space-around
+}
+
+@media (max-width: 540px) {
+    .wrap .adidas-club-receive .text-image-club-receive {
+        margin-left: 0px;
+        padding: 0 10px;
+        -webkit-box-align: center;
+        -moz-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 35px
+    }
+}
+
+.wrap .adidas-club-receive .text-image-club-receive h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 120%;
+    color: #000000
+}
+
+.wrap .adidas-club-receive .text-image-club-receive p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    color: #000000
+}
+
+.wrap .adidas-club-receive .text-image-club-receive a {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.025em;
+    color: #000000
+}
+
+.footer.footer {
+    background-color: #fff !important;
+}
+
+.footer-newsletter {
+    width: inherit !important;
+    background-color: #fff;
+}
+
+#footer-news-email {
+    max-width: 29.96193vw !important;
+}
+
+#footer-news-submit {
+    width: 315px !important;
+}
+
+@media (max-width: 1450px) {
+    #footer-news-email {
+        font-size: 16px;
+        height: 54px;
+        width: 410px !important;
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .sy-header__nav--menu ul .menu-item__first-level a {
+        line-height: 1.31772vw;
+        text-transform: capitalize !important;
+    }
+}
+
+.sy-header__nav--menu ul .menu-item__first-level a {
+    line-height: 1.31772vw;
+    text-transform: capitalize !important;
+}
+
+@media (max-width: 900px) {
+    #footer-news-submit {
+        width: 70px !important;
+    }
+
+    #footer-news-email {
+        max-width: 75.96193vw !important;
+        height: 44px !important;
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
+    .footer-infos>div a {
+        margin-left: 3.66032vw;
+        display: inline-flex !important;
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px){
+    .sy-header__nav--menu ul .menu-item__second-level a {
+        line-height: 1.0981vw;
+        text-transform: capitalize !important;
+    }
+}
+
+/*# sourceMappingURL=new-swarovski-lp-s-adidas.map.css */
