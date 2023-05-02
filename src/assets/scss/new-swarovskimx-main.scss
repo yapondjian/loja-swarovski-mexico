@@ -1494,6 +1494,13 @@ section.four-banners-md {
                     align-items: center;
                     margin: 50px 0 !important;
                 }
+                &>div{
+                    display: flex;
+                    gap: 20px;
+                    @media(max-width:600px){
+                        flex-direction: column;
+                    }
+                }
                 h2{
                     font-family: 'ITC Novarese for Swarovski';
                     font-style: normal;
