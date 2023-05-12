@@ -225,7 +225,6 @@
 }
 
 @media (max-width: 1280px) {
-
     .wrap .adidas-performance .box-banner,
     .wrap .adidas-sparks .box-banner,
     .wrap .adidas-zone-of-precision .box-banner,
@@ -233,6 +232,14 @@
         max-width: 630px;
         width: 100%;
         height: auto
+    }
+}
+@media(max-width:1080px){
+    .wrap .adidas-performance .box-banner,
+    .wrap .adidas-sparks .box-banner,
+    .wrap .adidas-zone-of-precision .box-banner,
+    .wrap .adidas-joy-and-light .box-banner {
+        max-width: 100% !important;
     }
 }
 
@@ -447,7 +454,7 @@
 
 .wrap .adidas-most-opular-pieces .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .productImage img {
     max-width: 200px;
-    width: 100%;
+    width: 100% !important;
     height: auto;
     margin: 0 auto
 }
@@ -618,9 +625,7 @@
     -moz-box-align: start;
     -ms-flex-align: start;
     align-items: flex-start;
-    @media(min-width:1081px){
-        gap: 55px;
-    }
+    gap: 55px;
 }
 
 @media (max-width: 1080px) {
@@ -659,14 +664,6 @@
 }
 }
 
-@media (max-width: 1080px) {
-    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01,
-    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02,
-    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 {
-        margin-bottom: 55px
-    }
-}
-
 .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 p,
 .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 p,
 .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 p {
@@ -681,6 +678,9 @@
     min-height: 103px;
     @media(max-width:1470px){
         min-height: 140px;
+    }
+    @media(max-width:1080px){
+        min-height: unset !important;
     }
 }
 
@@ -699,13 +699,6 @@
     margin-top: 10px;
     text-align: center;
     border: 1px solid #000000
-}
-
-.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links-02 {
-    margin: 0 55px;
-    @media(max-width:1080px){
-        margin: 0 !important;
-    }
 }
 
 .wrap .adidas-club-receive {

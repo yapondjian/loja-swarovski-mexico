@@ -1,0 +1,1246 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+
+.wrap {
+    background: #F0EEE4
+}
+
+.wrap .highsnobiety-banners-text-top {
+    position: relative;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-banners-text-top {
+        padding-bottom: 0px
+    }
+}
+
+.wrap .highsnobiety-banners-text-top .box-banner {
+    width: 100%;
+    height: auto
+}
+
+.wrap .highsnobiety-banners-text-top .box-banner:first-child {
+    display: none
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-banners-text-top .box-banner:first-child {
+        display: block
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-banners-text-top .box-banner:last-child {
+        display: none !important
+    }
+}
+
+.wrap .highsnobiety-banners-text-top .highsnobiety-top-text {
+    position: absolute;
+    text-align: center;
+    color: #000000;
+    top: 420px;
+    right: 290px
+}
+
+@media (max-width: 1280px) {
+    .wrap .highsnobiety-banners-text-top .highsnobiety-top-text {
+        top: 335px;
+        right: 65px
+    }
+}
+
+@media (max-width: 1024px) {
+    .wrap .highsnobiety-banners-text-top .highsnobiety-top-text {
+        top: 5px
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .highsnobiety-banners-text-top .highsnobiety-top-text {
+        top: 90px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-banners-text-top .highsnobiety-top-text {
+        top: 520px;
+        right: 0px;
+        margin: 0px 15px
+    }
+}
+
+.wrap .highsnobiety-banners-text-top .highsnobiety-top-text h1 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    color: #000000;
+    font-weight: 500;
+    font-size: 61px;
+    line-height: 100%;
+    text-align: center;
+    letter-spacing: 0.025em
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-banners-text-top .highsnobiety-top-text h1 {
+        font-size: 36px
+    }
+}
+
+.wrap .highsnobiety-banners-text-top .highsnobiety-top-text p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 140%;
+    letter-spacing: 0.025em;
+    color: #000000
+}
+
+.wrap .highsnobiety-text-all-eyes-ton-you {
+    background: #F0EEE4;
+    color: #000000;
+    text-align: center;
+    margin-top: 55px;
+    margin-bottom: 70px
+}
+
+@media (max-width: 820px) {
+    .wrap .highsnobiety-text-all-eyes-ton-you {
+        margin: 0;
+        padding: 55px 10px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-text-all-eyes-ton-you {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        margin: 0;
+        padding: 55px 0
+    }
+}
+
+.wrap .highsnobiety-text-all-eyes-ton-you h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 120%;
+    text-align: center;
+    color: #000000;
+    margin-bottom: 25px
+}
+
+.wrap .highsnobiety-text-all-eyes-ton-you p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    text-align: left;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    max-width: 1245px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    padding: 0 10px;
+    margin-bottom: 40px;
+    text-align: center
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-text-all-eyes-ton-you p {
+        text-align: center
+    }
+}
+
+.wrap .highsnobiety-text-all-eyes-ton-you a {
+    color: #000000;
+    background: transparent;
+    text-decoration: none;
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    max-width: 300px;
+    padding: 12px 65px;
+    margin-top: 10px;
+    border: 1px solid #000000
+}
+
+.wrap .highsnobiety-text-all-eyes-ton-you h3 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 120%;
+    text-align: center;
+    color: #000000;
+    margin: 119px 0 55px;
+}
+
+.wrap .highsnobiety-text-all-eyes-ton-you span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    text-align: center;
+    letter-spacing: 0.025em;
+    color: #000000
+}
+
+.wrap .highsnobiety-rewrite-the-stars,
+.wrap .highsnobiety-look-of-dreams,
+.wrap .highsnobiety-future-vision,
+.wrap .highsnobiety-fresh-perspectivest {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    padding: 54px 0px;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    background-color: #fff
+}
+.wrap .highsnobiety-rewrite-the-stars .content_prateleira,
+.wrap .highsnobiety-look-of-dreams .content_prateleira,
+.wrap .highsnobiety-future-vision .content_prateleira,
+.wrap .highsnobiety-fresh-perspectivest .content_prateleira{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1366px;
+    @media(max-width:1080px){
+        flex-direction: column;
+    }
+    @media(max-width:1080px){
+        flex-direction: column;
+        .button__collection_mobile{
+            display: flex !important;
+            order: 2;
+            color: #fff;
+            background: #000000;
+            text-decoration: none;
+            font-family: 'Noto Sans';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 16px;
+            width: 100%;
+            min-height: 40px;
+            max-width: 230px;
+            margin-top: 21px;
+            border: 1px solid #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+    @media(max-width:540px){
+        .button__collection_mobile{
+            max-width: 100% !important;
+        }
+    }
+}
+
+@media (max-width: 1080px) {
+
+    .wrap .highsnobiety-rewrite-the-stars,
+    .wrap .highsnobiety-look-of-dreams,
+    .wrap .highsnobiety-future-vision,
+    .wrap .highsnobiety-fresh-perspectivest {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 15px 10px
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .image-text-rewrite-the-stars,
+.wrap .highsnobiety-rewrite-the-stars .image-text-look-of-dreams,
+.wrap .highsnobiety-rewrite-the-stars .image-text-future-vision,
+.wrap .highsnobiety-rewrite-the-stars .image-text-fresh-perspectivest,
+.wrap .highsnobiety-look-of-dreams .image-text-rewrite-the-stars,
+.wrap .highsnobiety-look-of-dreams .image-text-look-of-dreams,
+.wrap .highsnobiety-look-of-dreams .image-text-future-vision,
+.wrap .highsnobiety-look-of-dreams .image-text-fresh-perspectivest,
+.wrap .highsnobiety-future-vision .image-text-rewrite-the-stars,
+.wrap .highsnobiety-future-vision .image-text-look-of-dreams,
+.wrap .highsnobiety-future-vision .image-text-future-vision,
+.wrap .highsnobiety-future-vision .image-text-fresh-perspectivest,
+.wrap .highsnobiety-fresh-perspectivest .image-text-rewrite-the-stars,
+.wrap .highsnobiety-fresh-perspectivest .image-text-look-of-dreams,
+.wrap .highsnobiety-fresh-perspectivest .image-text-future-vision,
+.wrap .highsnobiety-fresh-perspectivest .image-text-fresh-perspectivest {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    color: #000000;
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    margin-right: 6px !important;
+    @media(max-width:1080px){
+        max-width: 100% !important;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .wrap .highsnobiety-rewrite-the-stars .image-text-rewrite-the-stars,
+    .wrap .highsnobiety-rewrite-the-stars .image-text-look-of-dreams,
+    .wrap .highsnobiety-rewrite-the-stars .image-text-future-vision,
+    .wrap .highsnobiety-rewrite-the-stars .image-text-fresh-perspectivest,
+    .wrap .highsnobiety-look-of-dreams .image-text-rewrite-the-stars,
+    .wrap .highsnobiety-look-of-dreams .image-text-look-of-dreams,
+    .wrap .highsnobiety-look-of-dreams .image-text-future-vision,
+    .wrap .highsnobiety-look-of-dreams .image-text-fresh-perspectivest,
+    .wrap .highsnobiety-future-vision .image-text-rewrite-the-stars,
+    .wrap .highsnobiety-future-vision .image-text-look-of-dreams,
+    .wrap .highsnobiety-future-vision .image-text-future-vision,
+    .wrap .highsnobiety-future-vision .image-text-fresh-perspectivest,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-rewrite-the-stars,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-look-of-dreams,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-future-vision,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-fresh-perspectivest {
+        margin-right: 0px
+    }
+}
+
+@media (max-width: 1280px) {
+
+    .wrap .highsnobiety-rewrite-the-stars .image-text-rewrite-the-stars,
+    .wrap .highsnobiety-rewrite-the-stars .image-text-look-of-dreams,
+    .wrap .highsnobiety-rewrite-the-stars .image-text-future-vision,
+    .wrap .highsnobiety-rewrite-the-stars .image-text-fresh-perspectivest,
+    .wrap .highsnobiety-look-of-dreams .image-text-rewrite-the-stars,
+    .wrap .highsnobiety-look-of-dreams .image-text-look-of-dreams,
+    .wrap .highsnobiety-look-of-dreams .image-text-future-vision,
+    .wrap .highsnobiety-look-of-dreams .image-text-fresh-perspectivest,
+    .wrap .highsnobiety-future-vision .image-text-rewrite-the-stars,
+    .wrap .highsnobiety-future-vision .image-text-look-of-dreams,
+    .wrap .highsnobiety-future-vision .image-text-future-vision,
+    .wrap .highsnobiety-future-vision .image-text-fresh-perspectivest,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-rewrite-the-stars,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-look-of-dreams,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-future-vision,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-fresh-perspectivest {
+        margin-right: 100px
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .image-text-rewrite-the-stars img,
+.wrap .highsnobiety-rewrite-the-stars .image-text-look-of-dreams img,
+.wrap .highsnobiety-rewrite-the-stars .image-text-future-vision img,
+.wrap .highsnobiety-rewrite-the-stars .image-text-fresh-perspectivest img,
+.wrap .highsnobiety-look-of-dreams .image-text-rewrite-the-stars img,
+.wrap .highsnobiety-look-of-dreams .image-text-look-of-dreams img,
+.wrap .highsnobiety-look-of-dreams .image-text-future-vision img,
+.wrap .highsnobiety-look-of-dreams .image-text-fresh-perspectivest img,
+.wrap .highsnobiety-future-vision .image-text-rewrite-the-stars img,
+.wrap .highsnobiety-future-vision .image-text-look-of-dreams img,
+.wrap .highsnobiety-future-vision .image-text-future-vision img,
+.wrap .highsnobiety-future-vision .image-text-fresh-perspectivest img,
+.wrap .highsnobiety-fresh-perspectivest .image-text-rewrite-the-stars img,
+.wrap .highsnobiety-fresh-perspectivest .image-text-look-of-dreams img,
+.wrap .highsnobiety-fresh-perspectivest .image-text-future-vision img,
+.wrap .highsnobiety-fresh-perspectivest .image-text-fresh-perspectivest img {
+    margin-bottom: 34px
+}
+
+.wrap .highsnobiety-rewrite-the-stars .image-text-rewrite-the-stars span,
+.wrap .highsnobiety-rewrite-the-stars .image-text-look-of-dreams span,
+.wrap .highsnobiety-rewrite-the-stars .image-text-future-vision span,
+.wrap .highsnobiety-rewrite-the-stars .image-text-fresh-perspectivest span,
+.wrap .highsnobiety-look-of-dreams .image-text-rewrite-the-stars span,
+.wrap .highsnobiety-look-of-dreams .image-text-look-of-dreams span,
+.wrap .highsnobiety-look-of-dreams .image-text-future-vision span,
+.wrap .highsnobiety-look-of-dreams .image-text-fresh-perspectivest span,
+.wrap .highsnobiety-future-vision .image-text-rewrite-the-stars span,
+.wrap .highsnobiety-future-vision .image-text-look-of-dreams span,
+.wrap .highsnobiety-future-vision .image-text-future-vision span,
+.wrap .highsnobiety-future-vision .image-text-fresh-perspectivest span,
+.wrap .highsnobiety-fresh-perspectivest .image-text-rewrite-the-stars span,
+.wrap .highsnobiety-fresh-perspectivest .image-text-look-of-dreams span,
+.wrap .highsnobiety-fresh-perspectivest .image-text-future-vision span,
+.wrap .highsnobiety-fresh-perspectivest .image-text-fresh-perspectivest span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.05em;
+    text-transform: uppercase
+}
+
+.wrap .highsnobiety-rewrite-the-stars .image-text-rewrite-the-stars h2,
+.wrap .highsnobiety-rewrite-the-stars .image-text-look-of-dreams h2,
+.wrap .highsnobiety-rewrite-the-stars .image-text-future-vision h2,
+.wrap .highsnobiety-rewrite-the-stars .image-text-fresh-perspectivest h2,
+.wrap .highsnobiety-look-of-dreams .image-text-rewrite-the-stars h2,
+.wrap .highsnobiety-look-of-dreams .image-text-look-of-dreams h2,
+.wrap .highsnobiety-look-of-dreams .image-text-future-vision h2,
+.wrap .highsnobiety-look-of-dreams .image-text-fresh-perspectivest h2,
+.wrap .highsnobiety-future-vision .image-text-rewrite-the-stars h2,
+.wrap .highsnobiety-future-vision .image-text-look-of-dreams h2,
+.wrap .highsnobiety-future-vision .image-text-future-vision h2,
+.wrap .highsnobiety-future-vision .image-text-fresh-perspectivest h2,
+.wrap .highsnobiety-fresh-perspectivest .image-text-rewrite-the-stars h2,
+.wrap .highsnobiety-fresh-perspectivest .image-text-look-of-dreams h2,
+.wrap .highsnobiety-fresh-perspectivest .image-text-future-vision h2,
+.wrap .highsnobiety-fresh-perspectivest .image-text-fresh-perspectivest h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 120%
+}
+
+@media (max-width: 450px) {
+
+    .wrap .highsnobiety-rewrite-the-stars .image-text-rewrite-the-stars h2,
+    .wrap .highsnobiety-rewrite-the-stars .image-text-look-of-dreams h2,
+    .wrap .highsnobiety-rewrite-the-stars .image-text-future-vision h2,
+    .wrap .highsnobiety-rewrite-the-stars .image-text-fresh-perspectivest h2,
+    .wrap .highsnobiety-look-of-dreams .image-text-rewrite-the-stars h2,
+    .wrap .highsnobiety-look-of-dreams .image-text-look-of-dreams h2,
+    .wrap .highsnobiety-look-of-dreams .image-text-future-vision h2,
+    .wrap .highsnobiety-look-of-dreams .image-text-fresh-perspectivest h2,
+    .wrap .highsnobiety-future-vision .image-text-rewrite-the-stars h2,
+    .wrap .highsnobiety-future-vision .image-text-look-of-dreams h2,
+    .wrap .highsnobiety-future-vision .image-text-future-vision h2,
+    .wrap .highsnobiety-future-vision .image-text-fresh-perspectivest h2,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-rewrite-the-stars h2,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-look-of-dreams h2,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-future-vision h2,
+    .wrap .highsnobiety-fresh-perspectivest .image-text-fresh-perspectivest h2 {
+        font-size: 21px
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .image-text-rewrite-the-stars p,
+.wrap .highsnobiety-rewrite-the-stars .image-text-look-of-dreams p,
+.wrap .highsnobiety-rewrite-the-stars .image-text-future-vision p,
+.wrap .highsnobiety-rewrite-the-stars .image-text-fresh-perspectivest p,
+.wrap .highsnobiety-look-of-dreams .image-text-rewrite-the-stars p,
+.wrap .highsnobiety-look-of-dreams .image-text-look-of-dreams p,
+.wrap .highsnobiety-look-of-dreams .image-text-future-vision p,
+.wrap .highsnobiety-look-of-dreams .image-text-fresh-perspectivest p,
+.wrap .highsnobiety-future-vision .image-text-rewrite-the-stars p,
+.wrap .highsnobiety-future-vision .image-text-look-of-dreams p,
+.wrap .highsnobiety-future-vision .image-text-future-vision p,
+.wrap .highsnobiety-future-vision .image-text-fresh-perspectivest p,
+.wrap .highsnobiety-fresh-perspectivest .image-text-rewrite-the-stars p,
+.wrap .highsnobiety-fresh-perspectivest .image-text-look-of-dreams p,
+.wrap .highsnobiety-fresh-perspectivest .image-text-future-vision p,
+.wrap .highsnobiety-fresh-perspectivest .image-text-fresh-perspectivest p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin: 21px 0 34px;
+}
+
+.wrap .highsnobiety-rewrite-the-stars .image-text-rewrite-the-stars a,
+.wrap .highsnobiety-rewrite-the-stars .image-text-look-of-dreams a,
+.wrap .highsnobiety-rewrite-the-stars .image-text-future-vision a,
+.wrap .highsnobiety-rewrite-the-stars .image-text-fresh-perspectivest a,
+.wrap .highsnobiety-look-of-dreams .image-text-rewrite-the-stars a,
+.wrap .highsnobiety-look-of-dreams .image-text-look-of-dreams a,
+.wrap .highsnobiety-look-of-dreams .image-text-future-vision a,
+.wrap .highsnobiety-look-of-dreams .image-text-fresh-perspectivest a,
+.wrap .highsnobiety-future-vision .image-text-rewrite-the-stars a,
+.wrap .highsnobiety-future-vision .image-text-look-of-dreams a,
+.wrap .highsnobiety-future-vision .image-text-future-vision a,
+.wrap .highsnobiety-future-vision .image-text-fresh-perspectivest a,
+.wrap .highsnobiety-fresh-perspectivest .image-text-rewrite-the-stars a,
+.wrap .highsnobiety-fresh-perspectivest .image-text-look-of-dreams a,
+.wrap .highsnobiety-fresh-perspectivest .image-text-future-vision a,
+.wrap .highsnobiety-fresh-perspectivest .image-text-fresh-perspectivest a {
+    color: #fff;
+    background: #000000;
+    text-decoration: none;
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    width: 100%;
+    min-height: 40px;
+    max-width: 230px;
+    margin-top: 10px;
+    border: 1px solid #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @media(max-width:1080px){
+        display: none !important;
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .highsnobiety-future-visio,
+.wrap .highsnobiety-look-of-dreams .highsnobiety-future-visio,
+.wrap .highsnobiety-future-vision .highsnobiety-future-visio,
+.wrap .highsnobiety-fresh-perspectivest .highsnobiety-future-visio {
+    margin-left: 180px;
+    margin-right: 0px
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira,
+.wrap .highsnobiety-look-of-dreams .prateleira,
+.wrap .highsnobiety-future-vision .prateleira,
+.wrap .highsnobiety-fresh-perspectivest .prateleira {
+    max-width: 380px;
+    background: transparent !important;
+    @media(max-width:1080px){
+        order: 1 !important;
+    }
+}
+
+@media (max-width: 820px) {
+
+    .wrap .highsnobiety-rewrite-the-stars .prateleira,
+    .wrap .highsnobiety-look-of-dreams .prateleira,
+    .wrap .highsnobiety-future-vision .prateleira,
+    .wrap .highsnobiety-fresh-perspectivest .prateleira {
+        max-width: unset !important
+    }
+}
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized{
+    margin-top: 20px !important;
+}
+@media (max-width: 450px) {
+    .wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized,
+    .wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized,
+    .wrap .highsnobiety-future-vision .prateleira .slick-initialized,
+    .wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized {
+        margin-top: 25px !important;
+        margin-left: 0px
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-list,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-list,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-list,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-list {
+    max-height: 1050px;
+    height: 100%
+}
+
+@media (max-width: 540px) {
+
+    .wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-list,
+    .wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-list,
+    .wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-list,
+    .wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-list {
+        max-height: none !important
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-list .slick-track,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-list .slick-track,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-list .slick-track,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-list .slick-track {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+}
+
+@media (max-width: 1080px) {
+
+    .wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-list .slick-track,
+    .wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-list .slick-track,
+    .wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-list .slick-track,
+    .wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-list .slick-track {
+        flex-direction: row !important;
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-list .slick-track li,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-list .slick-track li,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-list .slick-track li,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-list .slick-track li {
+    height: auto;
+    margin: 10px 9px;
+    padding: 20px 0px;
+    background: #fff
+}
+
+@media (max-width: 540px) {
+
+    .wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-list .slick-track li,
+    .wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-list .slick-track li,
+    .wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-list .slick-track li,
+    .wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-list .slick-track li {
+        margin: 10px 0px
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .productImage img,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .productImage img,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .productImage img,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .productImage img {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .data .lead,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .data .lead,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .data .lead,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .data .lead {
+    background-color: #fff !important
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .data .shortcut__open,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .data .shortcut__open,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .data .shortcut__open,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .data .shortcut__open {
+    display: none !important
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-dots,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-dots,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-dots,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-dots {
+    display: none !important
+}
+
+@media (max-width: 1080px) {
+
+    .wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-dots,
+    .wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-dots,
+    .wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-dots,
+    .wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-dots {
+        display: block !important;
+        display: -webkit-box !important;
+        display: -moz-box !important;
+        display: -ms-flexbox !important;
+        display: flex !important;
+        -webkit-box-pack: center;
+        -moz-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        top: unset !important;
+        bottom: 0px;
+        height: fit-content;
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-next,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-next,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-next,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-next {
+    font-size: 0;
+    position: absolute;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAXCAYAAACS5bYWAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACnSURBVHgB1c7bCUJBDEXRbQeWYGlakSV4OhM7cUQPgo/7nMzkbkgg+VoAe7bRYVfWmSf4RN4uZW4+9Hpk7OHS51PkA/+EOpEHPAh1oj94EtSJfuBZUCfagxdBnWgHXgV1Ih5cBepEHLgq1In64BCoE/XAoVAn1oObQJ1YDm4KdWI+uAvUiengrlAnxsEpoE78B6eCOvENTgl14g1ODXUqc2UDUHckoDso6jSLQNxTgAAAAABJRU5ErkJggg==");
+    right: 200px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 1;
+    display: inline-block;
+    padding: 5px 10px
+}
+
+@media (max-width: 1080px) {
+    .wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-next,
+    .wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-next,
+    .wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-next,
+    .wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-next {
+        display: none !important
+    }
+}
+
+.wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-prev,
+.wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-prev,
+.wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-prev,
+.wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-prev {
+    font-size: 0;
+    position: absolute;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAXCAYAAACS5bYWAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACySURBVHgB1dfLDcIwEEXRCxVQAnRGKXTC64wSaAFbytugKMpnbE+uNBrLq7MdaNOTk/Qu85l2aFdiq8BLmce0w8FRVZj+/kRC8BzUiUTgJagTCcBroE4MBG+BOjEAvAfqREfwEagTHcARUCcagiOhTjQAt4A6EQhuCXUiANwD6sQBcE+oEzvAI6BObACPhDqxApwB6sQCOBPUiRlwRqgTE7ieHq8yd3IfeSrzrY875+j2A24zM302YoOQAAAAAElFTkSuQmCC");
+    right: 200px;
+    width: 40px;
+    height: 40px !important;
+    border: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 1;
+    display: inline-block;
+    padding: 5px 10px;
+    height: fit-content;
+}
+
+@media (max-width: 1080px) {
+    .wrap .highsnobiety-rewrite-the-stars .prateleira .slick-initialized .slick-prev,
+    .wrap .highsnobiety-look-of-dreams .prateleira .slick-initialized .slick-prev,
+    .wrap .highsnobiety-future-vision .prateleira .slick-initialized .slick-prev,
+    .wrap .highsnobiety-fresh-perspectivest .prateleira .slick-initialized .slick-prev {
+        display: none !important
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-rewrite-the-stars {
+        padding: 55px 10px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-look-of-dreams {
+        -webkit-box-orient: vertical !important;
+        -webkit-box-direction: reverse !important;
+        -moz-box-orient: vertical !important;
+        -moz-box-direction: reverse !important;
+        -ms-flex-direction: column-reverse !important;
+        flex-direction: column-reverse !important
+    }
+}
+
+.wrap .highsnobiety-shop-sunglasses {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-top: 55px
+}
+
+.wrap .highsnobiety-shop-sunglasses h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 120%;
+    text-align: center;
+    color: #000000;
+    margin-bottom: 30px
+}
+
+.wrap .highsnobiety-shop-sunglasses .prateleira {
+    max-width: 1440px !important;
+    background: transparent !important;
+    padding: 0 20px;
+}
+@media (max-width: 820px) {
+    .wrap .highsnobiety-shop-sunglasses .prateleira {
+        max-width: unset !important
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-shop-sunglasses .prateleira .slick-initialized .slick-list .slick-track {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: flex
+    }
+}
+
+.wrap .highsnobiety-shop-sunglasses .prateleira .slick-initialized .slick-list .slick-track li {
+    height: auto;
+    margin: 25px 5px;
+    padding: 20px 0px;
+    background: #fff
+}
+
+.wrap .highsnobiety-shop-sunglasses .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .productImage img {
+    width: 100%;
+    height: auto;
+    margin: 0 auto
+}
+
+.wrap .highsnobiety-shop-sunglasses .prateleira .slick-initialized .slick-dots {
+    display: none !important
+}
+
+.wrap .highsnobiety-shop-sunglasses .prateleira .slick-initialized .slick-next {
+    font-size: 0;
+    position: absolute;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAASCAYAAABit09LAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABOSURBVHgB5czBDQAQDIVhNYERjGAjq9hMTGAEI7BBvQNH2jNNvvTy5xmjPWZ2kMHfOktEA7+AGO/lBO2L2AptA7cc1yJ0CO9FK6xipL0JLcaU9ZGJV6YAAAAASUVORK5CYII=");
+    top: 50%;
+    right: -20px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 1;
+    display: inline-block;
+    background-color: black;
+    padding: 5px 10px
+}
+
+.wrap .highsnobiety-shop-sunglasses .prateleira .slick-initialized .slick-prev {
+    display: none !important
+}
+
+.wrap .highsnobiety-shop-sunglasses {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    padding: 55px 0px 0;
+}
+
+.wrap .highsnobiety-shop-sunglasses h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 120%;
+    text-align: center;
+    color: #000000;
+    margin-bottom: 24px
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-shop-sunglasses h2 {
+        font-size: 21px
+    }
+}
+
+.wrap .highsnobiety-shop-sunglasses .img-title-shop-by-category {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center
+}
+
+.wrap .highsnobiety-shop-sunglasses .img-title-shop-by-category .slick-list .slick-track {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin: 0 3px
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-shop-sunglasses .img-title-shop-by-category .slick-list .slick-track {
+        display: block;
+        text-align: center
+    }
+}
+
+.wrap .highsnobiety-shop-sunglasses .img-title-shop-by-category .slick-list .slick-track .slick-slide {
+    text-align: center
+}
+
+@media (max-width: 820px) {
+    .wrap .highsnobiety-shop-sunglasses .img-title-shop-by-category .slick-list .slick-track .slick-slide {
+        margin: 0 5px
+    }
+}
+
+.wrap .highsnobiety-shop-sunglasses .img-title-shop-by-category .slick-list .slick-track .slick-slide img {
+    width: 100%;
+    max-width: 360px;
+    height: auto
+}
+
+.wrap .highsnobiety-shop-sunglasses .img-title-shop-by-category .slick-list .slick-track .slick-slide span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 140%;
+    color: #000000;
+    margin-top: 10px
+}
+
+.wrap .highsnobiety-shop-sunglasses .img-title-shop-by-category .slick-dots {
+    display: none !important
+}
+
+.wrap .highsnobiety-world-of-swarovski {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    background: #F0EEE4;
+    padding: 50px;
+}
+
+@media (max-width: 820px) {
+    .wrap .highsnobiety-world-of-swarovski {
+        padding: 0 10px;
+        padding-bottom: 55px
+    }
+}
+
+.wrap .highsnobiety-world-of-swarovski h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 21px;
+    text-align: center;
+    text-align: left;
+    line-height: 120%;
+    color: #000000;
+    margin-top: 50px;
+}
+
+@media (max-width: 820px) {
+    .wrap .highsnobiety-world-of-swarovski h2 {
+        font-size: 27px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-world-of-swarovski h2 {
+        font-size: 27px;
+        margin-top: 35px;
+        text-align: left
+    }
+}
+
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-top: 55px;
+    -webkit-box-align: start;
+    -moz-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    gap: 55px;
+}
+
+@media (max-width: 1280px) {
+    .wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links {
+        margin: 0 10px
+    }
+}
+
+@media (max-width: 1080px) {
+    .wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column
+    }
+}
+
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01,
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02,
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    max-width: 443px;
+    width: 100%;
+    height: auto;
+    @media (max-width: 1080px){
+        max-width: 100% !important;
+    }
+}
+
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 p,
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 p,
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 34px;
+    color: #000000;
+    min-height: 103px;
+    @media(max-width:1470px){
+        min-height: 140px;
+    }
+    @media(max-width:1080px){
+        min-height: unset !important;
+    }
+}
+
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 a,
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 a,
+.wrap .highsnobiety-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 a {
+    color: #000000;
+    background: transparent;
+    text-decoration: none;
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    max-width: 200px;
+    padding: 10px 0px;
+    margin-top: 10px;
+    text-align: center;
+    border: 1px solid #000000
+}
+
+.wrap .highsnobiety-club-receive {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    background: #E3B1BA;
+}
+
+.wrap .highsnobiety-club-receive .text-link-sign-up {
+    width: 100%;
+    height: auto;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    padding: 60px;
+    text-align: center;
+}
+
+@media (max-width: 820px) {
+    .wrap .highsnobiety-club-receive {
+        margin: 30px 10px
+    }
+}
+
+.wrap .highsnobiety-club-receive .box-banner {
+    max-width: 488px;
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-club-receive .box-banner {
+        display: none
+    }
+}
+
+.wrap .highsnobiety-club-receive .box-banner a img {
+    width: 100%;
+    height: auto
+}
+
+.wrap .highsnobiety-club-receive .text-image-club-receive {
+    max-width: 504px;
+    width: 100%;
+    height: 235px;
+    margin-left: 48px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -ms-flex-pack: distribute;
+    justify-content: space-around
+}
+
+@media (max-width: 540px) {
+    .wrap .highsnobiety-club-receive .text-image-club-receive {
+        margin-left: 0px;
+        padding: 0 10px;
+        -webkit-box-align: center;
+        -moz-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 35px
+    }
+}
+
+.wrap .highsnobiety-club-receive .text-image-club-receive h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 120%;
+    color: #000000
+}
+
+.wrap .highsnobiety-club-receive .text-image-club-receive p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    color: #000000
+}
+
+.wrap .highsnobiety-club-receive .text-image-club-receive a {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.025em;
+    color: #000000
+}
+
+.footer-newsletter {
+    width: inherit !important;
+    background-color: #fff !important;
+}
+
+#footer-news-email {
+    max-width: 29.96193vw !important;
+}
+
+#footer-news-submit {
+    width: 318px !important;
+}
+
+@media (max-width: 1450px) {
+    #footer-news-email {
+        font-size: 16px;
+        height: 54px;
+        width: 406px !important;
+    }
+}
+
+.sy-header__nav--menu ul .menu-item__first-level a {
+    line-height: 1.31772vw;
+    text-transform: capitalize !important;
+}
+
+@media (max-width: 900px) {
+    #footer-news-submit {
+        width: 70px !important;
+    }
+
+    #footer-news-email {
+        max-width: 75.96193vw !important;
+        height: 44px !important;
+    }
+}
+
+.footer.footer {
+    background-color: #fff !important;
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
+    .footer-infos>div a {
+        margin-left: 3.66032vw;
+        display: inline-flex !important;
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px){
+    .sy-header__nav--menu ul .menu-item__second-level a {
+        line-height: 1.0981vw;
+        text-transform: capitalize !important;
+    }
+}
+.prateleira ul li .data .lead{
+    height: 38px;
+    min-height: 38px;
+}

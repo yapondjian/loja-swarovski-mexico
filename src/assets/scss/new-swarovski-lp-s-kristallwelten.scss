@@ -656,7 +656,7 @@
     }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 1080px) {
     .wrap .kristallwelten-carrosel .prateleira .slick-initialized .slick-list .slick-track {
         display: -webkit-box;
         display: -moz-box;
@@ -672,15 +672,9 @@
     background: #fff
 }
 
-@media (max-width: 540px) {
-    .wrap .kristallwelten-carrosel .prateleira .slick-initialized .slick-list .slick-track li {
-        max-width: 190px !important
-    }
-}
-
 .wrap .kristallwelten-carrosel .prateleira .slick-initialized .slick-list .slick-track li .prod-wrapper .productImage img {
     max-width: 200px;
-    width: 100%;
+    width: 100% !important;
     height: auto;
     margin: 0 auto
 }
@@ -842,23 +836,6 @@
     text-align: center;
     border: 1px solid #000000
 }
-
-.wrap .kristallwelten-world-of-swarovski .world-of-swarovskil-images-links-02 {
-    margin: 0 55px
-}
-
-@media (max-width: 820px) {
-    .wrap .kristallwelten-world-of-swarovski .world-of-swarovskil-images-links-02 {
-        margin: 0 25px
-    }
-}
-
-@media (max-width: 540px) {
-    .wrap .kristallwelten-world-of-swarovski .world-of-swarovskil-images-links-02 {
-        margin: 0 0px
-    }
-}
-
 .footer-newsletter {
     width: inherit !important;
     background-color: #fff !important;
