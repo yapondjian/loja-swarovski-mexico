@@ -234,6 +234,9 @@
     justify-content: space-between;
     align-items: center;
     max-width: 1366px;
+    @media(max-width:1366px){
+        justify-content: space-around;
+    }
     @media(max-width:1080px){
         flex-direction: column;
     }
