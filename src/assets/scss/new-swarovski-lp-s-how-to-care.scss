@@ -396,11 +396,13 @@
         content: "";
         width: 11px;
         height: 11px;
+        min-width: 11px;
         margin-right: 13px;
         background: url('/arquivos/icon-show-accordion.png');
         background-repeat: no-repeat;
-        background-size: cover;
+        background-size: contain;
         display: block;
+        margin-left: 13px;
     }
     &.active{
         font-weight: bold;

@@ -528,9 +528,23 @@
 }
 
 .wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .title-relogios-how-to-clean {
-    margin-bottom: 120px
+    margin-bottom: 120px;
+    @media(max-width:540px){
+        margin-bottom: 0 !important;
+    }
 }
-
+.wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .title-relogios-how-to-clean h2{
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 120%;
+    text-align: center;
+    color: #000000;
+    padding: 0 5px;
+    @media(max-width:540px){
+        font-size: 27px;
+    }
+}
 .wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .box-relogios-how-to-clean {
     display: -webkit-box;
     display: -moz-box;
