@@ -1,0 +1,1428 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+
+.wrap {
+    background: #F0EEE4
+}
+
+.wrap .bmw-banners-text-top {
+    position: relative;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    align-items: center;
+    @media(max-width:540px){
+        align-items: flex-end;
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-banners-text-top {
+        padding-bottom: 0px
+    }
+}
+
+.wrap .bmw-banners-text-top .box-banner {
+    width: 100%;
+    height: auto
+}
+
+.wrap .bmw-banners-text-top .box-banner:first-child {
+    display: none
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-banners-text-top .box-banner:first-child {
+        display: block
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-banners-text-top .box-banner:last-child {
+        display: none
+    }
+}
+
+.wrap .bmw-banners-text-top .bmw-top-text {
+    position: absolute;
+    text-align: center;
+    color: #fff;
+    font-size: 61px;
+    @media(max-width:540px){
+        margin-bottom: 55px;
+    }
+}
+@media(max-width:1080px){
+    .wrap .bmw-precision-redefined,
+    .wrap .bmw-matters-of-perfection,
+    .wrap .bmw-look-at-crystal,
+    .wrap .bmw-force-of-luxury{
+        margin-bottom: 55px;
+    }
+}
+
+.wrap .bmw-banners-text-top .bmw-top-text h1 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    color: #FFFFFF;
+    font-weight: 400;
+    font-size: 61px;
+    line-height: 100%;
+    text-align: center;
+    letter-spacing: 0.025em
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-banners-text-top .bmw-top-text h1 {
+        font-size: 36px
+    }
+}
+
+.wrap .bmw-banners-text-top .bmw-top-text p {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 140%
+}
+
+.wrap .bmw-text-Illuminate {
+    background: #F0EEE4;
+    color: #000000;
+    text-align: center;
+    margin-top: 120px
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-text-Illuminate {
+        margin: 0;
+        padding: 55px 10px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-text-Illuminate {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        margin: 0;
+        padding: 55px 0
+    }
+}
+
+.wrap .bmw-text-Illuminate h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 47px;
+    line-height: 120%
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-text-Illuminate h2 {
+        font-size: 27px
+    }
+}
+
+.wrap .bmw-text-Illuminate p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    max-width: 780px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto
+}
+
+.wrap .bmw-video-behind-the-scenes {
+    background: #F0EEE4;
+    text-align: center;
+    padding: 56px 0px
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-video-behind-the-scenes {
+        font-size: 21px;
+        padding: 0 10px;
+        padding-bottom: 55px
+    }
+}
+
+.wrap .bmw-video-behind-the-scenes h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 120%;
+    color: #000000
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-video-behind-the-scenes h2 {
+        margin-bottom: 15px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-video-behind-the-scenes h2 {
+        font-size: 21px;
+        margin-bottom: 15px
+    }
+}
+
+.wrap .bmw-video-behind-the-scenes iframe {
+    max-width: 950px;
+    width: 100%;
+    height: 535px !important
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-video-behind-the-scenes iframe {
+        height: 225px !important
+    }
+}
+
+.wrap .bmw-text-tom-binder {
+    background: #F0EEE4;
+    color: #000000;
+    text-align: center;
+    padding: 30px 0
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-text-tom-binder {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 55px 10px;
+        margin: 0px 0px
+    }
+}
+
+.wrap .bmw-text-tom-binder p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 47px;
+    line-height: 120%;
+    max-width: 780px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-text-tom-binder p {
+        font-size: 27px
+    }
+}
+
+.wrap .bmw-text-tom-binder span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 21px;
+    line-height: 140%;
+    text-align: center;
+    color: #000000
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-text-tom-binder span {
+        font-size: 21px
+    }
+}
+
+.wrap .bmw-precision-redefined {
+    background: #fff;
+    color: #000000;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -moz-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    @media(max-width:1080px){
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-precision-redefined {
+        padding-top: 55px;
+        padding: 0 10px
+    }
+}
+
+@media (max-width: 1080px) {
+    .wrap .bmw-precision-redefined {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 68px 10px
+    }
+}
+
+.wrap .bmw-precision-redefined .box-banner {
+    height: auto
+}
+
+.wrap .bmw-precision-redefined .box-banner a img {
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 1080px) {
+    .wrap .bmw-precision-redefined .box-banner {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        margin-bottom: 35px
+    }
+}
+.wrap .bmw-precision-redefined .box-banner,
+.wrap .bmw-matters-of-perfection .box-banner,
+.wrap .bmw-look-at-crystal .box-banner,
+.wrap .bmw-force-of-luxury .box-banner{
+    width: 50%;
+    @media(max-width:1080px){
+        width: 100%;
+    }
+}
+.wrap .bmw-precision-redefined .text-precision-redefined {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+    width: 50%;
+    height: auto;
+    @media(max-width:1080px){
+        width: 100%;
+        margin: 0 !important;
+        order: 1;
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-precision-redefined .text-precision-redefined {
+        margin: 25px 30px;
+        -webkit-box-pack: justify;
+        -moz-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between
+    }
+}
+
+.wrap .bmw-precision-redefined .text-precision-redefined span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #000000
+}
+
+.wrap .bmw-precision-redefined .text-precision-redefined h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-precision-redefined .text-precision-redefined h2 {
+        font-size: 21px;
+        line-height: 45px
+    }
+}
+
+.wrap .bmw-precision-redefined .text-precision-redefined p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 35px;
+    margin-bottom: 35px
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-precision-redefined .text-precision-redefined p {
+        margin-top: 20px
+    }
+}
+
+.wrap .bmw-matters-of-perfection {
+    background: #fff;
+    color: #000000;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -moz-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    @media(max-width:1080px){
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-matters-of-perfection {
+        padding-top: 55px;
+        padding: 0 10px
+    }
+}
+
+@media (max-width: 1080px) {
+    .wrap .bmw-matters-of-perfection {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 68px 10px
+    }
+}
+
+.wrap .bmw-matters-of-perfection .box-banner a img {
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 1080px) {
+    .wrap .bmw-matters-of-perfection .box-banner {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        margin-bottom: 35px
+    }
+}
+
+.wrap .bmw-matters-of-perfection .text-matters-of-perfection {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+    width: 50%;
+    height: auto;
+    @media(max-width:1080px){
+        width: 100%;
+        margin: 0 !important;
+        order: 1;
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-matters-of-perfection .text-matters-of-perfection {
+        margin: 25px 30px;
+        -webkit-box-pack: justify;
+        -moz-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between
+    }
+}
+
+.wrap .bmw-matters-of-perfection .text-matters-of-perfection span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #000000
+}
+
+.wrap .bmw-matters-of-perfection .text-matters-of-perfection h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-matters-of-perfection .text-matters-of-perfection h2 {
+        font-size: 21px;
+        line-height: 45px
+    }
+}
+
+.wrap .bmw-matters-of-perfection .text-matters-of-perfection p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 35px;
+    margin-bottom: 35px
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-matters-of-perfection .text-matters-of-perfection p {
+        margin-top: 20px
+    }
+}
+
+.wrap .bmw-look-at-crystal {
+    background: #fff;
+    color: #000000;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -moz-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    @media(max-width:1080px){
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-look-at-crystal {
+        padding-top: 55px;
+        padding: 0 10px
+    }
+}
+
+@media (max-width: 1080px) {
+    .wrap .bmw-look-at-crystal {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 68px 10px
+    }
+}
+
+.wrap .bmw-look-at-crystal .box-banner a img {
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 1080px) {
+    .wrap .bmw-look-at-crystal .box-banner {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        margin-bottom: 35px
+    }
+}
+
+.wrap .bmw-look-at-crystal .text-look-at-crystal {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+    width: 50%;
+    height: auto;
+    @media(max-width:1080px){
+        width: 100%;
+        margin: 0 !important;
+        order: 1;
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-look-at-crystal .text-look-at-crystal {
+        margin: 25px 30px;
+        -webkit-box-pack: justify;
+        -moz-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between
+    }
+}
+
+.wrap .bmw-look-at-crystal .text-look-at-crystal span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #000000
+}
+
+.wrap .bmw-look-at-crystal .text-look-at-crystal h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-look-at-crystal .text-look-at-crystal h2 {
+        font-size: 21px;
+        line-height: 45px
+    }
+}
+
+.wrap .bmw-look-at-crystal .text-look-at-crystal p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 35px;
+    margin-bottom: 35px
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-look-at-crystal .text-look-at-crystal p {
+        margin-top: 20px
+    }
+}
+
+.wrap .bmw-force-of-luxury {
+    background: #fff;
+    color: #000000;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -moz-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    @media(max-width:1080px){
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-force-of-luxury {
+        padding-top: 55px;
+        padding: 0 10px
+    }
+}
+
+@media (max-width: 1080px) {
+    .wrap .bmw-force-of-luxury {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 68px 10px
+    }
+}
+
+.wrap .bmw-force-of-luxury .box-banner a img {
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 1080px) {
+    .wrap .bmw-force-of-luxury .box-banner {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        margin-bottom: 35px
+    }
+}
+
+.wrap .bmw-force-of-luxury .text-force-of-luxury {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+    width: 50%;
+    height: auto;
+    @media(max-width:1080px){
+        width: 100%;
+        margin: 0 !important;
+        order: 1;
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-force-of-luxury .text-force-of-luxury {
+        margin: 25px 30px;
+        -webkit-box-pack: justify;
+        -moz-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between
+    }
+}
+
+.wrap .bmw-force-of-luxury .text-force-of-luxury span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #000000
+}
+
+.wrap .bmw-force-of-luxury .text-force-of-luxury h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 36px
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-force-of-luxury .text-force-of-luxury h2 {
+        font-size: 21px;
+        line-height: 45px
+    }
+}
+
+.wrap .bmw-force-of-luxury .text-force-of-luxury p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 35px;
+    margin-bottom: 35px
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-force-of-luxury .text-force-of-luxury p {
+        margin-top: 20px
+    }
+}
+
+.wrap .bmw-collaboration {
+    background: #F0EEE4;
+    color: #000000;
+    text-align: center;
+    padding: 55px 0;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-collaboration {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 55px 10px;
+        margin: 0px 0px
+    }
+}
+
+.wrap .bmw-collaboration p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 47px;
+    line-height: 120%;
+    max-width: 780px;
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-collaboration p {
+        font-size: 27px
+    }
+}
+
+.wrap .bmw-collaboration span {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 21px;
+    line-height: 140%;
+    text-align: center;
+    color: #000000;
+    max-width: 780px;
+    width: 100%
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-collaboration span {
+        font-size: 21px
+    }
+}
+
+.wrap .bmw-collaboration a {
+    color: #000000;
+    background: transparent;
+    text-decoration: none;
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    max-width: 300px;
+    padding: 12px 65px;
+    margin-top: 10px;
+    border: 1px solid #000000;
+    margin: 55px 0px
+}
+
+.wrap .kristallwelten-dita-von-teese {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: start;
+    -moz-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    background: #F0EEE4;
+    padding: 55px 55px
+}
+
+@media (max-width: 540px) {
+    .wrap .kristallwelten-dita-von-teese {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding-top: 55px
+    }
+}
+
+.wrap .kristallwelten-dita-von-teese .box-banner a img {
+    max-width: 609px;
+    width: 100%;
+    height: auto
+}
+
+.wrap .kristallwelten-dita-von-teese .dita-von-teese-img-text {
+    max-width: 316px;
+    width: 100%;
+    height: auto;
+    margin-left: 121px
+}
+
+@media (max-width: 540px) {
+    .wrap .kristallwelten-dita-von-teese .dita-von-teese-img-text {
+        margin-left: 100px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .kristallwelten-dita-von-teese .dita-von-teese-img-text {
+        max-width: none;
+        margin-top: 20px;
+        margin-left: 0px
+    }
+}
+
+.wrap .kristallwelten-dita-von-teese .dita-von-teese-img-text img {
+    width: 100%;
+    height: auto
+}
+
+.wrap .kristallwelten-dita-von-teese .dita-von-teese-img-text p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    color: #000000;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 2px
+}
+
+@media (max-width: 540px) {
+    .wrap .kristallwelten-dita-von-teese .dita-von-teese-img-text p {
+        margin-top: 20px
+    }
+}
+
+.wrap .kristallwelten-dita-von-teese .dita-von-teese-img-text a {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    color: #000000
+}
+
+.wrap .kristallwelten-elegant {
+    margin: 0 auto;
+    background: #F0EEE4;
+    color: #000000;
+    padding-bottom: 30px;
+    padding-top: 86px
+}
+
+@media (max-width: 820) {
+    .wrap .kristallwelten-elegant {
+        padding-top: 55px;
+        padding: 0 10px
+    }
+}
+
+.wrap .kristallwelten-elegant .box-banner,
+.wrap .kristallwelten-elegant .text-link-elegant {
+    max-width: 1024px;
+    width: 100%;
+    margin: 0 auto
+}
+
+@media (max-width: 540px) {
+
+    .wrap .kristallwelten-elegant .box-banner,
+    .wrap .kristallwelten-elegant .text-link-elegant {
+        padding: 0 10px
+    }
+}
+
+.wrap .kristallwelten-elegant .text-link-elegant {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column
+}
+
+.wrap .kristallwelten-elegant .text-link-elegant p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 35px;
+    margin-bottom: 35px
+}
+
+.wrap .kristallwelten-elegant .text-link-elegant a {
+    color: #000000;
+    background: transparent;
+    text-decoration: none;
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    max-width: 300px;
+    padding: 12px 100px;
+    margin-top: 10px;
+    border: 1px solid #000000
+}
+
+@media (max-width: 540px) {
+    .wrap .kristallwelten-elegant .text-link-elegant a {
+        padding: 12px 72px;
+        max-width: 245px
+    }
+}
+
+.wrap .kristallwelten-elton-john-song {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    background: #F0EEE4;
+    padding-top: 55px;
+    padding-bottom: 55px
+}
+
+@media (max-width: 820px) {
+    .wrap .kristallwelten-elton-john-song {
+        padding: 0 10px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .kristallwelten-elton-john-song {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        padding: 0 10px;
+        padding-top: 55px
+    }
+}
+
+.wrap .kristallwelten-elton-john-song .box-banner a img {
+    max-width: 609px;
+    width: 100%;
+    height: auto
+}
+
+.wrap .kristallwelten-elton-john-song .elton-john-song-img-text {
+    max-width: 316px;
+    width: 100%;
+    height: auto;
+    margin-left: 121px
+}
+
+@media (max-width: 540px) {
+    .wrap .kristallwelten-elton-john-song .elton-john-song-img-text {
+        margin-left: 100px
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .kristallwelten-elton-john-song .elton-john-song-img-text {
+        max-width: none;
+        margin-top: 20px;
+        margin-left: 0px
+    }
+}
+
+.wrap .kristallwelten-elton-john-song .elton-john-song-img-text img {
+    width: 100%;
+    height: auto
+}
+
+.wrap .kristallwelten-elton-john-song .elton-john-song-img-text p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    color: #000000;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 20px
+}
+
+@media (max-width: 540px) {
+    .wrap .kristallwelten-elton-john-song .elton-john-song-img-text p {
+        margin-top: 20px
+    }
+}
+
+.wrap .kristallwelten-elton-john-song .elton-john-song-img-text a {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    color: #000000
+}
+
+.wrap .kristallwelten-carrosel {
+    text-align: center
+}
+
+.wrap .kristallwelten-carrosel .prateleira .slick-initialized .slick-list .slick-slide .prod-wrapper .productImage img {
+    width: 85%;
+    height: auto
+}
+
+.wrap .bmw-world-of-swarovski {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    background: #F0EEE4;
+    padding: 50px;
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-world-of-swarovski {
+        padding: 0 10px;
+        padding-bottom: 55px
+    }
+}
+
+.wrap .bmw-world-of-swarovski h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 47px;
+    line-height: 120%;
+    text-align: center;
+    color: #000000
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-world-of-swarovski h2 {
+        font-size: 27px;
+        margin-top: 55px
+    }
+}
+
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-top: 55px;
+    gap: 55px;
+}
+
+@media (max-width: 1080px) {
+    .wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links {
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -moz-box-orient: vertical;
+        -moz-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column
+    }
+}
+
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01,
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02,
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    max-width: 443px;
+    width: 100%;
+    height: auto;
+    @media(max-width:1080px){
+        max-width: 100%;
+    }
+}
+
+
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 p,
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 p,
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    margin-top: 34px;
+    color: #000000;
+    @media(min-width:1081px){
+        min-height: 103px;
+    }
+    @media(min-width:1470px){
+        min-height: 140px;
+    }
+}
+
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 a,
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 a,
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 a {
+    color: #000000;
+    background: transparent;
+    text-decoration: none;
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    max-width: 200px;
+    padding: 10px 0px;
+    margin-top: 10px;
+    text-align: center;
+    border: 1px solid #000000
+}
+
+.wrap .bmw-club-receive {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    background: #E3B1BA;
+}
+
+.wrap .bmw-club-receive .text-link-sign-up {
+    width: 100%;
+    height: auto;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    padding: 55px;
+    text-align: center;
+}
+
+@media (max-width: 820px) {
+    .wrap .bmw-club-receive {
+        margin: 30px 10px
+    }
+}
+
+.wrap .bmw-club-receive .box-banner {
+    max-width: 488px;
+    width: 100%;
+    height: auto
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-club-receive .box-banner {
+        display: none
+    }
+}
+
+.wrap .bmw-club-receive .box-banner a img {
+    width: 100%;
+    height: 25em;
+}
+
+.wrap .bmw-club-receive .text-image-club-receive {
+    max-width: 504px;
+    width: 100%;
+    height: 235px;
+    margin-left: 48px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -ms-flex-pack: distribute;
+    justify-content: space-around
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-club-receive .text-image-club-receive {
+        margin-left: 0px;
+        padding: 0 10px;
+        -webkit-box-align: center;
+        -moz-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 35px
+    }
+}
+
+.wrap .bmw-club-receive .text-image-club-receive h2 {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 27px;
+    line-height: 120%;
+    color: #000000
+}
+
+.wrap .bmw-club-receive .text-image-club-receive p {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 160%;
+    letter-spacing: 0.025em;
+    color: #000000
+}
+
+.wrap .bmw-club-receive .text-image-club-receive a {
+    font-family: 'Noto Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.025em;
+    color: #000000
+}
+
+.footer-newsletter {
+    width: inherit !important;
+    background-color: #fff;
+}
+
+#footer-news-email {
+    max-width: 29.96193vw !important;
+}
+
+#footer-news-submit {
+    width: 287px !important;
+}
+
+@media (max-width: 1450px) {
+    #footer-news-email {
+        font-size: 16px;
+        height: 54px;
+        width: 395px !important;
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .sy-header__nav--menu ul .menu-item__first-level a {
+        line-height: 1.31772vw;
+        text-transform: capitalize !important;
+    }
+}
+
+.sy-header__nav--menu ul .menu-item__first-level a {
+    line-height: 1.31772vw;
+    text-transform: capitalize !important;
+}
+
+@media (max-width: 900px) {
+    #footer-news-submit {
+        width: 70px !important;
+    }
+
+    #footer-news-email {
+        max-width: 75.96193vw !important;
+        height: 44px !important;
+    }
+}
+
+.footer.footer {
+    background-color: #fff !important;
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
+    .footer-infos>div a {
+        display: inline-flex;
+        margin-left: 3.66032vw;
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px){
+    .sy-header__nav--menu ul .menu-item__second-level a {
+        line-height: 1.0981vw;
+        text-transform: capitalize !important;
+    }
+}

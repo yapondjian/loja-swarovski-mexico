@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+## [1.11.0] - 2023-05-17
+### Fixed
+- Ajustes nas 8 Lps solicitadas **DEV-7093**
+
 ## [1.10.0] - 2023-05-02
 ### Fixed
 - Nova Flag / Ajustes CTA banner carrossel / CTA banner principal **VTEX-1076/VTEX-1123/VTEX-1119**
