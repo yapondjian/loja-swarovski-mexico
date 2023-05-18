@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
-- Criação de nova TAG **VTEX-1444**
+- Criação de nova TAG **VTEX-1489**
 
 ## [1.11.1] - 2023-05-18
 
