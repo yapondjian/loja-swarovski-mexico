@@ -1,6 +1,6 @@
 {
   "name": "proxyreverso",
-  "version": "1.11.1",
+  "version": "1.12.0",
   "description": "Manipulacao de arquivos vtex - via gulp",
   "main": "index.js",
   "scripts": {
