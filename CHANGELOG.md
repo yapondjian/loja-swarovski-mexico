@@ -6,89 +6,147 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
-## [1.10.0] - 2023-05-02
+## [1.13.0] - 2023-05-18
+
 ### Fixed
+
+- Remover Tag feita no chamado vtex-1489 que a CS solicitou **VTEX-1528**
+
+## [1.12.0] - 2023-05-18
+
+### Fixed
+
+- Criação de nova TAG **VTEX-1489**
+
+## [1.11.1] - 2023-05-18
+
+### Fixed
+
+- Ajuste na imagem do banner do elemento Ignite Your Dreams na home **VTEX-135**
+
+## [1.11.0] - 2023-05-17
+
+### Fixed
+
+- Ajustes nas 8 Lps solicitadas **DEV-7093**
+
+## [1.10.0] - 2023-05-02
+
+### Fixed
+
 - Nova Flag / Ajustes CTA banner carrossel / CTA banner principal **VTEX-1076/VTEX-1123/VTEX-1119**
 
 ## [1.9.0] - 2023-04-11
+
 ### Fixed
+
 - Criação de uma nova homepage e 2 LPs **VTEX-743**
 
 ## [1.8.0] - 2023-03-31
+
 ### Fixed
+
 - Alinhando flag de % nas shelfs **VTEX-651**
 
 ## [1.7.0] - 2023-03-30
+
 ### Fixed
+
 - Ajuste breadcrumb que estava desalinhado **VTEX-652**
 
 ## [1.6.3] - 2023-03-28
+
 ### Fixed
+
 - Ajuste botão do banner na home/ ajuste botões 3 card da home **VTEX-585**
 
 ## [1.6.2] - 2023-03-23
+
 ### Fixed
+
 - Correção abas descrição do produto pdp **VTEX-466**
 
 ## [1.6.1] - 2023-03-08
+
 ### Changed
+
 - Ajuste hover página departamento e categoria **VTEX-261**
 
 ## [1.6.0] - 2023-03-07
+
 ### Changed
+
 - Mudar posição da vitrine coleção colocando banner em primeiro no mobile **VTEX-192**
 
 ## [1.5.1] - 2023-03-03
+
 ### Changed
+
 - Alteração de arquivo favicon **VTEX-168**
 
 ### Fixed
+
 ## [1.5.0] 2023-02-01
+
 - Ajustes de placeholder banner-middle no layout Home-Novembro-2022 - **DLIFC-7987**
 
 ### Fixed
+
 ## [1.4.0] 2023-01-31
+
 ### Added
+
 - Ajuste tamanho dos banner principal **DLIFC-7967**
 - Ajuste speed do autoplay do banner principal **DLIFC-7973**
 
 ## [1.3.1] 2023-01-17
+
 ### Added
+
 - Ajuste espaço em branco na home **DLIFC-7984**
 
 ## [1.3.0] 2023-01-06
+
 ### Added
+
 - Seletor de país com modal no header **DEV-6578**
 
 ## [1.2.0] 2022-01-06
+
 - Ajustes Lp Valentines Day **DLIFC-7520**
 
 ## [1.1.5] 2022-12-27
+
 - Ajustes header e espaço em branco na página **DLIFC-7334**
 
 ## [1.1.4] 2022-12-21
+
 - Ajustes wishlist
 
 ### Fixed
 
 ## [1.1.3] 2022-12-20
-- corrige preços aparecendo errados no flying cart  **DLIFC-7048** 
+
+- corrige preços aparecendo errados no flying cart **DLIFC-7048**
 
 ### Added
 
 ## [1.1.2] 2022-12-08
+
 - Release 17
 
 ### Fixed
 
 ## [1.1.1] 2022-12-02
 
-- Ajuste pesquisa na busca  **DLIFC-6376** 
+- Ajuste pesquisa na busca **DLIFC-6376**
+
 ### Fixed
 
 ## [1.1.0] 2022-10-27
 
 - Ajuste página decoração **DLIFC-4441**
+
 ### Fixed
 
 ## [1.0.9] 2022-10-27
@@ -98,35 +156,45 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 ## [1.0.9] 2022-10-06
+
 - Finaliza wishlist
 
 ### Fixed
 
 ## [1.0.8] 2022-10-06
+
 - Ajuste na sacola de compras **DLIFC-3901**
 
 ### Fixed
 
 ## [1.0.7] 2022-10-06
+
 - Ajuste no atributo hreflang na home **DLIFC-3483**
 
 ### Fixed
 
 ## [1.0.6] 2022-09-26
+
 - Ajuste na quantidade de itens no minicart **DLIFC-2377**
 
 ## [1.0.5] 2022-09-08
+
 - Ajuste na quantidade de itens no minicart **DLIFC-1477**
 
 ## [1.0.4] 2022-09-02
- - Ajuste na quantidade de itens no minicart **DLIFC-1477**
+
+- Ajuste na quantidade de itens no minicart **DLIFC-1477**
 
 ### Added
+
 ## [1.0.3] 2022-08-25
+
 - Criando LP de Harmonia. **DLIFC-175**
 
 ## [1.0.2] 2022-08-12
+
 - landingPage Dextera **DEV-6370**
+
 ### Changed
 
 ### Removed
