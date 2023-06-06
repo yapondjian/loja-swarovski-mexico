@@ -853,14 +853,19 @@ a.button-filtrar {
             }
             p {
                 margin: 0 auto;
+                line-height: 140% !important;
+            }
+            h1 {
+                font-size: 27px !important;
             }
         }
 
         
-        h2 {
-            font-size: 27px;
+        h1 {
+            font-size: 47px;
             line-height: 120%;
-            margin-bottom: 7px;
+            margin-bottom: 16px;
+            font-family: "ITC Novarese for Swarovski", "serif", "Noto Sans";
         }
         
         p {
@@ -951,7 +956,8 @@ a.button-filtrar {
                             content: "Home";
                             position: relative;
                             @include desktop {
-                                @include propVw("font-size", 12);
+                                // @include propVw("font-size", 12);
+                                font-size: 14px;
                                 @include propVw("top", 2);
                             }
                             @include mobile {
@@ -961,7 +967,7 @@ a.button-filtrar {
                                 @include propVw("top", 2);
                             }
                             color: #000;
-                            font-family: "Noto Sans", serif;
+                            font-family: "Euclid Ignited", "Noto Sans", serif;
                         }
                     }
                 }
@@ -973,13 +979,14 @@ a.button-filtrar {
                 }
                 a {
                     @include desktop {
-                        @include propVw("font-size", 12);
+                        // @include propVw("font-size", 12);
+                        font-size: 14px;
                     }
                     @include mobile {
                         font-size: 12px;
                     }
                     color: #000;
-                    font-family: "Noto Sans", serif;
+                    font-family: "Euclid Ignited", "Noto Sans", serif;
                     text-decoration: none;
                     font-weight: 400;
                 }
