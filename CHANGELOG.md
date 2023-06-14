@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+
+## [1.13.2] - 2023-06-14
+## Fixed
+
+- Criação de template da home para a campanha Metamorphosis **VTEX-1882**
+
 ## [1.13.1] - 2023-06-06
 
 ## Fixed
