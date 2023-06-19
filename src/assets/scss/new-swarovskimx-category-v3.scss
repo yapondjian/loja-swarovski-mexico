@@ -1004,3 +1004,7 @@ a.button-filtrar {
         z-index: 999;
     }
 }
+
+.categoria-resultado--filtro #admake-advanced-filter > div[class*="filtro-"]{
+    display:block !important;
+}
