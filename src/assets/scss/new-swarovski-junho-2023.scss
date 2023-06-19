@@ -10988,7 +10988,7 @@ section.home-headline-secound a {
 
 .banner-principal__title {
     margin-left: 120px;
-    margin-top: 50vh;
+    margin-top: 30vh;
 }
 
 .banner-principal--dark h2,
@@ -11298,6 +11298,130 @@ section.home-headline-secound a {
             }
         
     }
+
+    .banner-e-texto-com-cta-sale{
+        background-color: #F8AAB6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        @media (max-width: 640px) {
+            flex-direction: column;
+            padding-bottom: 45px;
+        }
+        .box-banner{
+            width: 50%;
+            @media (max-width: 640px) {
+                width: 100%;
+            }
+            a{
+                img{
+                    width: 100%;
+                    height: auto;
+                }
+            }
+        }
+        .box{
+            color: #FAFAFA;
+            max-height: 400px;
+            background-color: #F8AAB6;
+            padding: 0px 10px 5px 170px;
+            width: 50%;
+            @media (max-width: 1730px) {
+                padding: 0px 10px 5px 65px;
+            }
+            @media (max-width: 640px) {
+                width: 100%;
+                padding: 0px 10px 5px 5px;
+                text-align: center;
+                align-items: center;
+                display: flex;
+                flex-direction: column;
+            }
+            h2{
+                color: #FAFAFA;
+                font-family: 'ITC Novarese for Swarovski';
+                font-style: normal;
+                font-weight: 500;
+                font-size: 47px;
+                margin-bottom: 15px;
+                @media (max-width: 1730px) {
+                    margin-bottom: 10px;
+                }
+                @media (max-width: 640px) {
+                    font-size: 27px;
+                    margin-top: 25px;
+                    margin-bottom: 15px;
+                }
+            }
+            h3{
+                font-family: 'Euclid Ignited'!important;
+                font-style: normal!important;
+                font-weight: 400;
+                font-size: 16px;
+                margin-bottom: 30px;
+                @media (max-width: 1730px) {
+                    margin-bottom: 25px;
+                }
+                @media (max-width: 640px) {
+                    font-size: 16px;
+                }
+            }
+            p{
+                font-family: 'Euclid Ignited'!important;
+                font-style: normal!important;
+                font-weight: 400;
+                font-size: 16px;
+                margin-bottom: 40px;
+                @media (max-width: 640px) {
+                    font-size: 16px;
+                    
+                }
+            }
+            a{
+                cursor: pointer;
+                color: #000000;
+                font-family: 'Euclid Ignited';
+                font-style: normal;
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 140%;
+                text-align: center;
+                background-color: #fff;
+                width: 230px;
+                padding: 11px 83px;
+                @media (max-width: 640px) {
+                    height: 40px;
+                    padding: 10px;
+                
+            }
+            }
+          
+            
+        }
+        span{
+            font-family: 'Euclid Ignited';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 13px;
+            line-height: 120%;
+            color: #FAFAFA;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            margin: 20px;
+            margin-right: 68px;
+            @media (max-width: 640px) {
+                font-size: 11px;
+                margin-top: 35px;
+                left: 0;
+                text-align: center;
+                margin-right: 0px;
+            }
+
+        }
+    }
+
 
 
 
