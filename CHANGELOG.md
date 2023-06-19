@@ -7,10 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
-## [1.13.3] - 2023-06-16
+## [1.13.3] - 2023-06-19
 ## Fixed
+- Ajustes filtros com display none  **VTEX-2034**
 
 - Metamorphosis Campaign banner sale **VTEX-1941**
+
 
 ## [1.13.2] - 2023-06-14
 ## Fixed
