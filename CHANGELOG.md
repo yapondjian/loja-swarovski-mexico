@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.13.4] - 2023-06-21
 ## Fixed
 - Correções de layout SWA Junho **vtex2003**
 
