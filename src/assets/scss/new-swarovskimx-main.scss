@@ -1549,3 +1549,20 @@ section.four-banners-md {
         }
     }
 }
+
+section.home-collection-season.prateleira-one {
+    div {
+        p {
+            a {
+                transition: all .3s ease-in-out;
+                border: 1px solid #000!important;
+                &:hover {
+                    border: 1px solid #000!important;
+                    background-color: #000!important;
+                    color: #fff;
+                    transition: all .3s ease-in-out;
+                }
+            }
+        }
+    }
+}
