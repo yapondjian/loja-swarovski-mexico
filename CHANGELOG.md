@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.14.2] - 2023-06-30
+## Fixed
+- Ajuste na montagem da prateleira birthstone na home + backup do template **VTEX-2133**
+
 ## [1.14.1] - 2023-06-28
 ## Added
 - Inclusão de atributos nos banners dos placeholders "Season Collection" - apenas nos que estão dentro da section "--season-collection", para captura do GTM na home. **VTEX-2147**
