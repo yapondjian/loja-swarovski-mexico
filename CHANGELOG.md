@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.14.3] - 2023-07-04
+## Fixed
+- Ajuste na lp BMW - funcionamento do header e ajustes de css na pagina **VTEX-2119**
+
 ## [1.14.2] - 2023-06-30
 ## Fixed
 - Ajuste na montagem da prateleira birthstone na home + backup do template **VTEX-2134**
