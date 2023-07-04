@@ -31,3 +31,24 @@
   font-style: normal;
   font-display: swap;
 }
+
+@font-face {
+  font-family: 'ITC Novarese for Swarovski';
+  src: url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff2.css') format('woff2'),
+      url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff.css') format('woff'),
+      url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.ttf.css') format('truetype'),
+      url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.svg#ITCNovareseforSwarovski-Md.css') format('svg');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Euclid Ignited';
+  src: url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff2.css') format('woff2'),
+      url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff.css') format('woff'),
+      url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.ttf.css') format('truetype'),
+      url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.svg#EuclidIgnited-Regular.css') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
