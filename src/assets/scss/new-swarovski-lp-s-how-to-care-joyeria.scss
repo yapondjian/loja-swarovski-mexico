@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+$font-family: 'ITC Novarese for Swarovski';
+$font-euclid: 'Euclid Ignited';
 
 .wrap {
     background: #F0EEE4
@@ -57,7 +59,7 @@
 }
 
 .wrap .how-to-care-joyeria-banners-text-top .how-to-care-joyeria-top-text h1 {
-    font-family: 'Noto Sans';
+    font-family: $font-family;
     font-style: normal;
     color: #FFFFFF;
     font-weight: 500;
@@ -76,7 +78,7 @@
 }
 
 .wrap .how-to-care-joyeria-banners-text-top .how-to-care-joyeria-top-text p {
-    font-family: 'Noto Sans';
+    font-family: $font-family;
     font-style: normal;
     font-weight: 400;
     font-size: 21px;
@@ -113,7 +115,7 @@
 }
 
 .wrap .how-to-joyeria-care-text-top p {
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -132,7 +134,7 @@
     color: #000000;
     background: transparent;
     text-decoration: none;
-    font-family: 'Noto Sans';
+    font-family: $font-family;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -210,7 +212,6 @@
     .wrap .how-to-care-joyeria-questions {
         padding: 40px 10px;
         padding-bottom: 55px;
-        margin-bottom: 55px
     }
 }
 
@@ -218,8 +219,8 @@
 .wrap .how-to-care-joyeria-caring-for-your .box-banner a img,
 .wrap .how-to-care-joyeria-deep-cleaning-your .box-banner a img,
 .wrap .how-to-care-joyeria-questions .box-banner a img {
-    width: 100%;
-    height: 59em;
+    // width: 100%;
+    // height: 59em;
 }
 
 @media (max-width: 1080px) {
@@ -284,7 +285,7 @@
 .wrap .how-to-care-joyeria-caring-for-your .how-to-care-box-text span,
 .wrap .how-to-care-joyeria-deep-cleaning-your .how-to-care-box-text span,
 .wrap .how-to-care-joyeria-questions .how-to-care-box-text span {
-    font-family: "Noto Sans", sans-serif;
+    font-family: $font-family;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -297,7 +298,7 @@
 .wrap .how-to-care-joyeria-caring-for-your .how-to-care-box-text h2,
 .wrap .how-to-care-joyeria-deep-cleaning-your .how-to-care-box-text h2,
 .wrap .how-to-care-joyeria-questions .how-to-care-box-text h2 {
-    font-family: 'Noto Sans';
+    font-family: $font-family;
     font-style: normal;
     font-weight: 500;
     font-size: 36px
@@ -317,7 +318,7 @@
 .wrap .how-to-care-joyeria-caring-for-your .how-to-care-box-text p,
 .wrap .how-to-care-joyeria-deep-cleaning-your .how-to-care-box-text p,
 .wrap .how-to-care-joyeria-questions .how-to-care-box-text p {
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -343,11 +344,12 @@
     color: #fff;
     background: #000000;
     text-decoration: none;
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    max-width: 200px;
+    max-width: 230px;
+    height: 40px;
     padding: 10px 0px;
     margin-top: 10px;
     text-align: center;
@@ -361,7 +363,7 @@
 
 @media (max-width: 540px) {
     .wrap .how-to-care-joyeria-how-to-clean {
-        padding: 55px 10px
+        // padding: 55px 10px
     }
 }
 
@@ -387,6 +389,7 @@
 }
 
 .wrap .how-to-care-joyeria-how-to-clean .container-joyeria-how-to-clea .title-joyeria-how-to-clean h2 {
+    font-family: $font-family;
     font-size: 47px
 }
 
@@ -396,12 +399,20 @@
     }
 }
 
+.wrap .how-to-care-joyeria-how-to-clean .container-joyeria-how-to-clea .title-joyeria-how-to-clean p {
+    font-family: $font-euclid;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: 0.025em;
+    text-align: center;
+}
+
 .wrap .how-to-care-joyeria-how-to-clean .container-joyeria-how-to-clea .box-joyeria-how-to-clean {
     display: -webkit-box;
     display: -moz-box;
     display: -ms-flexbox;
     display: flex;
-    margin-bottom: 105px
 }
 
 @media (max-width: 540px) {
@@ -411,8 +422,19 @@
         -moz-box-orient: vertical;
         -moz-box-direction: normal;
         -ms-flex-direction: column;
-        flex-direction: column
+        flex-direction: column;
+        margin-bottom: 55px
     }
+}
+
+.wrap .how-to-care-joyeria-how-to-clean .container-joyeria-how-to-clea .box-joyeria-how-to-clean p{
+    font-family: $font-euclid;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: 0.025em;
+    text-align: center;
+
 }
 
 .wrap .how-to-care-joyeria-how-to-clean .container-joyeria-how-to-clea .box-joyeria-how-to-clean>div {
@@ -481,18 +503,22 @@
 }
 
 .wrap .how-to-care-joyeria-more-care-tips h2 {
-    font-family: 'Noto Sans';
+    font-family: $font-family;
     font-style: normal;
     font-weight: 500;
     font-size: 36px;
     line-height: 120%;
     text-align: center;
     color: #000000;
-    margin-bottom: 34px
+    margin-bottom: 34px;
+
+    @media (max-width: 540px) {
+        font-size: 27px;
+    }
 }
 
 .wrap .how-to-care-joyeria-more-care-tips p {
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -525,7 +551,7 @@
 }
 
 .wrap .how-to-care-joyeria-things-to-avoid h2 {
-    font-family: 'Noto Sans';
+    font-family: $font-family;
     font-style: normal;
     font-weight: 500;
     font-size: 36px;
@@ -534,10 +560,14 @@
     color: #000000;
     margin-bottom: 34px;
     margin-top: 112px;
+
+    @media screen and (max-width: 540px){
+        font-size: 27px;
+    }
 }
 
 .wrap .how-to-care-joyeria-things-to-avoid p {
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -571,8 +601,22 @@
     align-items: center
 }
 
-.wrap .how-to-care-joyeria-follow-these-steps .container-joyeria-how-to-clean .title-joyeria-how-to-clean {
-    margin-bottom: 120px
+.wrap .how-to-care-joyeria-follow-these-steps .container-joyeria-how-to-clean .title-joyeria-how-to-clean{
+    margin-bottom: 30px;
+}
+
+.wrap .how-to-care-joyeria-follow-these-steps .container-joyeria-how-to-clean .title-joyeria-how-to-clean h2{
+    font-family: $font-family;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 43px;
+    letter-spacing: 0em;
+    text-align: center;
+
+    @media screen and (max-width: 540px){        
+        font-size: 27px;
+    }
+
 }
 
 .wrap .how-to-care-joyeria-follow-these-steps .container-joyeria-how-to-clean .box-joyeria-how-to-clean {
@@ -580,7 +624,8 @@
     display: -moz-box;
     display: -ms-flexbox;
     display: flex;
-    margin-bottom: 105px
+    margin-top: 20px;
+    margin-bottom: 0px
 }
 
 @media (max-width: 540px) {
@@ -593,6 +638,17 @@
         flex-direction: column;
         margin: 0 10px
     }
+}
+
+.wrap .how-to-care-joyeria-follow-these-steps .container-joyeria-how-to-clean .box-joyeria-how-to-clean p{
+    font-family: $font-euclid;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: 0.025em;
+    text-align: center;
+    margin-bottom: 20px;
+
 }
 
 .wrap .how-to-care-joyeria-follow-these-steps .container-joyeria-how-to-clean .box-joyeria-how-to-clean>div {
@@ -640,29 +696,39 @@
 }
 
 .wrap .how-to-care-joyeria-care-e-maintenance span {
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 160%;
     text-align: center;
     letter-spacing: 0.025em;
-    color: #000000
+    color: #000000;
+
+    @media screen and (max-width: 540px){
+        font-family: $font-euclid;
+        font-size: 16px;
+    } 
 }
 
 .wrap .how-to-care-joyeria-care-e-maintenance h2 {
-    font-family: 'Noto Sans';
+    font-family: $font-family;
     font-style: normal;
     font-weight: 500;
-    font-size: 47px;
+    font-size: 27px;
     line-height: 120%;
     text-align: center;
     color: #000000;
-    margin-top: 110px
+    margin-top: 55px;
+
+    // @media screen and (max-width: 540px){
+    //     font-family: $font-euclid;
+    //     font-size: 16px;
+    // } 
 }
 
 .wrap .how-to-care-joyeria-care-e-maintenance p {
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -713,7 +779,7 @@
 }
 
 .wrap .how-to-care-joyeria-care-e-maintenance .box-care-e-maintenance>div h2 {
-    font-family: 'Noto Sans';
+    font-family: $font-family;
     font-style: normal;
     font-weight: 500;
     font-size: 27px;
@@ -721,6 +787,10 @@
     color: #000000;
     margin-bottom: 15px;
     text-align: left;
+
+    @media screen and (max-width: 540px){
+        font-size: 21px;
+    } 
 }
 
 @media (max-width: 1080px) {
@@ -732,7 +802,7 @@
 }
 
 .wrap .how-to-care-joyeria-care-e-maintenance .box-care-e-maintenance>div p {
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -756,11 +826,12 @@
     color: #000000;
     background: transparent;
     text-decoration: none;
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    max-width: 200px;
+    max-width: 230px;
+    height: 40px;
     padding: 10px 25px;
     margin-top: 10px;
     text-align: center;
@@ -808,13 +879,14 @@
 }
 
 .wrap .how-to-care-joyeria-sign-up .text-link-sign-up h2 {
-    font-family: 'Noto Sans';
+    font-family: $font-family;
     font-style: normal;
     font-weight: 500;
     font-size: 36px;
     line-height: 120%;
     text-align: center;
-    color: #000000
+    color: #000000;
+    margin: 20px 0;
 }
 
 @media (max-width: 540px) {
@@ -824,7 +896,7 @@
 }
 
 .wrap .how-to-care-joyeria-sign-up .text-link-sign-up p {
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -839,15 +911,17 @@
     color: #fff;
     background: #000000;
     text-decoration: none;
-    font-family: 'Noto Sans';
+    font-family: $font-euclid;
     font-style: normal;
     font-weight: 400;
-    font-size: 16px;
-    max-width: 200px;
+    font-size: 14px;
+    max-width: 220px;
+    height: 48px;
     padding: 10px 35px;
     margin-top: 10px;
     text-align: center;
-    border: 1px solid #000000
+    border: 1px solid #000000;
+    margin: 20px 0
 }
 
 @media (max-width: 540px) {
@@ -908,8 +982,8 @@
     .wrap .how-to-care-joyeria-caring-for-your .box-banner a img,
     .wrap .how-to-care-joyeria-deep-cleaning-your .box-banner a img,
     .wrap .how-to-care-joyeria-questions .box-banner a img {
-        width: 100%;
-        height: 45em !important;
+        // width: 100%;
+        // height: 45em !important;
     }
 }
 

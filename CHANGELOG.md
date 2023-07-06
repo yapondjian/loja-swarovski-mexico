@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Fixed
+- Correções LP Como Cuidar Bijuterias **vtex2171**
+
 ## [1.14.3] - 2023-07-04
 ## Fixed
 - Ajuste na lp BMW - funcionamento do header e ajustes de css na pagina **VTEX-2119**
