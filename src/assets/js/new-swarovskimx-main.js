@@ -563,6 +563,8 @@ let newSwarovskiDataLayer = {
     }
   }
 }
+
+$(window).on( "load", newSwarovskiHeader.init() )
 $doc.ready(function () {
   newSwarovskiMain.init();
   newSwarovskiHeader.init();

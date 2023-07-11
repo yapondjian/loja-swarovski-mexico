@@ -1,5 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
 
+
+@font-face {
+    font-family: 'ITC Novarese for Swarovski';
+    src: url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff2.css') format('woff2'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff.css') format('woff'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.ttf.css') format('truetype'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.svg#ITCNovareseforSwarovski-Md.css') format('svg');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Euclid Ignited';
+    src: url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff2.css') format('woff2'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff.css') format('woff'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.ttf.css') format('truetype'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.svg#EuclidIgnited-Regular.css') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
 .wrap {
     background: #F0EEE4
 }
@@ -75,25 +97,47 @@
     text-align: center;
     letter-spacing: 0.025em
 }
+.wrap .bmw-banners-text-top .bmw-top-text h2 {
+    font-family: 'ITC Novarese for Swarovski';
+    font-style: normal;
+    font-size: 61px;
+    font-weight: 500;
+    line-height: 61px;
+    letter-spacing: 0em;
+    text-align: center;
+}
 
 @media (max-width: 540px) {
     .wrap .bmw-banners-text-top .bmw-top-text h1 {
         font-size: 36px
     }
+    .wrap .bmw-banners-text-top .bmw-top-text h2 {
+        font-size: 36px;
+        line-height: 43px;
+    }
 }
 
 .wrap .bmw-banners-text-top .bmw-top-text p {
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 21px;
-    line-height: 140%
+    line-height: 29px;
+    letter-spacing: 0.025em;
+    text-align: center;
+}
+
+@media (max-width: 540px){
+    .wrap .bmw-banners-text-top .bmw-top-text p{
+        font-size: 21px;
+    }
 }
 
 .wrap .bmw-text-Illuminate {
     background: #F0EEE4;
     color: #000000;
     text-align: center;
-    margin-top: 120px
+    margin-top: 165px;
 }
 
 @media (max-width: 820px) {
@@ -117,24 +161,27 @@
 }
 
 .wrap .bmw-text-Illuminate h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
     font-size: 47px;
-    line-height: 120%
+    line-height: 56px;
+    letter-spacing: 0em;
+    text-align: center;
 }
 
 @media (max-width: 540px) {
     .wrap .bmw-text-Illuminate h2 {
-        font-size: 27px
+        font-size: 27px;
+        line-height: 32px;
     }
 }
 
 .wrap .bmw-text-Illuminate p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
+    font-weight: 500;
+    font-size: 21px;
     line-height: 160%;
     letter-spacing: 0.025em;
     max-width: 780px;
@@ -143,10 +190,18 @@
     margin: 0 auto
 }
 
+@media (max-width: 540px) {
+    .wrap .bmw-text-Illuminate p {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+    }
+}
+
 .wrap .bmw-video-behind-the-scenes {
     background: #F0EEE4;
     text-align: center;
-    padding: 56px 0px
+    padding: 55px 0px
 }
 
 @media (max-width: 540px) {
@@ -158,12 +213,13 @@
 }
 
 .wrap .bmw-video-behind-the-scenes h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
-    font-size: 36px;
+    font-size: 47px;
     line-height: 120%;
-    color: #000000
+    color: #000000;
+    margin-bottom: 30px;
 }
 
 @media (max-width: 540px) {
@@ -212,7 +268,7 @@
 }
 
 .wrap .bmw-text-tom-binder p {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
     font-size: 47px;
@@ -230,7 +286,7 @@
 }
 
 .wrap .bmw-text-tom-binder span {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
     font-size: 21px;
@@ -241,7 +297,9 @@
 
 @media (max-width: 540px) {
     .wrap .bmw-text-tom-binder span {
-        font-size: 21px
+        font-size: 21px;
+        font-weight: 400;
+        line-height: 29px;
     }
 }
 
@@ -346,36 +404,37 @@
 }
 
 .wrap .bmw-precision-redefined .text-precision-redefined span {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 140%;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     color: #000000
 }
 
 .wrap .bmw-precision-redefined .text-precision-redefined h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
-    font-size: 36px
+    font-size: 36px;
+    line-height: 43px;
 }
 
 @media (max-width: 540px) {
     .wrap .bmw-precision-redefined .text-precision-redefined h2 {
         font-size: 21px;
-        line-height: 45px
+        line-height: 25px;
     }
 }
 
 .wrap .bmw-precision-redefined .text-precision-redefined p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    line-height: 160%;
+    line-height: 26px;
     letter-spacing: 0.025em;
     margin-top: 35px;
     margin-bottom: 35px
@@ -383,7 +442,8 @@
 
 @media (max-width: 540px) {
     .wrap .bmw-precision-redefined .text-precision-redefined p {
-        margin-top: 20px
+        margin-top: 20px;
+        line-height: 22px;
     }
 }
 
@@ -476,44 +536,46 @@
 }
 
 .wrap .bmw-matters-of-perfection .text-matters-of-perfection span {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 140%;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     color: #000000
 }
 
 .wrap .bmw-matters-of-perfection .text-matters-of-perfection h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
-    font-size: 36px
+    line-height: 43px;
+    font-size: 36px;
 }
 
 @media (max-width: 540px) {
     .wrap .bmw-matters-of-perfection .text-matters-of-perfection h2 {
         font-size: 21px;
-        line-height: 45px
+        line-height: 25px
     }
 }
 
 .wrap .bmw-matters-of-perfection .text-matters-of-perfection p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 160%;
-    letter-spacing: 0.025em;
+    letter-spacing: 0.4px;
     margin-top: 35px;
     margin-bottom: 35px
 }
 
 @media (max-width: 540px) {
     .wrap .bmw-matters-of-perfection .text-matters-of-perfection p {
-        margin-top: 20px
+        margin-top: 20px;
+        line-height: 22px;
     }
 }
 
@@ -606,36 +668,37 @@
 }
 
 .wrap .bmw-look-at-crystal .text-look-at-crystal span {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 140%;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     color: #000000
 }
 
 .wrap .bmw-look-at-crystal .text-look-at-crystal h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
-    font-size: 36px
+    font-size: 36px;
+    line-height: 43px;
 }
 
 @media (max-width: 540px) {
     .wrap .bmw-look-at-crystal .text-look-at-crystal h2 {
         font-size: 21px;
-        line-height: 45px
+        line-height: 25px;
     }
 }
 
 .wrap .bmw-look-at-crystal .text-look-at-crystal p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    line-height: 160%;
+    line-height: 26px;
     letter-spacing: 0.025em;
     margin-top: 35px;
     margin-bottom: 35px
@@ -643,7 +706,8 @@
 
 @media (max-width: 540px) {
     .wrap .bmw-look-at-crystal .text-look-at-crystal p {
-        margin-top: 20px
+        margin-top: 20px;
+        line-height: 22px;
     }
 }
 
@@ -736,36 +800,37 @@
 }
 
 .wrap .bmw-force-of-luxury .text-force-of-luxury span {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 140%;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    color: #000000
+    color: #000000;
 }
 
 .wrap .bmw-force-of-luxury .text-force-of-luxury h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
-    font-size: 36px
+    font-size: 36px;
+    line-height: 43px;
 }
 
 @media (max-width: 540px) {
     .wrap .bmw-force-of-luxury .text-force-of-luxury h2 {
         font-size: 21px;
-        line-height: 45px
+        line-height: 25px;
     }
 }
 
 .wrap .bmw-force-of-luxury .text-force-of-luxury p {
-    font-family: 'Noto Sans';
+    font-family: 	'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    line-height: 160%;
+    line-height: 26px;
     letter-spacing: 0.025em;
     margin-top: 35px;
     margin-bottom: 35px
@@ -795,7 +860,7 @@
     -webkit-box-align: center;
     -moz-box-align: center;
     -ms-flex-align: center;
-    align-items: center
+    align-items: center;
 }
 
 @media (max-width: 540px) {
@@ -807,19 +872,19 @@
         -ms-flex-direction: column;
         flex-direction: column;
         padding: 55px 10px;
-        margin: 0px 0px
+        margin: 0px 0px;
     }
 }
 
 .wrap .bmw-collaboration p {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
     font-size: 47px;
     line-height: 120%;
     max-width: 780px;
     width: 100%;
-    height: auto
+    height: auto;
 }
 
 @media (max-width: 540px) {
@@ -829,20 +894,32 @@
 }
 
 .wrap .bmw-collaboration span {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
     font-size: 21px;
-    line-height: 140%;
+    line-height: 29px;
     text-align: center;
+    letter-spacing: 0.025em;
     color: #000000;
     max-width: 780px;
-    width: 100%
+    width: 100%;
+    &:nth-child(2){
+        font-family: 'ITC Novarese for Swarovski';
+        font-size: 21px;
+    }
+    &:nth-child(4){
+        font-family: 'Euclid Ignited';
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+    }
 }
 
 @media (max-width: 540px) {
     .wrap .bmw-collaboration span {
-        font-size: 21px
+        font-size: 16px;
+        font-weight: 400;
     }
 }
 
@@ -850,10 +927,11 @@
     color: #000000;
     background: transparent;
     text-decoration: none;
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
+    line-height: 140%;
     max-width: 300px;
     padding: 12px 65px;
     margin-top: 10px;
@@ -1154,7 +1232,7 @@
 }
 
 .wrap .bmw-world-of-swarovski h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
     font-size: 47px;
@@ -1223,20 +1301,29 @@
 .wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 p,
 .wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 p,
 .wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 160%;
-    letter-spacing: 0.025em;
-    margin-top: 34px;
+    letter-spacing: 0.4px;
+    margin-top: 124px;
     color: #000000;
+    @media (max-width: 540px) {
+        margin-top: 100px;
+    }
     @media(min-width:1081px){
         min-height: 103px;
     }
     @media(min-width:1470px){
         min-height: 140px;
     }
+}
+
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 img,
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 img,
+.wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 img {
+    margin-bottom: 34px;
 }
 
 .wrap .bmw-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 a,
@@ -1279,6 +1366,30 @@
     -webkit-box-direction: normal;
     padding: 55px;
     text-align: center;
+}
+
+@media (max-width: 540px) {
+    .wrap .bmw-club-receive .text-link-sign-up {
+        padding: 21px;
+        h2{
+            font-family: 'ITC Novarese for Swarovski';
+            font-size: 21px !important;
+            font-weight: 500;
+            line-height: 25px;
+            letter-spacing: 0em;
+            text-align: center;
+            margin-bottom: 21px;
+        }
+
+        a{
+            font-family: 'Euclid Ignited';
+            font-size: 14px;
+            font-weight: 600 !important;
+            line-height: 20px;
+            letter-spacing: 0.025em;
+            text-align: center;
+        }
+    }
 }
 
 @media (max-width: 820px) {
@@ -1367,7 +1478,7 @@
 
 .footer-newsletter {
     width: inherit !important;
-    background-color: #fff;
+    background-color: #F0EEE4;
 }
 
 #footer-news-email {
