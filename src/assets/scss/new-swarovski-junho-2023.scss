@@ -6960,7 +6960,7 @@
 
 .home-collection-season.prateleira-one {
     width: 100%;
-    background-color: #fff;
+    // background-color: #fff;
     padding-top: 55px;
 }
 
@@ -10974,6 +10974,7 @@ section.home-headline-secound a {
 .home-banner--principal {
     width: 100%;
     height: 100vh;
+    max-height: 700px;
     margin: 0 0px!important;
 }
 
@@ -11071,7 +11072,7 @@ section.home-headline-secound a {
 }
 
 .banner-principal__actions {
-    margin-left: 100px;
+    margin-left: 120px;
 }
 
 .banner-principal__actions .btn + .btn {
@@ -11146,6 +11147,7 @@ section.home-headline-secound a {
     z-index: 1;
     height: 100%;
     display: flex;
+    max-width: 756px;
     flex-direction: column;
     justify-content: center;
     padding-right: 120px;
@@ -11159,6 +11161,7 @@ section.home-headline-secound a {
 
     @media screen and (min-width: 1920px){
         padding-left: 220px;
+        max-width: 756px;
     }
 }
 
@@ -11228,7 +11231,7 @@ section.home-headline-secound a {
 
     .banner-principal__content {
         width:100%;
-        top: 160px;
+        // top: 160px;
     }
 
     .banner-principal__title {
@@ -11365,6 +11368,9 @@ section.home-headline-secound a {
                 img{
                     max-height: 334px!important;
                     height: 100%!important;
+                    position: absolute;
+                    width: auto;
+                    right: 0;
                 }
             }
         } 
