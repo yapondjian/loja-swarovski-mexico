@@ -1,4 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+@font-face {
+    font-family: 'ITC Novarese for Swarovski';
+    src: url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff2.css')format('woff2'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff.css')format('woff'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.ttf.css')format('truetype'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.ttf.svg#ITCNovareseforSwarovski-Md.css')format('svg');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Euclid Ignited';
+    src: url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff2.css')format('woff2'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff.css')format('woff'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.ttf.css')format('truetype'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.ttf.svg#EuclidIgnited-Regular.css')format('svg');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@import "config";
 
 .wrap {
     background: #F0EEE4
@@ -25,6 +47,9 @@
 .wrap .adidas-banners-text-top .box-banner {
     width: 100%;
     height: auto
+}
+.wrap .adidas-banners-text-top .box-banner img{
+    width: 100%;
 }
 
 .wrap .adidas-banners-text-top .box-banner:first-child {
@@ -76,19 +101,20 @@
 }
 
 .wrap .adidas-banners-text-top .adidas-top-text h1 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     color: #FFFFFF;
     font-weight: 500;
     font-size: 61px;
     line-height: 100%;
     text-align: center;
-    letter-spacing: 0.025em
+    letter-spacing: 0em;
 }
 
 @media (max-width: 540px) {
     .wrap .adidas-banners-text-top .adidas-top-text h1 {
-        font-size: 36px
+        font-size: 36px;
+        line-height: 43px;
     }
 }
 
@@ -121,24 +147,29 @@
 }
 
 .wrap .adidas-text-crystal p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     text-align: left;
-    line-height: 160%;
     letter-spacing: 0.025em;
     max-width: 780px;
     width: 100%;
     height: auto;
     margin: 0 auto;
     padding: 0 10px;
-    margin-bottom: 40px
+    margin-bottom: 40px;
+    line-height: 26px;
+    letter-spacing: 0.025em;
+    text-align: center;
+
 }
 
 @media (max-width: 540px) {
     .wrap .adidas-text-crystal p {
-        text-align: center
+        text-align: center;
+        line-height: 22px;
+
     }
 }
 
@@ -146,14 +177,17 @@
     color: #000000;
     background: transparent;
     text-decoration: none;
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    max-width: 300px;
-    padding: 12px 100px;
-    margin-top: 10px;
-    border: 1px solid #000000
+    margin: 10px auto 0;
+    border: 1px solid #000000;  
+    width: 230px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .wrap .adidas-performance,
@@ -223,7 +257,12 @@
         margin-bottom: 55px
     }
 }
-
+.wrap .adidas-performance .box-banner a,
+.wrap .adidas-sparks .box-banner a,
+.wrap .adidas-zone-of-precision .box-banner a,
+.wrap .adidas-joy-and-light .box-banner a{
+    display: flex;
+}
 @media (max-width: 1280px) {
     .wrap .adidas-performance .box-banner,
     .wrap .adidas-sparks .box-banner,
@@ -330,24 +369,26 @@
 .wrap .adidas-sparks .adidas-box-text span,
 .wrap .adidas-zone-of-precision .adidas-box-text span,
 .wrap .adidas-joy-and-light .adidas-box-text span {
-    font-family: "Noto Sans";
+    font-family: "Euclid Ignited";
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    line-height: 140%;
+    line-height: 22px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #000000
-}
+    color: #000000;
+    }
 
 .wrap .adidas-performance .adidas-box-text h2,
 .wrap .adidas-sparks .adidas-box-text h2,
 .wrap .adidas-zone-of-precision .adidas-box-text h2,
 .wrap .adidas-joy-and-light .adidas-box-text h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
-    font-size: 36px
+    font-size: 36px;
+    line-height: 43px;
+    letter-spacing: 0em;
 }
 
 @media (max-width: 540px) {
@@ -358,7 +399,8 @@
     .wrap .adidas-joy-and-light .adidas-box-text h2 {
         font-size: 21px;
         margin-top: 10px;
-        line-height: 20px
+        line-height: 20px;
+        line-height: 25px;
     }
 }
 
@@ -366,14 +408,14 @@
 .wrap .adidas-sparks .adidas-box-text p,
 .wrap .adidas-zone-of-precision .adidas-box-text p,
 .wrap .adidas-joy-and-light .adidas-box-text p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    line-height: 160%;
+    line-height: 26px;
     letter-spacing: 0.025em;
     margin-top: 35px;
-    margin-bottom: 35px
+    margin-bottom: 35px;
 }
 
 @media (max-width: 540px) {
@@ -382,7 +424,8 @@
     .wrap .adidas-sparks .adidas-box-text p,
     .wrap .adidas-zone-of-precision .adidas-box-text p,
     .wrap .adidas-joy-and-light .adidas-box-text p {
-        margin-top: 20px
+        margin-top: 20px;
+        line-height: 22px;
     }
 }
 
@@ -585,27 +628,28 @@
     }
 }
 
-.wrap .adidas-world-of-swarovski h2 {
-    font-family: 'Noto Sans';
+.wrap .adidas-world-of-swarovski > h2 {
+    font-family: 'ITC Novarese for Swarovski';
     font-style: normal;
     font-weight: 500;
-    font-size: 21px;
+    font-size: 47px;
     text-align: center;
-    text-align: left;
-    line-height: 120%;
+    line-height: 56px;
     color: #000000;
     margin-top: 50px;
+    letter-spacing: 0em;
 }
 
 @media (max-width: 820px) {
-    .wrap .adidas-world-of-swarovski h2 {
-        font-size: 27px
+    .wrap .adidas-world-of-swarovski > h2 {
+        font-size: 27px;
+        line-height: 32px;
+        letter-spacing: 0em;
     }
 }
 
 @media (max-width: 540px) {
-    .wrap .adidas-world-of-swarovski h2 {
-        font-size: 27px;
+    .wrap .adidas-world-of-swarovski > h2 {
         margin-top: 35px;
         text-align: left
     }
@@ -663,24 +707,44 @@
     max-width: 100% !important;
 }
 }
+@media(max-width:540px){
+    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 img,
+    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 img,
+    .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 img{
+        width: 100%;
+    }
+}
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 h2,
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 h2,
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 h2{
+font-family: "ITC Novarese for Swarovski";
+font-size: 27px;
+font-weight: 500;
+line-height: 32px;
+letter-spacing: 0em;
+text-align: left;
+margin-top: 50px;
+}
 
 .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 p,
 .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 p,
 .wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    line-height: 160%;
     letter-spacing: 0.025em;
     margin-top: 34px;
     color: #000000;
     min-height: 103px;
+    line-height: 26px;
+
     @media(max-width:1470px){
         min-height: 140px;
     }
     @media(max-width:1080px){
         min-height: unset !important;
+        line-height: 22px;
     }
 }
 
@@ -690,15 +754,20 @@
     color: #000000;
     background: transparent;
     text-decoration: none;
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    max-width: 200px;
-    padding: 10px 0px;
     margin-top: 10px;
     text-align: center;
-    border: 1px solid #000000
+    border: 1px solid #000000;
+    line-height: 22px;
+    letter-spacing: 0.025em;
+    width: 230px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .wrap .adidas-club-receive {
@@ -724,8 +793,49 @@
     -webkit-box-direction: normal;
     padding: 54px;
     text-align: center;
+    @media(max-width:540px){
+        width: 100%;
+        max-width: 333px !important;
+        padding: 21px 0 !important;
+    }
 }
-
+.wrap .adidas-club-receive .text-link-sign-up h2{
+    font-family: 'ITC Novarese for Swarovski';
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 43px;
+    letter-spacing: 0em;
+    text-align: center;
+    margin-bottom: 21px;
+    @media(max-width:540px){
+        font-size: 21px;
+        line-height: 25px;
+        letter-spacing: 0em;
+    }
+}
+.wrap .adidas-club-receive .text-link-sign-up p{
+    font-family: 'Euclid Ignited';
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: 0.025em;
+    text-align: center;
+    margin-bottom: 34px;
+    @media(max-width:540px){
+        font-size: 16px;
+        line-height: 22px;
+    }
+}
+@media(max-width:540px){
+    .wrap .adidas-club-receive .text-link-sign-up>a{
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 48px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
 @media (max-width: 820px) {
     .wrap .adidas-club-receive {
         margin: 30px 10px
@@ -743,10 +853,10 @@
         display: none
     }
 }
-
+.wrap .adidas-club-receive .box-banner,
 .wrap .adidas-club-receive .box-banner a img {
-    width: 100%;
-    height: 25em;
+    height: 334px !important;
+    width: 551px !important;
 }
 
 .wrap .adidas-club-receive .text-image-club-receive {
@@ -810,65 +920,94 @@
     color: #000000
 }
 
-.footer.footer {
-    background-color: #fff !important;
+// COLEÇÃO
+
+.swa-product-shelf .slick-initialized {
+    display: flex;
+    align-items: center;
 }
 
-.footer-newsletter {
-    width: inherit !important;
-    background-color: #fff;
+.slick-slide {
+    margin: 0 5px;
 }
 
-#footer-news-email {
-    max-width: 29.96193vw !important;
+.slick-initialized .slick-prev {
+    display: none !important
 }
 
-#footer-news-submit {
-    width: 315px !important;
+.swa-product-shelf .slick-initialized .slick-next {
+    height: 40px;
+    background-color: black;
+    color: #fff;
+    border: 0;
+    font-size: 0px;
+    position: relative;
+    left: -15px;
 }
 
-@media (max-width: 1450px) {
-    #footer-news-email {
-        font-size: 16px;
-        height: 54px;
-        width: 410px !important;
+.swa-product-shelf .slick-initialized .slick-next:after {
+    content: "";
+    background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+    width: 20px;
+    height: 20px;
+    display: block;
+    filter: invert(75%);
+}
+
+.slick-slide .swa-product-tile-wrapper .swa-product-tile .prateleira-categoria--foto img {
+    margin: 0 auto;
+}
+
+
+.swa-product-shelf .slick-initialized .slick-prev {
+    height: 40px;
+    background-color: black;
+    color: #fff;
+    border: 0;
+    font-size: 0px;
+    position: relative;
+    left: 15px;
+    z-index: 999;
+    transform: rotate(180deg);
+    display: block !important
+}
+
+.swa-product-shelf .slick-initialized .slick-prev:after {
+    content: "";
+    background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+    width: 20px;
+    height: 20px;
+    display: block;
+    filter: invert(75%);
+}
+
+.slick-slide .swa-product-tile-wrapper .swa-product-tile .prateleira-categoria--foto img {
+    margin: 0 auto;
+}
+.swa-product-tile__information__title.swa-labelflex-sans--small-strong {
+    min-height: 32px;
+}
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 img, 
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 img, 
+.wrap .adidas-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 img{
+    width: 100%;
+}
+@media (max-width: 640px) {
+    .wrap .kristallwelten-banners-link-top .slick-carousel-top-mob {
+        display: block
     }
-}
-
-@media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .sy-header__nav--menu ul .menu-item__first-level a {
-        line-height: 1.31772vw;
-        text-transform: capitalize !important;
+    .wrap .kristallwelten-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-01 img,
+    .wrap .kristallwelten-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-02 img,
+    .wrap .kristallwelten-world-of-swarovski .world-of-swarovskil-images-links .world-of-swarovskil-images-links-03 img {
+        width: 100%;
     }
-}
-
-.sy-header__nav--menu ul .menu-item__first-level a {
-    line-height: 1.31772vw;
-    text-transform: capitalize !important;
-}
-
-@media (max-width: 900px) {
-    #footer-news-submit {
-        width: 70px !important;
+    .wrap .kristallwelten-banners-text-Wonderland .text-link-wonderland h2{
+        font-size: 21px;
+        line-height: 25px;
+        letter-spacing: 0em;
     }
-
-    #footer-news-email {
-        max-width: 75.96193vw !important;
-        height: 44px !important;
-    }
-}
-
-@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .footer-infos>div a {
-        margin-left: 3.66032vw;
-        display: inline-flex !important;
-    }
-}
-
-@media screen and (min-width: 1081px) and (max-width: 5000px){
-    .sy-header__nav--menu ul .menu-item__second-level a {
-        line-height: 1.0981vw;
-        text-transform: capitalize !important;
+    .wrap .kristallwelten-banners-text-Wonderland .text-link-wonderland p{
+        line-height: 22px;
     }
 }
 
