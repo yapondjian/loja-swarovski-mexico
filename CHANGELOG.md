@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+## [1.15.0] - 2023-07-12
+## Fixed
+- Ajuste de css e js na lp ADIDAS **VTEX-2123**
+
+## [1.14.4] - 2023-07-11
+## Fixed
+- Ajuste de css na home - fonte e posicionamento **VTEX-2220**
 
 ## [1.14.3] - 2023-07-04
 ## Fixed
