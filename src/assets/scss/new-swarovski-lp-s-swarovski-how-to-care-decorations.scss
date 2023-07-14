@@ -443,6 +443,10 @@
         font-size: 27px;
         line-height: 32px;
     }
+    .wrap .how-to-care-decorations-follow-these-steps .container-decorations-how-to-clean .title-decorations-how-to-clean h2{
+        font-size: 27px !important;
+        line-height: 32px !important;
+    }
 }
 
 .wrap .how-to-care-decorations-how-to-clean .container-decorations-how-to-clea .box-decorations-how-to-clean {
@@ -642,7 +646,15 @@
 
 .wrap .how-to-care-decorations-follow-these-steps .container-decorations-how-to-clean .title-decorations-how-to-clean {
     margin-bottom: 120px;
-    &:span{
+    h2{
+        font-family: 'ITC Novarese for Swarovski';
+        font-size: 47px;
+        font-weight: 500;
+        line-height: 56px;
+        letter-spacing: 0em;
+        text-align: center;
+    }
+    span{
         font-family: 'Euclid Ignited';
         font-size: 16px;
         font-weight: 400;
