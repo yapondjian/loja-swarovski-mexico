@@ -1,0 +1,902 @@
+@font-face {
+    font-family: "Noto Sans";
+    src: url("/arquivos/NotoSans.woff2.css") format("woff2"), url("/arquivos/NotoSans.woff.css") format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Noto Sans Bold";
+    src: url("/arquivos/NotoSans-Bold.woff2.css") format("woff2"), url("/arquivos/NotoSans-Bold.woff.css") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Noto Serif";
+    src: url("/arquivos/NotoSerif.woff2.css") format("woff2"), url("/arquivos/NotoSerif.woff.css") format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Noto Serif Bold";
+    src: url("/arquivos/NotoSerif-Bold.woff2.css") format("woff2"), url("/arquivos/NotoSerif-Bold.woff.css") format("woff");
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ITC Novarese for Swarovski';
+    src: url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff2.css') format('woff2'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff.css') format('woff'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.ttf.css') format('truetype'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.svg#ITCNovareseforSwarovski-Md.css') format('svg');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Euclid Ignited';
+    src: url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff2.css') format('woff2'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff.css') format('woff'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.ttf.css') format('truetype'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.svg#EuclidIgnited-Regular.css') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.productEp.--lp-campaign {
+    .wrap {
+        // .sy-header{}
+
+        .home-top-teaser {
+            position: relative;
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: center;
+            -moz-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            align-items: center;
+
+            .banner-image-desk {
+                display: block;
+                position: unset;
+
+                @media screen and (max-width: 993px) {
+                    display: none;
+
+                }
+
+                a {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    
+                    img {
+                        object-fit: cover;
+                        max-width: 100%;
+                        background-color: #f8f5f6;
+                    
+                    }
+                }
+                
+            }
+
+            .banner-image-mobile {
+                display: none;
+                width: 100%;
+
+                @media screen and (min-width: 100px) and (max-width: 992px) {
+                    display: block;
+
+                }
+
+                a {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+
+                    }
+                }
+            }
+
+            .banner-text {
+                position: absolute;
+                width: 40%;
+                height: unset;
+                top: 50%;
+                left: 10%;
+                transform: translate(-10%, -50%);
+                padding: 0;
+            
+                @media screen and (min-width: 768px) and (max-width: 992px) {
+                    width: 80%;
+
+                }
+            
+                @media screen and (min-width: 100px) and (max-width: 767px) {
+                    text-align: center;
+                    width: 100%;
+                    top: unset;
+                    left: unset;
+                    bottom: 0;
+                    transform: unset;
+                    padding: 0 2.56667vw 52px;
+
+                }
+
+                h2 {
+                    font-family: 'ITC Novarese for Swarovski', serif;
+                    font-size: 61px;
+                    font-weight: 500;
+                    line-height: 61px;
+                    letter-spacing: 0em;
+
+                    @media screen and (min-width: 100px) and (max-width: 992px) {
+                        font-size: 36px;
+                        line-height: 43px;
+                        text-align: center;
+
+                    }
+                    
+                }
+
+                p {
+                    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                    font-size: 21px;
+                    font-weight: 400;
+                    line-height: 29px;
+                    letter-spacing: 0.025em;
+                    margin: 0 0 34px;
+
+                    @media screen and (min-width: 100px) and (max-width: 992px) {
+                        text-align: center;
+
+                    }
+
+                }
+               
+                a {
+                    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                    color: #fff;
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 40px;
+                    letter-spacing: 0.025em;
+                    text-align: center;
+                    background-color: #000;
+                    width: 230px;
+                    padding: 0;
+
+               }
+
+            }
+        }
+
+        >.home {
+            width: 100%;
+            padding: 55px 4.16667vw;
+
+            @media screen and (min-width: 100px) and (max-width: 992px) {
+                padding: 34px 4.16667vw;
+
+            }
+
+            .brand-headline {
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: flex;
+                -webkit-box-pack: center;
+                -moz-box-pack: center;
+                -ms-flex-pack: center;
+                justify-content: center;
+                -webkit-box-align: center;
+                -moz-box-align: center;
+                -ms-flex-align: center;
+                align-items: center;
+                -webkit-box-orient: vertical;
+                -webkit-box-direction: normal;
+                -moz-box-orient: vertical;
+                -moz-box-direction: normal;
+                -ms-flex-direction: column;
+                flex-direction: column;
+                max-width: 1024px;
+                width: 100%;
+                padding: 0;
+                margin: 0 auto;
+                
+                @media screen and (min-width: 100px) and (max-width: 992px) {
+                    max-width: unset;
+
+                }
+                
+                h1 {
+                    width: 100%;
+                    font-family: 'ITC Novarese for Swarovski', serif;
+                    font-size: 47px;
+                    font-weight: 500;
+                    line-height: 56px;
+                    letter-spacing: 0em;
+                    color: #000;
+                    text-align: center;
+                    margin: 0 0 34px; 
+
+                    @media screen and (min-width: 100px) and (max-width: 992px) {
+                        font-size: 27px;
+                        line-height: 32px;
+                        
+                    }
+                }
+
+                p {
+                    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 26px;
+                    letter-spacing: 0.025em;
+                    text-align: center;
+                    width: 100%;
+                    max-width: unset;
+                    margin: 0;
+
+                }
+                
+            }
+        }
+
+        .lp-m--full-banner{
+            padding: 55px 4.16667vw;
+
+            @media screen and (min-width: 100px) and (max-width: 992px) {
+                padding: 0;
+
+            }
+    
+            &.--first-full-banner{
+                padding: 0 4.16667vw;
+
+            }
+
+            &.--second-full-banner{
+                display: none;
+
+                @media screen and (min-width: 100px) and (max-width: 992px) {
+                    padding: 34px 4.16667vw;
+
+                }
+            }
+    
+            .box-banner{
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: flex;
+                -webkit-box-pack: center;
+                -moz-box-pack: center;
+                -ms-flex-pack: center;
+                justify-content: center;
+    
+                a{
+                    display: block;
+                    font-size: 0;
+
+                    img{
+                        max-width: 1024px;
+                        width: 100%;
+                        height: auto;
+                    }
+                }
+            }
+        }
+
+        >.title{
+            max-width: 1024px;
+            width: 100%;
+            text-align: center;
+            padding: 55px 0;
+            margin: 0 auto;
+
+            @media screen and (min-width: 993px) and (max-width: 1366px) {
+                padding: 55px 4.16667vw;
+
+            }
+        
+            @media screen and (min-width: 100px) and (max-width: 992px) {
+                max-width: unset;
+                padding: 34px 4.16667vw;
+                margin: 0;
+
+            }
+
+            &.--second-title,
+            &.--fourth-title,
+            &.--sixth-title,
+            &.--eighth-title{
+                display: none;
+
+            }
+
+            h2{
+                font-family: 'ITC Novarese for Swarovski', serif;
+                font-style: normal;
+                font-weight: 500;
+                font-size: 47px;
+                line-height: 56px;
+                letter-spacing: 0em;
+                margin-bottom: 34px;
+            
+            }
+            
+            p{
+                font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                font-style: normal;
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 26px;
+                letter-spacing: 0.025em;
+                text-align: center;
+            
+            }
+        }
+
+        .big-shelf {
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: center;
+            -moz-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            // max-width: none!important;
+            background-color: #fff;
+            max-width: unset;
+            padding: 55px 4.16667vw;
+            gap: 7%;
+            
+            @media screen and (min-width: 100px) and (max-width: 922px) {
+                flex-direction: column-reverse;
+                // flex-direction: column;
+                grid-template-columns: 1fr;
+                padding: 34px 4.16667vw;
+                gap: 13px;
+
+            }
+
+            &-left{
+                @media screen and (min-width: 100px) and (max-width: 922px) {
+                    margin: 0;
+                    order: 1;
+
+                }
+            }
+
+            &-right{
+                @media screen and (min-width: 100px) and (max-width: 922px) {
+                    margin: 0;
+
+                }
+            }
+
+            &.--fifth-big-shelf{
+                .big-shelf-left{
+                    order: 0;
+
+                }
+            }
+
+            a {
+                font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                font-style: normal;
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 22px;
+                letter-spacing: 0.025em;
+                color: #000000;
+            
+                u{
+                    text-decoration: none;
+
+                }
+            }
+            
+            p {
+                font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 26px;
+                letter-spacing: 0.025em;
+                margin: 21px 0;
+
+            }
+            
+        }
+
+        >.home-prateleira {
+            width: 100%;
+            max-width: unset;
+            margin: 55px auto !important;
+
+            .swa-product-shelf{
+
+                .slick-initialized{
+                    display: block;
+                    position: relative;
+                    max-width: 1450px;
+                    // max-width: 1610px;
+                    padding: 0 4.16667vw;
+                    margin: 0 auto;
+
+                    .slick-list{
+                        
+                        .slick-track{
+                            margin: 0;
+                        
+                            // @media screen and (min-width: 1024px) {
+                            //     min-width: 1024px;
+            
+                            // }
+                            
+                            >.slick-slide{
+                                
+                                // @media screen and (min-width: 1281px) {
+                                //     &:nth-child(-n+3){
+                                //         min-width: 300px;
+                                //     }
+                
+                                // }
+    
+                                // @media screen and (min-width: 1024px) and (max-width: 1280px) {
+                                //     &:nth-child(-n+3){
+                                //         min-width: 200px;
+                                //     }
+                
+                                // }
+    
+                                .prateleira-categoria--foto{
+                                    min-height: 220px;
+        
+                                    @media screen and (min-width: 100px) and (max-width: 922px) {
+                                        min-height: unset;
+                    
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .banner-e-texto-com-cta{
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: center;
+            -moz-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            max-width: 1450px;
+            padding: 55px 0;
+            margin: 0 auto;
+
+            @media screen and (min-width: 993px) and (max-width: 1366px) {
+                padding: 55px 4.16667vw;
+
+            }
+
+            @media screen and (min-width: 100px) and (max-width: 922px) {
+                flex-wrap: wrap;
+                align-items: flex-start;
+                justify-content: center;
+                max-width: unset;
+                padding: 34px 4.16667vw;
+
+            }
+    
+            &.--banner-d-left{
+                display: none;
+                -webkit-box-pack: flex-start;
+                -moz-box-pack: flex-start;
+                -ms-flex-pack: flex-start;
+                justify-content: flex-start;
+
+                >.box{
+                    padding: 0 0 0 7%;
+
+                    @media screen and (min-width: 100px) and (max-width: 922px) {
+                        padding: 0;
+    
+                    }
+                }
+            }
+
+            &.--banner-d-right{
+                -webkit-box-pack: flex-end;
+                -moz-box-pack: flex-end;
+                -ms-flex-pack: flex-end;
+                justify-content: flex-end;
+
+                >.box{
+                    padding: 0 7% 0 0;
+
+                    @media screen and (min-width: 100px) and (max-width: 922px) {
+                        padding: 0;
+    
+                    }
+                }
+            }
+    
+            .box{
+                display: -webkit-box;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: flex;
+                -webkit-box-pack: center;
+                -moz-box-pack: center;
+                -ms-flex-pack: center;
+                justify-content: center;
+                max-width: 483px;
+                width: 100%;
+                background-color: transparent;
+                margin: 0;
+                
+                @media screen and (min-width: 100px) and (max-width: 922px) {
+                    max-width: unset;
+                    align-items: flex-start;
+                    order: 2;
+
+                }
+    
+                .text_top{
+                    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 22px;
+                    letter-spacing: 0.05em;
+                    text-transform: uppercase;
+                    margin: 0 0 8px;
+
+                }
+            
+                h2{
+                    font-family: 'ITC Novarese for Swarovski', serif;
+                    font-size: 36px;
+                    font-weight: 500;
+                    line-height: 43px;
+                    letter-spacing: 0em;
+                    margin: 0 0 21px;
+
+                }
+
+                p{
+                    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                    font-size: 16px;
+                    margin-bottom: 34px;
+                    font-weight: 400;
+                    line-height: 26px;
+                    letter-spacing: 0.025em;
+
+                    @media screen and (min-width: 100px) and (max-width: 922px) {
+                        line-height: 22px;
+                        text-align: left;
+    
+                    }
+
+                }
+    
+                a{
+                    margin: 0;
+
+                }
+    
+            }
+
+            .box-banner{
+                max-width: 726px;
+                width: 100%;
+                background: transparent;
+                
+                @media screen and (min-width: 100px) and (max-width: 922px) {
+                    max-width: unset;
+                    margin: 0 0 35px;
+
+                }
+
+                a{
+                    display: block;
+
+                    img{
+                        width: 100%;
+                        height: auto;
+
+                    }
+                }
+    
+            }
+        }
+
+        .home-collection-season{
+            text-align: center;
+            max-width: 1450px;
+            padding: 55px 0;
+            margin: 0 auto !important;
+
+            @media screen and (min-width: 993px) and (max-width: 1366px) {
+                padding: 55px 4.16667vw;
+
+            }
+            
+            @media screen and (min-width: 100px) and (max-width: 922px) {
+                padding: 34px 4.16667vw;
+
+            }
+
+            .home-collection-titulo{
+                font-family: 'ITC Novarese for Swarovski', serif;
+                font-size: 47px;
+                font-weight: 500;
+                line-height: 56px;
+                letter-spacing: 0em;
+                margin: 0 0 34px;
+
+                @media screen and (min-width: 100px) and (max-width: 992px) {
+                    font-size: 27px;
+                    line-height: 32px;
+
+                }
+
+            }
+
+            .home-collecion-paragraph{
+                font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 26px;
+                letter-spacing: 0.025em;
+                text-align: center;
+                margin: 0 0 34px;
+
+            }
+
+            .home-collecion-cta{
+                display: inline-block;
+                color: #000;
+                font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 40px;
+                letter-spacing: 0.025em;
+                text-align: center;
+                text-decoration: none;
+                width: 230px;
+                border: 1px solid #000;
+                margin: 0 0 55px;
+
+            }
+
+            >div{
+                max-width: unset;
+                margin: 0 auto;
+                gap: 55px;
+
+                @media screen and (min-width: 100px) and (max-width: 922px) {
+                    padding: 0;
+                    gap: 34px;
+    
+                }
+
+                >div{
+                    
+                    .box-banner{
+                        width: 100%;
+                        margin: 0 0 34px;
+
+                        a{
+                            width: 100%;
+                            height: 100%;
+
+                            // img{
+
+                            // }
+                        }
+                    }
+
+                    h2{
+                        font-family: 'ITC Novarese for Swarovski', serif;
+                        font-size: 27px;
+                        font-weight: 500;
+                        line-height: 32px;
+                        letter-spacing: 0em;
+                        text-align: left;
+                        min-height: unset;
+                        margin: 0 0 34px;
+
+                    }
+
+                    p{
+                        min-height: unset;
+                        height: auto;
+                        margin: 0;
+
+                        &:first-of-type{
+                            font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                            font-size: 16px;
+                            font-weight: 400;
+                            line-height: 22px;
+                            letter-spacing: 0.025em;
+                            margin: 0 0 34px;
+                            
+                            @media screen and (min-width: 100px) and (max-width: 922px) {
+                            }
+
+                        }
+
+                        &:last-of-type{
+                            a{
+                                display: inline-block;
+                                font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                                font-size: 16px;
+                                font-weight: 400;
+                                line-height: 40px;
+                                letter-spacing: 0.025em;
+                                text-align: center;
+                                border: 1px solid #000;
+                                width: 230px;
+                                margin: 0;
+                                padding: 0;
+
+                                // img{
+
+                                // }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .adidas-club-receive{
+            display: -webkit-box;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: center;
+            -moz-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            -moz-box-align: center;
+            -ms-flex-align: center;
+            align-items: center;
+            background: #E3B1BA;
+            position: relative;
+            overflow: hidden;
+            
+            
+            @media screen and (min-width: 768px) and (max-width: 922px) {
+                margin: 30px 0;
+
+            }
+        
+            @media screen and (min-width: 100px) and (max-width: 767px) {
+                margin: 0;
+
+            }
+        
+            .text-link-sign-up {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                align-content: center;
+                width: 100%;
+                max-width: 680px;
+                height: 335px;
+                text-align: center;
+                margin: 0 auto;
+                padding: 0;
+                z-index: 1;
+                
+                @media screen and (min-width: 100px) and (max-width: 922px) {
+                    max-height: unset;
+                    height: auto;
+                    padding: 21px 4.16667vw;
+
+                }
+            
+                h2{
+                    color: #000000;
+                    font-family: 'ITC Novarese for Swarovski', serif;
+                    font-size: 36px;
+                    font-weight: 500;
+                    line-height: 43px;
+                    letter-spacing: 0em;
+                    text-align: center;
+                    width: 100%;
+                    margin: 0 auto 21px;
+            
+                    @media screen and (min-width: 100px) and (max-width: 922px) {
+                        font-size: 21px;
+                        line-height: 25px;
+
+                    }
+                }
+            
+                p{
+                    color: #000000;
+                    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 26px;
+                    letter-spacing: 0.025em;
+                    text-align: center;
+                    width: 100%;
+                    margin: 0 auto;
+
+                }
+            
+                a{
+                    display: inline-block;
+                    color: #fff;
+                    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+                    font-size: 14px;
+                    font-weight: 600;
+                    line-height: 42px;
+                    letter-spacing: 0.025em;
+                    text-align: center;
+                    background: #000000;
+                    width: 200px;
+                    text-decoration: none;
+                    margin: 34px auto 0;
+            
+                }
+            }
+        
+            .box-banner {
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                z-index: 0;
+                width: 100%;
+                max-width: 551px;
+                height: 100%;
+        
+                @media screen and (min-width: 100px) and (max-width: 922px) {
+                    display: none;
+
+                }
+                
+                a {
+                    display: block;
+
+                    img {
+                        width: 100%;
+                        height: auto
+
+                    }
+                }
+            }
+            
+            
+        }
+    }
+}

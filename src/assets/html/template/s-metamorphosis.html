@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common" xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce">
+
+<head>
+    <vtex:contentPlaceHolder id="title" />
+    <vtex:metaTags />
+    <vtex:template id="SY-newSwarovskiMX-styles" />
+    <link href="/arquivos/new-swarovski-lp-howToStyle.css" rel="stylesheet" type="text/css" />
+    <link href="/arquivos/new-swarovski-may-2022.css" rel="stylesheet" type="text/css" />
+    <link href="/arquivos/new-swarovski-lp-s-metamorphosis.css" rel="stylesheet" type="text/css" />
+    <style>
+        .swa-product-shelf .slick-initialized {
+            display: flex;
+            align-items: center;
+        }
+
+        .slick-slide {
+            margin: 0 5px;
+        }
+
+        .slick-initialized .slick-prev {
+            display: none !important
+        }
+
+        .swa-product-tile__information {
+            height: 150px;
+        }
+
+        .swa-product-shelf .slick-initialized .slick-next {
+            height: 40px;
+            background-color: black;
+            color: #fff;
+            border: 0;
+            font-size: 0px;
+            position: absolute;
+            top: 50%;
+            right: 3.56667vw;
+            z-index: 2;
+            transform: translate(0, -50%);
+        }
+
+        .swa-product-shelf .slick-initialized .slick-next:after {
+            content: "";
+            background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+            width: 20px;
+            height: 20px;
+            display: block;
+            filter: invert(75%);
+        }
+
+        .slick-slide .swa-product-tile-wrapper .swa-product-tile .prateleira-categoria--foto img {
+            margin: 0 auto;
+        }
+
+
+        .swa-product-shelf .slick-initialized .slick-prev {
+            height: 40px;
+            background-color: black;
+            color: #fff;
+            border: 0;
+            font-size: 0px;
+            position: absolute;
+            top: 50%;
+            left: 3.56667vw;
+            transform: translate(0, -50%) rotate(180deg);
+            z-index: 2;
+            display: block !important
+        }
+
+        .swa-product-shelf .slick-initialized .slick-prev:after {
+            content: "";
+            background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+            width: 20px;
+            height: 20px;
+            display: block;
+            filter: invert(75%);
+        }
+
+        .slick-slide .swa-product-tile-wrapper .swa-product-tile .prateleira-categoria--foto img {
+            margin: 0 auto;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <main class="wrap" id="component-app">
+        <vtex:template id="SY-newSwarovskiMX-header" />
+        
+        <section class="home-top-teaser home-top-teaser-left animate fadeIn">
+            <div class="banner-image-desk">
+                <vtex:contentPlaceHolder id="top-teaser-2 banner-desk" />
+            </div>
+            <div class="banner-image-mobile">
+                <vtex:contentPlaceHolder id="top-teaser-2 banner-mobile" />
+            </div>
+            <div class="banner-text">
+                <vtex:contentPlaceHolder id="top-teaser-2 text" />
+            </div>
+        </section>
+        
+        <div class="home">
+            <section class="brand-headline">
+                <vtex:contentPlaceHolder id="headline" />
+            </section>
+        </div>
+
+        <section class="lp-m--full-banner --first-full-banner">
+            <vtex:contentPlaceHolder id="Full Banner - First" />
+        </section>
+        
+        <div class="title --first-title">
+            <vtex:contentPlaceHolder id="title-bigishelf-1" />
+        </div>
+
+        <div class="big-shelf --first-big-shelf">
+            <div class="big-shelf-left">
+                <vtex:contentPlaceHolder id="Big-Shelf-Left-1" />
+            </div>
+            <div class="big-shelf-right">
+                <vtex:contentPlaceHolder id="Big-Shelf-Right-1" />
+            </div>
+        </div>
+        
+        <div class="title --second-title">
+            <vtex:contentPlaceHolder id="colecao-prateleira-titulo-1" />
+        </div>
+    
+        <section class="home-prateleira">
+            <div>
+                <vtex:contentPlaceHolder id="colecao-prateleira-1" />
+            </div>
+        </section>
+
+        <div class="title --third-title">
+            <vtex:contentPlaceHolder id="title-bigishelf-2" />
+        </div>
+
+        <div class="big-shelf --second-big-shelf">
+            <div class="big-shelf-right">
+                <vtex:contentPlaceHolder id="Big-Shelf-Right-2" />
+            </div>
+            <div class="big-shelf-left">
+                <vtex:contentPlaceHolder id="Big-Shelf-Left-2" />
+            </div>
+        </div>
+
+        <div class="title --fourth-title">
+            <vtex:contentPlaceHolder id="colecao-prateleira-titulo-2" />
+        </div>
+
+        <section class="home-prateleira">
+            <div>
+                <vtex:contentPlaceHolder id="colecao-prateleira-2" />
+            </div>
+        </section>
+        
+        <div class="title --fifth-title">
+            <vtex:contentPlaceHolder id="title-bigishelf-3" />
+        </div>
+
+        <div class="big-shelf --third-big-shelf">
+            <div class="big-shelf-left">
+                <vtex:contentPlaceHolder id="Big-Shelf-Left-3" />
+            </div>
+            <div class="big-shelf-right">
+                <vtex:contentPlaceHolder id="Big-Shelf-Right-3" />
+            </div>
+        </div>
+
+        <div class="title --sixth-title">
+            <vtex:contentPlaceHolder id="colecao-prateleira-titulo-3" />
+        </div>
+
+        <section class="home-prateleira">
+            <div>
+                <vtex:contentPlaceHolder id="colecao-prateleira-3" />
+            </div>
+        </section>
+        
+        <div class="title --seventh-title">
+            <vtex:contentPlaceHolder id="title-bigishelf-4" />
+        </div>
+
+        <div class="big-shelf --fifth-big-shelf">
+            <div class="big-shelf-left">
+                <vtex:contentPlaceHolder id="Big-Shelf-Left-4" />
+            </div>
+            <div class="big-shelf-right">
+                <vtex:contentPlaceHolder id="Big-Shelf-Right-4" />
+            </div>
+        </div>
+
+        <div class="title --eighth-title">
+            <vtex:contentPlaceHolder id="colecao-prateleira-titulo-4" />
+        </div>
+
+        <section class="home-prateleira">
+            <div>
+                <vtex:contentPlaceHolder id="colecao-prateleira-4" />
+            </div>
+        </section>
+
+        <section class="banner-e-texto-com-cta --banner-d-left">
+            <vtex:contentPlaceHolder id="banner-e-texto-com-cta first" />
+        </section>
+
+        <section class="lp-m--full-banner --second-full-banner">
+            <vtex:contentPlaceHolder id="Full Banner - Second" />
+        </section>
+        
+        <section class="banner-e-texto-com-cta --banner-d-right">
+            <vtex:contentPlaceHolder id="banner-e-texto-com-cta" />
+        </section>
+
+        <section class="home-collection-season prateleira-one animate fadeIn">
+            <vtex:contentPlaceHolder id="Titulo colecao 3-prateleira-one-2" />
+            <div>
+                <div>
+                    <vtex:contentPlaceHolder id="Season Collection 1-prateleira-one-2" />
+                </div>
+                <div>
+                    <vtex:contentPlaceHolder id="Season Collection 2-prateleira-one-2" />
+                </div>
+                <div>
+                    <vtex:contentPlaceHolder id="Season Collection 3-prateleira-one-2" />
+                </div>
+            </div>
+        </section>
+
+        <section class="adidas-club-receive">
+            <vtex:contentPlaceHolder id="text-image-club-receive" />
+        </section>
+        
+        <vtex:template id="SY-newSwarovskiMX-footer" />
+    </main>
+</body>
+<vtex:template id="SY-newSwarovskiMX-scripts" />
+<script src="/arquivos/new-swarovski-lp-howToStyle.js" type="text/javascript"></script>
+<script>
+    $('.swa-product-shelf ul').slick({
+  infinite: true,
+  slidesToShow: 4,
+  slidesToScroll: 4,
+   responsive: [
+    {
+      breakpoint: 1024,
+      settings: {
+        slidesToShow: 4,
+        slidesToScroll: 4,
+        infinite: true,
+        dots: true
+      }
+    },
+    {
+      breakpoint: 600,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 2
+      }
+    },
+    {
+      breakpoint: 480,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 2
+      }
+    }
+  ]
+  });
+</script>
+</html>
