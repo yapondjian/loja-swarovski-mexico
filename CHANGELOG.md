@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+
+## [1.15.2] - 2023-07-17
+## Fixed
+- Correções na LP Metamorphosis. **VTEX-1887**
+
 ## [1.15.1] - 2023-07-14
 ## Fixed
 - Ajuste de css na lp how to care decorations + correção de erro js **VTEX-2165**
