@@ -7,8 +7,25 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.15.3] - 2023-07-18
 ### Fixed
 - Correções LP Como Cuidar Bijuterias **vtex2171**
+
+## [1.15.2] - 2023-07-17
+## Fixed
+- Correções na LP Metamorphosis. **VTEX-1887**
+
+## [1.15.1] - 2023-07-14
+## Fixed
+- Ajuste de css na lp how to care decorations + correção de erro js **VTEX-2165**
+
+## [1.15.0] - 2023-07-12
+## Fixed
+- Ajuste de css e js na lp ADIDAS **VTEX-2123**
+
+## [1.14.4] - 2023-07-11
+## Fixed
+- Ajuste de css na home - fonte e posicionamento **VTEX-2220**
 
 ## [1.14.3] - 2023-07-04
 ## Fixed
