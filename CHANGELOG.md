@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.15.3] - 2023-07-18
+### Fixed
+- Correções LP Como Cuidar Bijuterias **vtex2171**
 
 ## [1.15.2] - 2023-07-17
 ## Fixed
