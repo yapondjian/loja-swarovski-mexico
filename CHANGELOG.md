@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+
+## [1.15.4] - 2023-07-19
+### Fixed
+- Correções na LP Highsnobiety. **VTEX-2127**
+
 ## [1.15.3] - 2023-07-18
 ### Fixed
 - Correções LP Como Cuidar Bijuterias **vtex2171**
