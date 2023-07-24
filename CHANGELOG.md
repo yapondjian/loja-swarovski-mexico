@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.15.6] - 2023-07-24
+### Fixed
+- Correções na LP How To Care Watches. **VTEX-2179**
 
 ## [1.15.5] - 2023-07-21
 ### Fixed
