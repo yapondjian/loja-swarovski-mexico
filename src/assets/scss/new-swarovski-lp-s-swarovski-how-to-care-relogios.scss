@@ -1,5 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
 
+@font-face {
+    font-family: 'ITC Novarese for Swarovski';
+    src: url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff2.css') format('woff2'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.woff.css') format('woff'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.ttf.css') format('truetype'),
+        url('https://swarovski.vteximg.com.br/arquivos/ITCNovareseforSwarovski-Md.svg#ITCNovareseforSwarovski-Md.css') format('svg');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Euclid Ignited';
+    src: url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff2.css') format('woff2'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.woff.css') format('woff'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.ttf.css') format('truetype'),
+        url('https://swarovski.vteximg.com.br/arquivos/EuclidIgnited-Regular.svg#EuclidIgnited-Regular.css') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 .wrap {
     background: #F0EEE4
 }
@@ -48,35 +70,43 @@
     position: absolute;
     text-align: center;
     color: #fff;
-    left: 55px;
+    top: 50%;
+    left: 10%;
+    transform: translate(-10%, -50%);
+
     @media (max-width: 540px) {
+        top: unset;
+        left: unset;
         bottom: 0;
-        margin: 0px 15px 55px;
-        left: unset !important;
+        transform: unset;
+        margin: 0 4.16667vw 52px;
     }
 }
 
 
 .wrap .how-to-care-relogios-banners-text-top .how-to-care-relogios-top-text h1 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski', serif;
     font-style: normal;
     color: #FFFFFF;
     font-weight: 500;
     font-size: 61px;
     line-height: 100%;
     text-align: left;
-    letter-spacing: 0.025em
+    letter-spacing: 0.025em;
+    margin: 0;
 }
 
 @media (max-width: 540px) {
     .wrap .how-to-care-relogios-banners-text-top .how-to-care-relogios-top-text h1 {
         font-size: 36px;
-        text-align: center
+        line-height: 43px;
+        letter-spacing: 0em;
+        text-align: center;
     }
 }
 
 .wrap .how-to-care-relogios-banners-text-top .how-to-care-relogios-top-text p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 21px;
@@ -89,13 +119,12 @@
     background: #F0EEE4;
     color: #000000;
     text-align: center;
-    padding: 55px 0
+    padding: 55px 4.16667vw;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 922px) {
     .wrap .how-to-relogios-care-text-top {
         margin: 0;
-        padding: 55px 10px
     }
 }
 
@@ -108,24 +137,29 @@
         -moz-box-direction: normal;
         flex-direction: column;
         margin: 0;
-        padding: 55px 0
+        padding: 90px 4.16667vw
     }
 }
 
 .wrap .how-to-relogios-care-text-top p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    text-align: left;
+    text-align: center;
     line-height: 160%;
     letter-spacing: 0.025em;
     max-width: 780px;
     width: 100%;
     height: auto;
     margin: 0 auto;
-    padding: 0 10px;
-    text-align: center
+    padding: 0;
+}
+
+@media (max-width: 992px) {
+    .wrap .how-to-relogios-care-text-top p {
+        max-width: unset;
+    }
 }
 
 .wrap .how-to-relogios-care-text-top a {
@@ -159,20 +193,12 @@
     -webkit-box-pack: justify;
     -moz-box-pack: justify;
     -ms-flex-pack: justify;
-    justify-content: space-between
+    justify-content: space-between;
+    margin: 0;
 }
 
-.wrap .how-to-care-relogios-caring-for-your .box-banner,
-.wrap .how-to-care-relogios-deep-cleaning-your .box-banner,
-.wrap .how-to-care-relogios-questions .box-banner {
-    width: 50%;
-    @media(max-width:1080px){
-        width: 100%;
-        max-width: 100%;
-    }
-}
 
-@media (max-width: 1080px) {
+@media (max-width:  992px) {
 
     .wrap .how-to-care-relogios-caring-for-your,
     .wrap .how-to-care-relogios-deep-cleaning-your,
@@ -183,7 +209,7 @@
         -moz-box-orient: vertical;
         -moz-box-direction: normal;
         flex-direction: column;
-        padding: 68px 10px;
+        padding: 68px 4.16667vw;
         -webkit-box-pack: justify;
         -moz-box-pack: justify;
         -ms-flex-pack: justify;
@@ -191,15 +217,33 @@
     }
 }
 
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-caring-for-your,
+    .wrap .how-to-care-relogios-deep-cleaning-your,
+    .wrap .how-to-care-relogios-questions {
+        padding: 68px 4.16667vw;
+    }
+}
+
+.wrap .how-to-care-relogios-caring-for-your .box-banner,
+.wrap .how-to-care-relogios-deep-cleaning-your .box-banner,
+.wrap .how-to-care-relogios-questions .box-banner {
+    width: 50%;
+    @media(max-width: 992px){
+        width: 100%;
+        max-width: 100%;
+    }
+}
 
 .wrap .how-to-care-relogios-caring-for-your .box-banner a img,
 .wrap .how-to-care-relogios-deep-cleaning-your .box-banner a img,
 .wrap .how-to-care-relogios-questions .box-banner a img {
     width: 100%;
-    height: 62em;
+    height: auto;
+
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 992px) {
 
     .wrap .how-to-care-relogios-caring-for-your .box-banner,
     .wrap .how-to-care-relogios-deep-cleaning-your .box-banner,
@@ -227,13 +271,16 @@
     -moz-box-orient: vertical;
     -moz-box-direction: normal;
     flex-direction: column;
-    max-width: 365px;
     margin: 0 auto;
     width: 50%;
     height: auto;
-    @media (max-width: 1080px){
+    padding: 0 4.16667vw 0 6.4%;
+
+    @media (max-width: 992px){
+        display: flex;
+        align-items: center;
         width: 100%;
-        max-width: 100%;
+        padding: 0;
     }
 }
 
@@ -253,43 +300,54 @@
 .wrap .how-to-care-relogios-caring-for-your .how-to-care-box-text h2,
 .wrap .how-to-care-relogios-deep-cleaning-your .how-to-care-box-text h2,
 .wrap .how-to-care-relogios-questions .how-to-care-box-text h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski', serif;
     font-style: normal;
     font-weight: 500;
-    font-size: 36px
+    font-size: 36px;
+    line-height: 43px;
+    letter-spacing: 0em;
+    max-width: 483px;
+    margin: 0 0 21px;
 }
 
-@media (max-width: 540px) {
-
+@media (max-width: 992px) {
     .wrap .how-to-care-relogios-caring-for-your .how-to-care-box-text h2,
     .wrap .how-to-care-relogios-deep-cleaning-your .how-to-care-box-text h2,
     .wrap .how-to-care-relogios-questions .how-to-care-box-text h2 {
-        font-size: 21px;
-        margin-top: 10px;
-        line-height: 20px
+        max-width: unset;
+        text-align: center;
     }
 }
 
 .wrap .how-to-care-relogios-caring-for-your .how-to-care-box-text p,
 .wrap .how-to-care-relogios-deep-cleaning-your .how-to-care-box-text p,
 .wrap .how-to-care-relogios-questions .how-to-care-box-text p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 160%;
     letter-spacing: 0.025em;
-    margin-top: 35px;
-    margin-bottom: 35px
+    margin: 0 0 34px;
+    max-width: 483px;
 }
 
-@media (max-width: 540px) {
-
+@media (max-width: 992px) {
     .wrap .how-to-care-relogios-caring-for-your .how-to-care-box-text p,
     .wrap .how-to-care-relogios-deep-cleaning-your .how-to-care-box-text p,
     .wrap .how-to-care-relogios-questions .how-to-care-box-text p {
-        margin-top: 20px;
-        margin-bottom: 0px
+        max-width: unset;
+        text-align: center;
+        margin: 0;
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-caring-for-your .how-to-care-box-text p,
+    .wrap .how-to-care-relogios-deep-cleaning-your .how-to-care-box-text p,
+    .wrap .how-to-care-relogios-questions .how-to-care-box-text p {
+        line-height: 22px;
+        margin: 0;
     }
 }
 
@@ -299,26 +357,33 @@
     color: #fff;
     background: #000000;
     text-decoration: none;
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    max-width: 200px;
+    letter-spacing: 0.025em;
+    width: 100%;
+    max-width: 230px;
     padding: 10px 0px;
-    margin-top: 10px;
+    margin-top: 13px;
     text-align: center;
     border: 1px solid #000000
 }
 
-.wrap .how-to-care-relogios-how-to-clean {
-    text-align: center;
-    padding: 55px 0px
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-caring-for-your .how-to-care-box-text a,
+    .wrap .how-to-care-relogios-deep-cleaning-your .how-to-care-box-text a,
+    .wrap .how-to-care-relogios-questions .how-to-care-box-text a {
+
+        &:first-of-type{
+            margin: 34px 0 0;
+        }
+    }
 }
 
-@media (max-width: 540px) {
-    .wrap .how-to-care-relogios-how-to-clean {
-        padding: 55px 10px
-    }
+.wrap .how-to-care-relogios-how-to-clean {
+    text-align: center;
+    padding: 55px 4.16667vw;
 }
 
 .wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea {
@@ -335,20 +400,60 @@
     -webkit-box-align: center;
     -moz-box-align: center;
     -ms-flex-align: center;
-    align-items: center
+    align-items: center;
+    max-width: 1450px;
+    margin: 0 auto 26px;
 }
 
 .wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .title-relogios-how-to-clean {
     margin-bottom: 120px
 }
 
+@media (max-width: 992px) {
+    .wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .title-relogios-how-to-clean {
+        margin-bottom: 106px;
+
+    }
+}
+
 .wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .title-relogios-how-to-clean h2 {
-    font-size: 47px
+    font-family: 'ITC Novarese for Swarovski', serif;
+    font-size: 47px;
+    font-weight: 500;
+    line-height: 56px;
+    letter-spacing: 0em;
+    text-align: center;
 }
 
 @media (max-width: 540px) {
     .wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .title-relogios-how-to-clean h2 {
-        font-size: 27px
+        font-size: 27px;
+        line-height: 32px;
+
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .title-relogios-how-to-clean h2 {
+        font-size: 27px;
+        line-height: 32px;
+
+    }
+}
+
+.wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .title-relogios-how-to-clean > span {
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: 0.025em;
+    text-align: center;
+
+}
+
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .title-relogios-how-to-clean > span {
+        line-height: 22px;
     }
 }
 
@@ -357,7 +462,6 @@
     display: -moz-box;
     display: -ms-flexbox;
     display: flex;
-    margin-bottom: 105px
 }
 
 @media (max-width: 540px) {
@@ -388,27 +492,49 @@
     align-items: center !important;
     max-width: 675px;
     width: 100%;
-    margin: 0 25px
+    margin: 0 27.5px;
+
 }
 
 @media (max-width: 540px) {
     .wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .box-relogios-how-to-clean>div {
-        margin: 0px;
-        margin-bottom: 55px
+        margin: 0 0 50px;
+
+        &:last-of-type{
+            margin: 0;
+        }
     }
+
 }
 
-.wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .box-relogios-how-to-clean>div img {
-    max-width: 100px;
+.wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .box-relogios-how-to-clean>div>img,
+.wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .box-relogios-how-to-clean>div>img {
+    max-width: 94px;
     width: 100%;
     height: auto;
     margin-bottom: 25px
 }
 
-@media (max-width: 540px) {
-    .wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .box-relogios-how-to-clean>div span {
-        margin-bottom: 10px
-    }
+.wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .box-relogios-how-to-clean>div>span,
+.wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .box-relogios-how-to-clean>div>span {
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0.05em;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.wrap .how-to-care-relogios-how-to-clean .container-relogios-how-to-clea .box-relogios-how-to-clean>div>p,
+.wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .box-relogios-how-to-clean>div>p {
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: 0.025em;
+    text-align: center;
+
 }
 
 .wrap .how-to-care-relogios-more-care-tips {
@@ -427,28 +553,37 @@
     -moz-box-align: center;
     -ms-flex-align: center;
     align-items: center;
-    padding: 0 10px;
+    padding: 55px 4.16667vw;
+    margin: 0 auto;
 }
 
-@media (max-width: 540px) {
-    .wrap .how-to-care-relogios-more-care-tips {
-        margin: 0 10px
-    }
-}
-
-.wrap .how-to-care-relogios-more-care-tips h2 {
-    font-family: 'Noto Sans';
+.wrap .how-to-care-relogios-more-care-tips h2,
+.wrap .how-to-care-relogios-things-to-avoid h2 {
+    font-family: 'ITC Novarese for Swarovski', serif;
     font-style: normal;
     font-weight: 500;
     font-size: 36px;
     line-height: 120%;
+    letter-spacing: 0em;
     text-align: center;
     color: #000000;
-    margin-bottom: 34px
+    max-width: 1450px;
+    margin: 0 auto 34px;
+
 }
 
-.wrap .how-to-care-relogios-more-care-tips p {
-    font-family: 'Noto Sans';
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-more-care-tips h2,
+    .wrap .how-to-care-relogios-things-to-avoid h2 {
+        font-size: 27px;
+        line-height: 32px;
+
+    }
+}
+
+.wrap .how-to-care-relogios-more-care-tips p,
+.wrap .how-to-care-relogios-things-to-avoid p {
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -456,8 +591,8 @@
     text-align: center;
     letter-spacing: 0.025em;
     color: #000000;
-    max-width: 1250px;
-    width: 100%
+    max-width: 1450px;
+    margin: 0 auto;
 }
 
 .wrap .how-to-care-relogios-things-to-avoid {
@@ -477,37 +612,13 @@
     -ms-flex-align: center;
     align-items: center;
     width: 100%;
-    margin-bottom: 110px
-}
+    padding: 55px 4.16667vw;
 
-.wrap .how-to-care-relogios-things-to-avoid h2 {
-    font-family: 'Noto Sans';
-    font-style: normal;
-    font-weight: 500;
-    font-size: 36px;
-    line-height: 120%;
-    text-align: center;
-    color: #000000;
-    margin-top: 112px;
-    margin-bottom: 34px
-}
-
-.wrap .how-to-care-relogios-things-to-avoid p {
-    font-family: 'Noto Sans';
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 160%;
-    text-align: center;
-    letter-spacing: 0.025em;
-    color: #000000;
-    max-width: 1250px;
-    width: 100%
 }
 
 .wrap .how-to-care-relogios-follow-these-steps {
     text-align: center;
-    padding: 55px 0px
+    padding: 55px 4.16667vw;
 }
 
 .wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean {
@@ -524,33 +635,43 @@
     -webkit-box-align: center;
     -moz-box-align: center;
     -ms-flex-align: center;
-    align-items: center
+    align-items: center;
+    max-width: 1450px;
+    margin: 0 auto;
+
 }
 
 .wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .title-relogios-how-to-clean {
     margin-bottom: 120px;
-    @media(max-width:540px){
-        margin-bottom: 0 !important;
-    }
+
 }
+
 .wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .title-relogios-how-to-clean h2{
+    font-family: 'ITC Novarese for Swarovski', serif;
     font-style: normal;
     font-weight: 500;
     font-size: 36px;
     line-height: 120%;
     text-align: center;
     color: #000000;
-    padding: 0 5px;
+
     @media(max-width:540px){
         font-size: 27px;
+        line-height: 32px;
     }
 }
+
 .wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .box-relogios-how-to-clean {
     display: -webkit-box;
     display: -moz-box;
     display: -ms-flexbox;
     display: flex;
-    margin-bottom: 105px
+    justify-content: center;
+    margin-bottom: 105px;
+
+    &:last-of-type{
+        margin-bottom: 0;
+    }
 }
 
 @media (max-width: 540px) {
@@ -561,7 +682,7 @@
         -moz-box-orient: vertical;
         -moz-box-direction: normal;
         flex-direction: column;
-        margin: 120px 10px 0;
+        margin: 0;
     }
 }
 
@@ -580,65 +701,93 @@
     -moz-box-align: center !important;
     -ms-flex-align: center !important;
     align-items: center !important;
-    max-width: 675px;
+    // max-width: 675px;
     width: 100%;
     margin: 0 25px
 }
 
 @media (max-width: 540px) {
-    .wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .box-relogios-how-to-clean>div {
-        margin: 25px 0px;
-    }
-}
+    .wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .box-relogios-how-to-clean{
+        >div {
+            margin: 0 0 50px;
+        }
 
-.wrap .how-to-care-relogios-follow-these-steps .container-relogios-how-to-clean .box-relogios-how-to-clean>div img {
-    max-width: 100px;
-    width: 100%;
-    height: auto;
-    margin-bottom: 25px
+        &:last-of-type{
+            >div{
+                &:last-of-type{
+                    margin: 0 0 34px;
+                }
+            }
+        }
+    }
 }
 
 .wrap .how-to-care-relogios-care-e-maintenance {
     text-align: center;
-    padding: 55px 0px
-}
-
-@media (max-width: 1080px) {
-    .wrap .how-to-care-relogios-care-e-maintenance {
-        padding: 0px 10px;
-    }
+    padding: 55px 4.16667vw;
 }
 
 .wrap .how-to-care-relogios-care-e-maintenance span {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 160%;
     text-align: center;
     letter-spacing: 0.025em;
-    color: #000000
+    color: #000000;
+    display: block;
+    max-width: 1450px;
+    margin: 0 auto 110px;
+
+}
+
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-care-e-maintenance span{
+        line-height: 22px;
+        margin: 0 0 90px;
+    }
 }
 
 .wrap .how-to-care-relogios-care-e-maintenance h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski', serif;
     font-style: normal;
     font-weight: 500;
     font-size: 47px;
     line-height: 120%;
+    letter-spacing: 0em;
     text-align: center;
     color: #000000;
-    margin-top: 110px
+    max-width: 1450px;
+    margin: 0 auto;
+
+}
+
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-care-e-maintenance h2{
+        font-size: 27px;
+        line-height: 32px;
+
+    }
 }
 
 .wrap .how-to-care-relogios-care-e-maintenance p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
     line-height: 160%;
     text-align: center;
-    letter-spacing: 0.025em
+    letter-spacing: 0.025em;
+    max-width: 780px;
+    margin: 0 auto 55px;
+}
+
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-care-e-maintenance p{
+        line-height: 22px;
+
+    }
 }
 
 .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance {
@@ -651,10 +800,13 @@
     -webkit-box-pack: center;
     -moz-box-pack: center;
     -ms-flex-pack: center;
-    justify-content: center
+    justify-content: center;
+    padding: 0 !important;
+    max-width: 1450px;
+    margin: 0 auto;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 992px) {
     .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance {
         -ms-flex-direction: column;
         -webkit-box-orient: vertical;
@@ -662,11 +814,10 @@
         -moz-box-orient: vertical;
         -moz-box-direction: normal;
         flex-direction: column;
-        padding: 50px 0 !important;
     }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 992px) {
     .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance>div {
         text-align: left;
         margin-left: 0px !important;
@@ -674,35 +825,59 @@
     }
 }
 
+.wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance .box-maintenance{
+    margin-left: 6.6% !important;
+}
+
+@media (max-width: 992px) {
+    .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance .box-maintenance{
+        margin: 55px 0 0 0 !important;
+    }
+}
+
 .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance>div img {
     max-width: 670px;
     width: 100%;
     height: auto;
-    @media(max-width:1080px){
+    margin: 0 0 55px;
+
+    @media(max-width: 992px){
         max-width: 100%;
     }
 }
 
 .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance>div h2 {
-    font-family: 'Noto Sans';
+    font-family: 'ITC Novarese for Swarovski', serif;
     font-style: normal;
     font-weight: 500;
     font-size: 27px;
     line-height: 120%;
+    letter-spacing: 0em;
     color: #000000;
-    margin-bottom: 18px;
+    margin-bottom: 21px;
     text-align: left;
+
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 992px) {
     .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance>div h2 {
         margin-top: 53px;
         margin-bottom: 35px
     }
 }
 
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance>div h2 {
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 25px;
+        margin: 0 0 13px;
+
+    }
+}
+
 .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance>div p {
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -711,13 +886,19 @@
     color: #000000;
     max-width: 670px;
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 34px;
     text-align: left;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 992px) {
     .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance>div p {
-        margin-bottom: 35px
+        max-width: unset;
+    }
+}
+
+@media (max-width: 540px) {
+    .wrap .how-to-care-relogios-care-e-maintenance .box-care-e-maintenance>div p {
+        line-height: 22px;
     }
 }
 
@@ -725,163 +906,187 @@
     color: #000000;
     background: transparent;
     text-decoration: none;
-    font-family: 'Noto Sans';
+    font-family: 'Euclid Ignited','Noto Sans', sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    max-width: 200px;
-    padding: 10px 25px;
-    margin-top: 10px;
+    max-width: 230px;
+    padding: 8px 25px;
     text-align: center;
     border: 1px solid #000000;
     display: block;
     width: 100%;
 }
 
-.wrap .how-to-care-relogios-sign-up {
+.wrap .how-to-care-relogios-sign-up{
     display: -webkit-box;
     display: -moz-box;
     display: -ms-flexbox;
     display: flex;
-    -webkit-box-pack: end;
-    -moz-box-pack: end;
-    -ms-flex-pack: end;
-    justify-content: flex-end;
+    -webkit-box-pack: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
     -webkit-box-align: center;
     -moz-box-align: center;
     -ms-flex-align: center;
     align-items: center;
-    background: #E3B1BA
-}
-
-@media (max-width: 540px) {
-    .wrap .how-to-care-relogios-sign-up {
-        padding: 21px
+    background: #E3B1BA;
+    // max-height: 334px;
+    position: relative;
+    overflow: hidden;
+    
+    @media (max-width: 820px) {
+        margin: 30px 0;
     }
-}
 
-.wrap .how-to-care-relogios-sign-up .text-link-sign-up {
-    max-width: 610px;
-    width: 100%;
-    height: auto;
-    -ms-flex-direction: column;
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -moz-box-orient: vertical;
-    -moz-box-direction: normal;
-    flex-direction: column;
-    -webkit-box-align: center;
-    -moz-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
-    text-align: center
-}
-
-.wrap .how-to-care-relogios-sign-up .text-link-sign-up h2 {
-    font-family: 'Noto Sans';
-    font-style: normal;
-    font-weight: 500;
-    font-size: 36px;
-    line-height: 120%;
-    text-align: center;
-    color: #000000;
-    margin-bottom: 10px;
-}
-
-@media (max-width: 540px) {
-    .wrap .how-to-care-relogios-sign-up .text-link-sign-up h2 {
-        font-size: 21px
+    @media (max-width: 540px) {
+        margin: 0;
     }
-}
 
-.wrap .how-to-care-relogios-sign-up .text-link-sign-up p {
-    font-family: 'Noto Sans';
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 160%;
-    text-align: center;
-    letter-spacing: 0.025em;
-    color: #000000;
-    margin-bottom: 20px;
-}
-
-.wrap .how-to-care-relogios-sign-up .text-link-sign-up a {
-    color: #fff;
-    background: #000000;
-    text-decoration: none;
-    font-family: 'Noto Sans';
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    max-width: 200px;
-    padding: 10px 35px;
-    margin-top: 10px;
-    text-align: center;
-    border: 1px solid #000000
-}
-
-@media (max-width: 540px) {
-    .wrap .how-to-care-relogios-sign-up .text-link-sign-up a {
-        width: 100%
+    .text-link-sign-up {
+        width: 100%;
+        max-width: 680px;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        height: auto;
+        text-align: center;
+        margin: 0 auto;
+        z-index: 1;
+        max-height: 335px;
+        padding: 78px 0;
+        
+        @media (max-width: 540px) {
+            max-height: unset;
+            padding: 21px 4.16667vw;
+        }
+    
+        h2{
+            color: #000000;
+            font-family: 'ITC Novarese for Swarovski', serif;
+            font-size: 36px;
+            font-weight: 500;
+            line-height: 43px;
+            letter-spacing: 0em;
+            text-align: center;
+            width: 100%;
+            margin: 0 auto 21px !important;
+    
+            @media (max-width: 540px) {
+                font-size: 21px !important;
+                line-height: 25px;
+            }
+        }
+    
+        p{
+            color: #000000;
+            font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 26px;
+            letter-spacing: 0.025em;
+            text-align: center;
+            margin-bottom: 34px;
+            width: 100%;
+            margin: 0 auto 34px;
+        }
+    
+        a{
+            color: #000000;
+            font-family: 'Euclid Ignited','Noto Sans', sans-serif;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            line-height: 20px;
+            letter-spacing: 0.025em;
+            text-align: center;
+            display: block;
+            margin: 0 auto;
+    
+            @media (max-width: 540px) {
+                max-width: unset !important;
+            }
+        }
     }
-}
 
-.wrap .how-to-care-relogios-sign-up .box-banner {
-    max-width: 551px;
-    width: 100%;
-    height: auto;
-    margin-left: 50px;
-}
+    .box-banner {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 0;
+        width: 100%;
+        max-width: 551px;
+        height: 100%;
 
-@media (max-width: 540px) {
-    .wrap .how-to-care-relogios-sign-up .box-banner {
-        display: none
+        @media (max-width: 540px) {
+            display: none;
+        }
+        
+        a {
+            img {
+                width: 100%;
+                height: auto
+            }
+        }
     }
+    
 }
 
 .footer-newsletter {
     width: inherit !important;
-    background-color: #fff;
-}
+    // background-color: #fff !important;
 
-#footer-news-email {
-    max-width: 29.96193vw !important;
-}
+    @media (max-width: 540px) {
+        padding: 0;
+    }
 
-#footer-news-submit {
-    width: 230px !important;
-}
+    &__container{
+        padding: 60px 4.16667vw;
+    }
 
-@media (max-width: 1450px) {
-    #footer-news-email {
-        font-size: 16px;
-        height: 54px;
-        width: 408px !important;
+    &__form{
+        #footer-news-form{
+            margin: 0;
+
+            #footer-news-email{
+                font-family: 'Noto Sans';
+                font-size: 12px;
+                font-weight: 500;
+                letter-spacing: 0;
+                background: #ffffff;
+                border: 1px solid #d2d2d7;
+                width: 100%;
+                max-width: 21.96193vw;
+                height: 48px;
+                padding: 14px 16px;
+
+                &::-webkit-input-placeholder {
+                    color: #757982;
+                    // opacity: 0.54;
+                }
+                
+                @media (max-width: 640px) {
+                    max-width: 83.33333vw;
+                }
+
+                @media screen and (min-width: 641px) and (max-width: 992px){
+                    max-width: 39.0625vw;
+                }
+            }
+
+            #footer-news-submit{
+                border: none;
+                height: 48px;
+                width: 73px;
+                margin: 0;
+            }
+        }
     }
 }
 
 .sy-header__nav--menu ul .menu-item__first-level a {
     line-height: 1.31772vw;
     text-transform: capitalize !important;
-}
-
-@media (max-width: 900px) {
-    #footer-news-submit {
-        width: 70px !important;
-    }
-
-    #footer-news-email {
-        max-width: 75.96193vw !important;
-        height: 44px !important;
-    }
-
-    .wrap .how-to-care-relogios-caring-for-your .box-banner a img,
-    .wrap .how-to-care-relogios-deep-cleaning-your .box-banner a img,
-    .wrap .how-to-care-relogios-questions .box-banner a img {
-        width: 100%;
-        height: 44em !important;
-    }
 }
 
 .footer.footer {
