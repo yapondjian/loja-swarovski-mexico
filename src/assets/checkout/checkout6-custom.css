@@ -1427,6 +1427,11 @@ span.accordion-toggle.accordion-toggle-active i {
 
 span.help.error {
     color: #A30000 !important;
+    position: absolute;
+}
+span.help.error::after {
+    content: '*';
+    color: #A30000;
 }
 
 #client-email {
@@ -1438,6 +1443,16 @@ p.client-last-name,
 p.client-document,
 p.client-phone {
     width: 48%;
+}
+
+	
+p.client-phone{
+    margin: 20px 0;
+}
+@media (max-width: 490px){
+    p.client-phone{
+        float: left !important;
+    }
 }
 
 p.client-first-name input,
@@ -2954,6 +2969,9 @@ footer{
     -ms-flex-align: center;
     align-items: center;
 }
+.lower-footer__items .lower-footer__item ul li > div p:first-child {
+    padding-top: 7px;
+  }
 
 .lower-footer__items .lower-footer__item ul li > div p:nth-child(2){
     display: -webkit-box;
@@ -3668,7 +3686,7 @@ p.client-birth {
     }
 
     .step.accordion-group {
-        padding: 10px;
+        padding: 20px 10px;
     }
 
     .full-cart .cart table tbody tr td.product-name {
@@ -4071,6 +4089,7 @@ p.client-birth {
     body.body-order-form .orderform-template-holder .client-profile-data .pull-left {
         display: inline-block;
         vertical-align: top;
+        float: left !important;
     }
 
     body.body-order-form .orderform-template-holder .client-profile-data input[type="text"] {
