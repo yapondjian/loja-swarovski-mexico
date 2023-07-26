@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common" xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce">
+
+<head>
+  <vtex:contentPlaceHolder id="SEO" />
+  <vtex:metaTags />
+  <vtex:template id="SY-newSwarovskiMX-styles" />
+  
+  <link href="/arquivos/new-swarovski-lp-corporateForm.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <main class="wrap" id="component-app">
+  
+    <vtex:template id="SY-newSwarovskiMX-header" />
+    
+    <section>
+        <div class="corporate__texto">
+            <vtex:contentPlaceHolder id="Textual Content - Form Corporate Gifts" />
+        </div>
+    </section>
+    
+    <section class="corporate__form">
+        <form id="corporate">
+            <div class="column__group">
+                <input type="text" name="nome" placeholder="Nombre" />
+                <input type="text" name="sobrenome" placeholder="Apellido"/>
+            </div>
+            
+            <div class="column__group">
+                <input type="email" name="email" placeholder="E-mail" />
+                <input type="phone" name="telefone" placeholder="Teléfono personal" />
+            </div>
+            
+            <div class="column">
+                <input type="text" name="empresa" placeholder="Nombre de la empresa" />
+                <input type="text" name="atividade" placeholder="Principales actividades de la empresa" />
+            </div>
+            
+            <div class="column__group">
+                <input type="text" name="cargo" placeholder="Puesto" />
+                <input type="number" name="funcionarios" placeholder="Numero de empleados" pattern="\d+"/>
+            </div>
+            
+            <div class="column">
+                <textarea id="mensagem" name="mensagem" rows="10" cols="50" placeholder="Motivo de consulta...*."></textarea>
+            </div>
+            
+            <div class="column">
+                <input type="submit" value="Mandar" />
+            </div>
+        </form>
+    </section>
+    
+    <vtex:template id="SY-newSwarovskiMX-footer" />
+    
+  </main>
+</body>
+<vtex:template id="SY-newSwarovskiMX-scripts" />
+<script src="/arquivos/jquery.mask.min.js"></script>
+<script src="/arquivos/iframe_api.js" type="text/javascript"></script>
+<script src="/arquivos/new-swarovski-lp-corporateGifts.js" type="text/javascript"></script>
+</html>

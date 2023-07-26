@@ -1,0 +1,342 @@
+@font-face {
+    font-family: 'Noto Sans';
+    src: url("/arquivos/NotoSans.woff2.css") format("woff2"),url("/arquivos/NotoSans.woff.css") format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap
+}
+
+@font-face {
+    font-family: 'Noto Sans Bold';
+    src: url("/arquivos/NotoSans-Bold.woff2.css") format("woff2"),url("/arquivos/NotoSans-Bold.woff.css") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap
+}
+
+@font-face {
+    font-family: 'Noto Serif';
+    src: url("/arquivos/NotoSerif.woff2.css") format("woff2"),url("/arquivos/NotoSerif.woff.css") format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap
+}
+
+@font-face {
+    font-family: 'Noto Serif Bold';
+    src: url("/arquivos/NotoSerif-Bold.woff2.css") format("woff2"),url("/arquivos/NotoSerif-Bold.woff.css") format("woff");
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate section {
+        max-width:201.38889vw;
+        margin-right: auto;
+        margin-left: auto
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
+    .corporate section {
+        max-width:94.40104vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate section {
+        max-width:53.07467vw
+    }
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) {
+    .corporate section {
+        max-width:510px;
+        margin: 0 auto;
+        padding: 0 15px
+    }
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) {
+    .corporate .visible-desk {
+        display:none
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate .visible-mobile {
+        display:none
+    }
+}
+
+.corporate__texto {
+    padding-top: 22.22222vw
+}
+
+@media screen and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__texto {
+        padding-top:10.41667vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto {
+        padding-top:5.85652vw
+    }
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) {
+    .corporate__texto {
+        padding-top:11.11111vw
+    }
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__texto {
+        padding-top:5.20833vw
+    }
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto {
+        padding-top:2.92826vw
+    }
+}
+
+.corporate__texto h1 {
+    font-size: 13.05556vw;
+    line-height: 16.38889vw;
+    margin: 20px 0 10px;
+    color: #000;
+    font-family: "Noto Serif", serif;
+    text-align: center
+}
+
+@media screen and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__texto h1 {
+        font-size:6.11979vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto h1 {
+        font-size:3.4407vw
+    }
+}
+
+@media screen and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__texto h1 {
+        line-height:7.68229vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto h1 {
+        line-height:4.31918vw
+    }
+}
+
+.corporate__texto h2 {
+    color: #000;
+    font-family: "Noto Serif", serif;
+    text-align: center
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto h2 {
+        font-size:5.83333vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__texto h2 {
+        font-size:2.73438vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto h2 {
+        font-size:1.53734vw
+    }
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) {
+    .corporate__texto h2 {
+        font-size:20px;
+        margin: 0px;
+        padding-top: 0vw
+    }
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__texto h2 {
+        padding-top:0vw
+    }
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto h2 {
+        padding-top:0vw
+    }
+}
+
+.corporate__texto p {
+    font-family: "Noto Sans";
+    color: #000;
+    width: 100%;
+    text-align: center;
+    letter-spacing: 0.025em;
+    margin: 55px auto 30px
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto p {
+        font-size:16px;
+        font-size: 4.44444vw;
+        line-height: 6.66667vw;
+        max-width: 197.22222vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__texto p {
+        font-size:2.08333vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto p {
+        font-size:1.1713vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__texto p {
+        line-height:3.125vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto p {
+        line-height:1.75695vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__texto p {
+        max-width:92.44792vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__texto p {
+        max-width:51.97657vw
+    }
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) {
+    .corporate__texto p {
+        font-size:14px;
+        line-height: 22px;
+        max-width: 400px
+    }
+}
+
+.corporate__form {
+    padding-bottom: 16.66667vw
+}
+
+@media screen and (min-width: 641px) and (max-width: 1080px) {
+    .corporate__form {
+        padding-bottom:7.8125vw
+    }
+}
+
+@media screen and (min-width: 1081px) and (max-width: 5000px) {
+    .corporate__form {
+        padding-bottom:4.39239vw
+    }
+}
+
+.corporate__form form input {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    font-size: 14px;
+    letter-spacing: 0.025em;
+    color: #1D1D1F;
+    background: #FFFFFF;
+    border: 1px solid #D2D2D7;
+    padding: 14px 12px;
+    width: 100%;
+    height: 48px;
+    margin-bottom: 15px
+}
+
+.corporate__form form input::-webkit-input-placeholder {
+    color: #ACACAC;
+    opacity: 1
+}
+
+.corporate__form form input::-moz-placeholder {
+    color: #ACACAC;
+    opacity: 1
+}
+
+.corporate__form form input:-ms-input-placeholder {
+    color: #ACACAC;
+    opacity: 1
+}
+
+.corporate__form form input::-ms-input-placeholder {
+    color: #ACACAC;
+    opacity: 1
+}
+
+.corporate__form form input::placeholder {
+    color: #ACACAC;
+    opacity: 1
+}
+
+.corporate__form form input:-ms-input-placeholder {
+    color: #ACACAC
+}
+
+.corporate__form form input::-ms-input-placeholder {
+    color: #ACACAC
+}
+
+.corporate__form form input[type="submit"] {
+    color: #FFFFFF;
+    background: #000000;
+    height: 40px;
+    width: 290px;
+    line-height: normal;
+    margin: 15px auto;
+    display: block;
+    padding: 0;
+    border: none
+}
+
+.corporate__form form textarea {
+    color: #1D1D1F;
+    width: 100%;
+    min-height: 200px;
+    padding: 14px 12px;
+    background: #FFFFFF;
+    border: 1px solid #D2D2D7
+}
+
+.corporate__form form .column__group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 15px;
+    gap: 15px
+}
+
+@media screen and (min-width: 100px) and (max-width: 1080px) {
+    .corporate__form form .column__group {
+        display:block
+    }
+}
