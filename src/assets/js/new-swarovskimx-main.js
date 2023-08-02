@@ -319,6 +319,7 @@ let newSwarovskiHeader = {
     this.menuFixo();
     this.menuMobile();
     this.controleBannerMenu();
+    this.topbarDefinitions();
   },
   menuFixo: function () {
     let headerH = $('.sy-header').height();
@@ -479,6 +480,27 @@ let newSwarovskiHeader = {
         $(".sy-popup-alert__content").slideUp()
         localStorage.setItem("swa-alertTop", "false")
     })
+  },
+  topbarDefinitions: function () {
+    const _topbarContext = $('.ifc-topbar')
+    const closeButton = _topbarContext.find('.ifc-topbar__close');
+    const carousel =  _topbarContext.find('.ifc-topbar__list');
+
+    closeButton.on('click', () => {
+      _topbarContext.addClass('--hidden');
+      carousel.slick('unslick');
+      // _topbarContext.remove();
+    })
+
+    carousel.slick({
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      arrows: false,
+      dots: false,
+      autoplay: true,
+      autoplaySpeed: 4000,
+      infinite: true
+    });
   }
 }
 
