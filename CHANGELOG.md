@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.15.9] - 2023-08-02
+### Added
+- Implementação do Topbar Custom na Home. **VTEX-2520**
+
 ## [1.15.8] - 2023-07-26
 ### Added
 - Implementação das páginas Corporate Gift e Corporate Form. **VTEX-2039**
