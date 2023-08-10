@@ -7,78 +7,118 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.15.10] - 2023-08-10
+
+### Fixed
+
+- Correção de adicionar segundo produto no carrinho. **VTEX-2708**
+
 ## [1.15.9] - 2023-08-02
+
 ### Added
+
 - Implementação do Topbar Custom na Home. **VTEX-2520**
 
 ## [1.15.8] - 2023-07-26
+
 ### Added
+
 - Implementação das páginas Corporate Gift e Corporate Form. **VTEX-2039**
 
 ## [1.15.7] - 2023-07-25
+
 ### Fixed
+
 - Correções de css no checkout **VTEX-2358**
 
 ## [1.15.6] - 2023-07-24
+
 ### Fixed
+
 - Correções na LP How To Care Watches. **VTEX-2179**
 
 ## [1.15.5] - 2023-07-21
+
 ### Fixed
+
 - Correções na LP How To Care. **VTEX-2195**
 
 ## [1.15.4] - 2023-07-19
+
 ### Fixed
+
 - Correções na LP Highsnobiety. **VTEX-2127**
 
 ## [1.15.3] - 2023-07-18
+
 ### Fixed
+
 - Correções LP Como Cuidar Bijuterias **vtex2171**
 
 ## [1.15.2] - 2023-07-17
+
 ## Fixed
+
 - Correções na LP Metamorphosis. **VTEX-1887**
 
 ## [1.15.1] - 2023-07-14
+
 ## Fixed
+
 - Ajuste de css na lp how to care decorations + correção de erro js **VTEX-2165**
 
 ## [1.15.0] - 2023-07-12
+
 ## Fixed
+
 - Ajuste de css e js na lp ADIDAS **VTEX-2123**
 
 ## [1.14.4] - 2023-07-11
+
 ## Fixed
+
 - Ajuste de css na home - fonte e posicionamento **VTEX-2220**
 
 ## [1.14.3] - 2023-07-04
+
 ## Fixed
+
 - Ajuste na lp BMW - funcionamento do header e ajustes de css na pagina **VTEX-2119**
 
 ## [1.14.2] - 2023-06-30
+
 ## Fixed
+
 - Ajuste na montagem da prateleira birthstone na home + backup do template **VTEX-2134**
 
 ## [1.14.1] - 2023-06-28
+
 ## Added
+
 - Inclusão de atributos nos banners dos placeholders "Season Collection" - apenas nos que estão dentro da section "--season-collection", para captura do GTM na home. **VTEX-2147**
 
 ## [1.14.0] - 2023-06-27
+
 ## Changed
+
 - Correções Lp kristallwelten **VTEX-2082**
 
 ## [1.13.4] - 2023-06-21
+
 ## Fixed
+
 - Correções de layout SWA Junho **vtex2003**
 
 ## [1.13.3] - 2023-06-19
+
 ## Fixed
-- Ajustes filtros com display none  **VTEX-2034**
+
+- Ajustes filtros com display none **VTEX-2034**
 
 - Metamorphosis Campaign banner sale **VTEX-1941**
 
-
 ## [1.13.2] - 2023-06-14
+
 ## Fixed
 
 - Criação de template da home para a campanha Metamorphosis **VTEX-1882**
