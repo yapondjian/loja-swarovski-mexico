@@ -6236,12 +6236,41 @@
     }
 }
 
-.home .brand-stories {
+.wrap {
+    .brand-headline{
+        h1{
+            font-family: "ITC Novarese for Swarovski" !important;
+        }
+        p{
+            font-family: "Euclid Ignited" !important;
+        }
+    }
+    .fundo-branco{
+        .brand-stories--content--txt{
+            h2{
+                font-family: "ITC Novarese for Swarovski" !important;
+            }
+            p{
+                font-family: "Euclid Ignited" !important;
+            }
+            a{
+                font-family: "Euclid Ignited" !important;
+            }
+        }
+    }
+    .home-collection-season{
+        .name-box{
+            font-family: "Euclid Ignited" !important;
+        }
+    }
+}
+
+.wrap .brand-stories {
     width: 100%;
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories {
+    .wrap .brand-stories {
         max-width: 305.55556vw;
         margin-right: auto;
         margin-left: auto;
@@ -6250,25 +6279,25 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories {
+    .wrap .brand-stories {
         max-width: 143.22917vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories {
+    .wrap .brand-stories {
         max-width: 80.52709vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .brand-stories h3 {
+    .wrap .brand-stories h3 {
         font-size: 20px;
         margin: 20px 0;
     }
 }
 
-.home .brand-stories h2 {
+.wrap .brand-stories h2 {
     font-size: 50px;
     color: #000;
     font-family: "Noto Serif", serif;
@@ -6277,44 +6306,44 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories h2 {
+    .wrap .brand-stories h2 {
         margin-bottom: 8.33333vw;
         font-size: 11.11111vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories h2 {
+    .wrap .brand-stories h2 {
         margin-bottom: 3.90625vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories h2 {
+    .wrap .brand-stories h2 {
         margin-bottom: 2.19619vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories h2 {
+    .wrap .brand-stories h2 {
         font-size: 5.20833vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories h2 {
+    .wrap .brand-stories h2 {
         font-size: 2.92826vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .brand-stories h2 {
+    .wrap .brand-stories h2 {
         font-size: 20px;
         margin: 20px 0;
     }
 }
 
-.home .brand-stories--content {
+.wrap .brand-stories--content {
     display: -webkit-box;
     display: -moz-box;
     display: -ms-flexbox;
@@ -6332,25 +6361,25 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content {
+    .wrap .brand-stories--content {
         height: 222.22222vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content {
+    .wrap .brand-stories--content {
         height: 104.16667vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content {
+    .wrap .brand-stories--content {
         height: 58.56515vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .brand-stories--content {
+    .wrap .brand-stories--content {
         -webkit-box-orient: vertical;
         -webkit-box-direction: normal;
         -moz-box-orient: vertical;
@@ -6361,38 +6390,38 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         width: 188.88889vw;
         max-width: 166.66667vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         width: 88.54167vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         width: 49.78038vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         max-width: 78.125vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         max-width: 43.92387vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img .visible-desk {
+    .wrap .brand-stories--content--img .visible-desk {
         display: -webkit-box;
         display: -moz-box;
         display: -ms-flexbox;
@@ -6407,31 +6436,31 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--img .visible-desk {
+    .wrap .brand-stories--content--img .visible-desk {
         width: 88.54167vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img .visible-desk {
+    .wrap .brand-stories--content--img .visible-desk {
         width: 49.78038vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--img .visible-desk {
+    .wrap .brand-stories--content--img .visible-desk {
         max-width: 78.125vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img .visible-desk {
+    .wrap .brand-stories--content--img .visible-desk {
         max-width: 43.92387vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         width: 100%;
         height: auto;
         padding-left: 3.61111vw;
@@ -6441,95 +6470,95 @@
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         padding-left: 1.69271vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         padding-left: 0.95168vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         padding-right: 1.69271vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         padding-right: 0.95168vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         margin-bottom: 1.95312vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img {
+    .wrap .brand-stories--content--img {
         margin-bottom: 1.0981vw;
     }
 }
 
-.home .brand-stories--content--img a {
+.wrap .brand-stories--content--img a {
     display: grid;
 }
 
-.home .brand-stories--content--img a img {
+.wrap .brand-stories--content--img a img {
     height: auto;
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img a img {
+    .wrap .brand-stories--content--img a img {
         width: 188.88889vw;
         max-width: 146.11111vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--img a img {
+    .wrap .brand-stories--content--img a img {
         width: 88.54167vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img a img {
+    .wrap .brand-stories--content--img a img {
         width: 49.78038vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--img a img {
+    .wrap .brand-stories--content--img a img {
         max-width: 68.48958vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--img a img {
+    .wrap .brand-stories--content--img a img {
         max-width: 38.50659vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .brand-stories--content--img a img {
+    .wrap .brand-stories--content--img a img {
         width: 100%;
         height: auto;
     }
 }
 
-.home .brand-stories--content--txt {
+.wrap .brand-stories--content--txt {
     width: 100%;
     display: inline-block;
     margin: 0 auto;
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt {
+    .wrap .brand-stories--content--txt {
         max-width: 116.66667vw;
         padding-left: 11.11111vw;
         padding-right: 11.11111vw;
@@ -6538,57 +6567,57 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt {
+    .wrap .brand-stories--content--txt {
         max-width: 54.6875vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt {
+    .wrap .brand-stories--content--txt {
         max-width: 30.74671vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt {
+    .wrap .brand-stories--content--txt {
         padding-left: 5.20833vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt {
+    .wrap .brand-stories--content--txt {
         padding-left: 2.92826vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt {
+    .wrap .brand-stories--content--txt {
         padding-right: 5.20833vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt {
+    .wrap .brand-stories--content--txt {
         padding-right: 2.92826vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt h3 {
+    .wrap .brand-stories--content--txt h3 {
         font-size: 24px;
         margin: 20px;
         text-align: left;
     }
 }
 
-.home .brand-stories--content--txt h2 {
+.wrap .brand-stories--content--txt h2 {
     color: #000;
     font-family: "Noto Serif", serif;
     text-align: center;
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt h2 {
+    .wrap .brand-stories--content--txt h2 {
         font-size: 6.94444vw;
         margin-bottom: 5.55556vw;
         text-align: left;
@@ -6596,45 +6625,45 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt h2 {
+    .wrap .brand-stories--content--txt h2 {
         font-size: 3.25521vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt h2 {
+    .wrap .brand-stories--content--txt h2 {
         font-size: 1.83016vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt h2 {
+    .wrap .brand-stories--content--txt h2 {
         margin-bottom: 2.60417vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt h2 {
+    .wrap .brand-stories--content--txt h2 {
         margin-bottom: 1.46413vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt h2 {
+    .wrap .brand-stories--content--txt h2 {
         font-size: 24px;
         margin: 20px;
         text-align: left;
     }
 }
 
-.home .brand-stories--content--txt p {
+.wrap .brand-stories--content--txt p {
     color: #000;
     font-family: "Noto Sans", serif;
     text-align: center;
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt p {
+    .wrap .brand-stories--content--txt p {
         font-size: 3.33333vw;
         margin-bottom: 9.72222vw;
         text-align: left;
@@ -6642,42 +6671,42 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt p {
+    .wrap .brand-stories--content--txt p {
         font-size: 1.5625vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt p {
+    .wrap .brand-stories--content--txt p {
         font-size: 0.87848vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt p {
+    .wrap .brand-stories--content--txt p {
         margin-bottom: 4.55729vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt p {
+    .wrap .brand-stories--content--txt p {
         margin-bottom: 2.56223vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt p {
+    .wrap .brand-stories--content--txt p {
         font-size: 12px;
         margin: 10px 20px 20px;
         text-align: left;
     }
 }
 
-.home .brand-stories--content--txt p:first-child {
+.wrap .brand-stories--content--txt p:first-child {
     text-transform: uppercase;
 }
 
-.home .brand-stories--content--txt a {
+.wrap .brand-stories--content--txt a {
     width: 100%;
     background: #000;
     color: #fff;
@@ -6690,7 +6719,7 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         font-size: 3.61111vw;
         max-width: 75vw;
         height: 11.11111vw;
@@ -6700,55 +6729,55 @@
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         font-size: 1.69271vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         font-size: 0.95168vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         max-width: 35.15625vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         max-width: 19.76574vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         height: 5.20833vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         height: 2.92826vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 641px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         line-height: 4.6875vw;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) and (min-width: 1081px) and (max-width: 5000px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         line-height: 2.63543vw;
     }
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .brand-stories--content--txt a {
+    .wrap .brand-stories--content--txt a {
         font-size: 16px;
         margin: 0 auto 20px;
         height: 40px;
@@ -7971,13 +8000,13 @@
 }
 
 @media screen and (min-width: 100px) and (max-width: 1080px) {
-    .home .visible-desk {
+    .wrap .visible-desk {
         display: none;
     }
 }
 
 @media screen and (min-width: 1081px) and (max-width: 5000px) {
-    .home .visible-mobile {
+    .wrap .visible-mobile {
         display: none;
     }
 }
@@ -11018,7 +11047,7 @@ section.home-headline-secound a {
 
 .banner-principal__title {
     margin-left: 120px;
-    margin-top: 30vh;
+    // margin-top: 30vh;
 }
 
 .banner-principal--dark h2,
@@ -11322,6 +11351,8 @@ section.home-headline-secound a {
                 line-height: 26px;
                 letter-spacing: 0.025em;
                 text-align: center;
+                max-width: 500px !important;
+                margin: 15px auto !important;
 
                 @media (max-width: 640px) {
                     line-height: 22px;
@@ -11512,7 +11543,6 @@ section.home-headline-secound a {
 
         }
     }
-
 
 
 
