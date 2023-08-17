@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+## [1.16.0] - 2023-08-17
+
+### Changed
+
+- Ajustes nas fontes e estilização de cta - home**VTEX-2768**
+
 
 ## [1.15.10] - 2023-08-10
 
