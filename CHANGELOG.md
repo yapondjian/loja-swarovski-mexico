@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.17.0] - 2023-08-23
+
+### Changed
+
+- Inclusão de de botão e video na LP metamorphosis - remoção de banner - backup de template da home com ajuste na shelf **VTEX-2774**
+
 ## [1.16.0] - 2023-08-17
 
 ### Changed
