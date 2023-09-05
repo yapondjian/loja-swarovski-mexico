@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.17.1] - 2023-09-05
+
+### Fixed
+
+- Ajuste em quebra de preço na shelf **VTEX-3029**
+
 ## [1.17.0] - 2023-08-23
 
 ### Changed
