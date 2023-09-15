@@ -1,3 +1,10 @@
+.menu-hidden{
+    opacity: 0;
+    @include mobile{
+        display: none !important;
+    }
+}
+
 .sy-header__nav {
     margin-top: 25px;
     @extend %container-compact;
@@ -18,6 +25,7 @@
         z-index: 50;
         margin-top: 0;
         padding: 0;
+        overflow: auto;
     }
 
     .group-mobile {
@@ -106,7 +114,7 @@
                 align-items: flex-start;
                 padding: 0;
                 overflow: auto;
-                max-height: calc(100vh - 310px);
+                // max-height: calc(100vh - 310px);
             }
 
             .menu-item {
