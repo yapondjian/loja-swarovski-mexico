@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.18.0] - 2023-09-21
+
+### Changed
+
+- Refatoração do menu + backup do template **VTEX-2855**
+
 ## [1.17.2] - 2023-09-06
 
 ### Fixed
