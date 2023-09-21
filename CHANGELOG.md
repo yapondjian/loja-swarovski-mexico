@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.17.2] - 2023-09-06
+
+### Fixed
+
+- Ajuste na Wishlist **VTEX-3010**
+
+## [1.17.1] - 2023-09-05
+
+### Fixed
+
+- Ajuste em quebra de preço na shelf **VTEX-3029**
+
 ## [1.17.0] - 2023-08-23
 
 ### Changed
@@ -18,7 +30,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 
 - Ajustes nas fontes e estilização de cta - home**VTEX-2768**
-
 
 ## [1.15.10] - 2023-08-10
 
