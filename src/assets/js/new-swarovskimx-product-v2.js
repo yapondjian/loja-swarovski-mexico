@@ -500,16 +500,8 @@ class Product {
         var container = $(".produto-container--info");
         var guiaDeMedidas = container.children().eq(3).children().eq(0).children().eq(1);
         var spanMedidas = guiaDeMedidas.children().eq(1)
-    
-        guiaDeMedidas.click(()=>{
-          spanMedidas.attr("name-box", "guia-de-medidas")
-    
-        })
-    
-    
-        // console.log("guia de medidas ==> ", guiaDeMedidas)
-        // console.log("Nome do produto ==> ", productName)
-        // console.log("AQUI função de nome...")
+        spanMedidas.attr("name-box", "guia-de-medidas")
+
       }
 }
 
