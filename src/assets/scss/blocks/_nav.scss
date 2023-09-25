@@ -1,3 +1,10 @@
+.menu-hidden{
+    opacity: 0;
+    @include mobile{
+        display: none !important;
+    }
+}
+
 .sy-header__nav {
     margin-top: 25px;
     @extend %container-compact;
@@ -18,6 +25,7 @@
         z-index: 50;
         margin-top: 0;
         padding: 0;
+        overflow: auto;
     }
 
     .group-mobile {
@@ -106,7 +114,7 @@
                 align-items: flex-start;
                 padding: 0;
                 overflow: auto;
-                max-height: calc(100vh - 310px);
+                // max-height: calc(100vh - 310px);
             }
 
             .menu-item {
@@ -222,7 +230,8 @@
                     a {
                         @extend %reset-link;
                         font-family: $main-font;
-                        @include propVw('font-size', 11);
+                        // @include propVw('font-size', 11);
+                        font-size: 11px;
                         @include propVw('line-height', 15);
                         text-align: left;
                         color: $swan_grey;
@@ -243,7 +252,8 @@
                         span {
                             color: $swan_black;
                             font-family: $main-font-bold;
-                            @include propVw('font-size', 12);
+                            // @include propVw('font-size', 12);
+                            font-size: 12px;
                             @include propVw('line-height', 16);
                             display: block;
 
@@ -335,7 +345,7 @@
                 @include mobile {
                     flex-direction: column;
                     height: 100%;
-                    max-height: calc(100vh - 390px);
+                    max-height: calc(100vh - 70px);
                     overflow: auto;
                     justify-content: flex-start;
                 }
@@ -369,10 +379,11 @@
                 &.image-control {
                     margin-right: 0;
                     @include propVw('margin-left', 25);
-                    @include propVw('padding-top', 10);
+                    // @include propVw('padding-top', 10);
+                    padding-top: 9px;
 
                     @include mobile {
-                        position: absolute;
+                        // position: absolute;
                         left: 0;
                         right: 0;
                         bottom: 10px;
@@ -384,7 +395,8 @@
                     span {
                         color: $swan_black;
                         font-family: $main-font-bold;
-                        @include propVw('font-size', 12);
+                        // @include propVw('font-size', 12);
+                        font-size: 12px;
                         @include propVw('line-height', 16);
                     }
 
@@ -393,7 +405,7 @@
                         @include propVw('margin-top', 25);
 
                         @include mobile {
-                            max-height: 193px;
+                            // max-height: 193px;
                             overflow: hidden;
                             margin-top: 10px;
                         }
