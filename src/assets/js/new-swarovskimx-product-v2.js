@@ -15,6 +15,7 @@ class Product {
         this.dataLayerSku();
         this.discount();
         this.slickDefault('.prateleira-categoria > ul:not(.slick-initialized)');
+        this.setNameBox()
         // this.ativaNoScroll();
 
         window.addEventListener('scroll', this.showScroll)
@@ -494,6 +495,14 @@ class Product {
             $('<div class="percentage">-' + percentage + '% |</div>').insertBefore($(this));
         });
     }
+    setNameBox(){
+        // var productName = $(".productName").html();
+        var container = $(".produto-container--info");
+        var guiaDeMedidas = container.children().eq(3).children().eq(0).children().eq(1);
+        var spanMedidas = guiaDeMedidas.children().eq(1)
+        spanMedidas.attr("name-box", "guia-de-medidas")
+
+      }
 }
 
 $(() => {
