@@ -18,17 +18,12 @@ function insertTagOnProduct(){
     shelfContainter.forEach((item)=>{
         if(item.children[0].innerText == "Más vendidos"){
             MaisVendidosList = item.children[1].children[0].children[1].children[1].children[0].childNodes
-        }else{
-            console.log("nao tem")
         }
     
     })
     
     MaisVendidosList.forEach((item, index) =>{
-        item.addEventListener("click", function(){
-            item.setAttribute("name-box", "vitrine-mais-vendidos")
-            // alert(index)
-        })
+        item.setAttribute("name-box", "vitrine-mais-vendidos")
     })
 }
 
