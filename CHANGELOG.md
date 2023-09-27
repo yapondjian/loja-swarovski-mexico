@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.12.0] - 2023-09-27
+
+### Added
+
+- Inclusão de script na home - setando atributo "name-box" nos produtos mais vendidos **VTEX-2661**
+
 ## [1.19.0] - 2023-09-26
 
 ### Added
