@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.19.0] - 2023-09-26
+
+### Added
+
+- Inclusão de tag name-box no guia de medidas - pdp **VTEX-2657**
+
 ## [1.18.0] - 2023-09-21
 
 ### Changed
