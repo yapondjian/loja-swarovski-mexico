@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.20.1] - 2023-09-28
+
+### Fixed
+
+- Ajuste na thumb de cor em filtros na página de categoria mobile **VTEX-3271**
+
 ## [1.20.0] - 2023-09-27
 
 ### Added
