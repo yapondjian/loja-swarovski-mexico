@@ -617,6 +617,11 @@ body.collection{
     color: transparent;
     display: inline-block;
     font-size: 0;
+    @media (max-width: 768px){
+        width: 10px !important;
+        height: 10px !important;
+        margin-right: 5px !important;
+    }
     @include desktop {
         @include propVw("height", 30);
         @include propVw("width", 30);
@@ -671,6 +676,11 @@ body.collection{
     color: transparent;
     display: inline-block;
     font-size: 0;
+    @media (max-width: 768px){
+        width: 10px !important;
+        height: 10px !important;
+        margin-right: 5px !important;
+    }
     @include desktop {
         @include propVw("height", 30);
         @include propVw("width", 30);
