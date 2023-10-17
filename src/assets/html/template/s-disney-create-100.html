@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce"
+>
+  <head>
+    <vtex:metaTags />
+    <title>disney - swarovski</title>
+    <vtex:template id="SY-newSwarovskiMX-styles" />
+    <link
+      rel="stylesheet"
+      href="/arquivos/new-swarovski-s-disney-create-100.css"
+      type="text/css"
+    />
+  </head>
+
+  <body>
+    <main class="wrap" id="component-app">
+      <div class="main-banner-container">
+        <vtex:template id="SY-newSwarovskiMX-header" />
+        <div class="home-banner--text">
+          <vtex:contentPlaceHolder id="banner-slide-text" />
+        </div>
+        <section class="home-banner--principal visible-desktop">
+          <div class="banner-principal">
+            <vtex:contentPlaceHolder id="banner-slide" />
+          </div>
+        </section>
+        <section class="home-banner--principal visible-mobile">
+          <div class="banner-principal">
+            <vtex:contentPlaceHolder id="banner-slide-mobile" />
+          </div>
+        </section>
+      </div>
+
+      <section class="bigger-headline animate fadeIn">
+        <vtex:contentPlaceHolder id="title-bigishelf-3" />
+      </section>
+
+      <section class="legacy-joyful animate fadeIn">
+        <div class="legacy-joyful--content--img">
+          <vtex:contentPlaceHolder id="img-legacy-joyful" />
+        </div>
+        <div class="legacy-joyful--content--txt">
+          <vtex:contentPlaceHolder id="txt-legacy-joyful" />
+        </div>
+      </section>
+
+      <section class="section-video animate fadeIn">
+        <vtex:contentPlaceHolder id="video titulo" />
+
+        <div class="section-video__photo">
+          <vtex:contentPlaceHolder id="video-iframe" />
+        </div>
+        <div class="section-subtitle">
+          <vtex:contentPlaceHolder id="video subtitulo" />
+        </div>
+      </section>
+
+      <section class="embrance-magic animate fadeIn">
+        <div class="embrance-magic--content--txt">
+          <vtex:contentPlaceHolder id="txt-embrance-magic" />
+        </div>
+        <div class="embrance-magic--content--img">
+          <vtex:contentPlaceHolder id="img-embrance-magic" />
+        </div>
+      </section>
+
+      <section class="brand-prateleira animate fadeIn">
+        <vtex:contentPlaceHolder id="titulo-colecao-prateleira" />
+        <div>
+          <vtex:contentPlaceHolder id="colecao-prateleira" />
+        </div>
+      </section>
+
+      <vtex:template id="SY-newSwarovskiMX-footer" />
+    </main>
+  </body>
+  <vtex:template id="SY-newSwarovskiMX-scripts" />
+  <script
+    src="/arquivos/new-swarovski-popup-newsletter.js"
+    type="text/javascript"
+  ></script>
+  <script src="/arquivos/iframe_api.js" type="text/javascript"></script>
+  <script
+    src="/arquivos/new-swarovski-may-2022.js"
+    type="text/javascript"
+  ></script>
+  <script>
+    $(document).ready(function () {
+      $(".pagina-disney .swa-product-shelf ul").slick({
+        infinite: true,
+        slidesToShow: 4,
+        slidesToScroll: 4,
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 4,
+              slidesToScroll: 4,
+              infinite: true,
+              dots: true,
+            },
+          },
+          {
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2,
+            },
+          },
+          {
+            breakpoint: 480,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2,
+            },
+          },
+        ],
+      });
+      lazyObj.prepareTags();
+    });
+  </script>
+</html>
