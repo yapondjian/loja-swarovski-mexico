@@ -19,21 +19,26 @@ var newSwarovskiHome = {
   },
 
   AttrInSeasonBanners: function () {
-    const _bannerScope = document.querySelector('.--season-collection > div');
-    const bannersItemScope = _bannerScope.querySelectorAll('div');
-    
-    for(let itemScope of bannersItemScope){
-      if(itemScope.querySelector('p a[name-box]')){
-        const attrValue = itemScope.querySelector('p a[name-box]').getAttribute('name-box');
-        const bannersVariantion = itemScope.querySelectorAll('.box-banner');
-        
-        for(let itemSpecific of bannersVariantion){
-          itemSpecific.querySelector('a').setAttribute('name-box', attrValue);
+    const bannerScope = document.querySelector('.--season-collection > div');
+    if (bannerScope) {
+      const bannersItemScope = bannerScope.querySelectorAll('div');
+  
+      for (let itemScope of bannersItemScope) {
+        const nameBoxLink = itemScope.querySelector('p a[name-box]');
+        if (nameBoxLink) {
+          const attrValue = nameBoxLink.getAttribute('name-box');
+          const bannersVariantion = itemScope.querySelectorAll('.box-banner');
+  
+          for (let itemSpecific of bannersVariantion) {
+            const aTag = itemSpecific.querySelector('a');
+            if (aTag) {
+              aTag.setAttribute('name-box', attrValue);
+            }
+          }
         }
       }
     }
   }
- 
 }
 
 $doc.ready(function () {
