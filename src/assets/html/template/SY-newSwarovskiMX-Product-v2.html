@@ -14,7 +14,7 @@
       type="text/css"
     />
     <link
-      href="/arquivos/new-swarovskimx-pdp-v2.css"
+      href="/arquivos/new-swarovski-pdp-v2.css"
       rel="stylesheet"
       type="text/css"
     />
@@ -301,8 +301,7 @@
           <vtex:contentPlaceHolder id="mostrar-junto-headline" />
           <vtex:contentPlaceHolder id="mostrar-junto-title" />
         </div>
-        <vtex:contentPlaceHolder id="mostrar-junto-prateleira-titulo-0" />
-        <div class="mostrar-junto-wrapper"></div>
+        <vtex:contentPlaceHolder id="mostrar-junto-prateleira" />
       </section>
 
       <section class="pdp-banner-mega-container">
@@ -332,7 +331,7 @@
   <vtex:template id="SY-newSwarovskiMX-scripts" />
   <script>
     $doc.ajaxStop(function () {
-      $(".produto .mostrar-junto-prateleira .mostrar-junto-wrapper ul").slick({
+      $(".produto .mostrar-junto-prateleira ul").slick({
         dots: false,
         arrows: true,
         slidesToShow: 4,

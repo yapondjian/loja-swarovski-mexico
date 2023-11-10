@@ -76,6 +76,57 @@
         margin-bottom: 30px;
       }
     }
+
+    .slick-slider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .slick-slide {
+        margin: 0 5px;
+        .prateleira-categoria--foto img {
+          margin: auto;
+        }
+      }
+      .slick-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        border: none;
+        width: 32px;
+        height: 40px;
+        z-index: 2;
+        font-size: 0;
+      }
+      .slick-next {
+        &::after {
+          content: "";
+          width: 20px;
+          height: 20px;
+          display: block;
+          filter: invert(75%);
+          background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz48c3ZnIHZlcnNpb249JzEuMScgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTI5IDEyOScgeG1sbnM6eGxpbms9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsnIGVuYWJsZS1iYWNrZ3JvdW5kPSduZXcgMCAwIDEyOSAxMjknPjxnPjxwYXRoIGQ9J200MC40LDEyMS4zYy0wLjgsMC44LTEuOCwxLjItMi45LDEuMnMtMi4xLTAuNC0yLjktMS4yYy0xLjYtMS42LTEuNi00LjIgMC01LjhsNTEtNTEtNTEtNTFjLTEuNi0xLjYtMS42LTQuMiAwLTUuOCAxLjYtMS42IDQuMi0xLjYgNS44LDBsNTMuOSw1My45YzEuNiwxLjYgMS42LDQuMiAwLDUuOGwtNTMuOSw1My45eicvPjwvZz48L3N2Zz4=);
+        }
+        &::before {
+          display: none;
+        }
+      }
+      .slick-prev {
+        &::after {
+          content: "";
+          width: 20px;
+          height: 20px;
+          display: block;
+          filter: invert(75%);
+          transform: rotate(180deg);
+          background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz48c3ZnIHZlcnNpb249JzEuMScgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTI5IDEyOScgeG1sbnM6eGxpbms9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsnIGVuYWJsZS1iYWNrZ3JvdW5kPSduZXcgMCAwIDEyOSAxMjknPjxnPjxwYXRoIGQ9J200MC40LDEyMS4zYy0wLjgsMC44LTEuOCwxLjItMi45LDEuMnMtMi4xLTAuNC0yLjktMS4yYy0xLjYtMS42LTEuNi00LjIgMC01LjhsNTEtNTEtNTEtNTFjLTEuNi0xLjYtMS42LTQuMiAwLTUuOCAxLjYtMS42IDQuMi0xLjYgNS44LDBsNTMuOSw1My45YzEuNiwxLjYgMS42LDQuMiAwLDUuOGwtNTMuOSw1My45eicvPjwvZz48L3N2Zz4=);
+        }
+        &::before {
+          display: none;
+        }
+      }
+    }
   }
   .pdp-banner-mega-container {
     display: flex;
