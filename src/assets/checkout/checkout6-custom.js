@@ -136,7 +136,7 @@ $win.on('hashchange', function () {
 		aHtml += "</div>";
 		
 		if ($(".agreementContainer").length <= 0) {
-			$(".btn-place-order-wrapper").after(aHtml);
+			$(".btn-place-order-wrapper").before(aHtml);
 			
 			$("#cartAgreement").click(function () {
 				if ($("#cartAgreement").attr("checked")) {
