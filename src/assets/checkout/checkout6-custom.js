@@ -82,12 +82,18 @@ $doc.ready(function () {
 			
 			$("#cartAgreement").click(function () {
 				if ($("#cartAgreement").attr("checked")) {
+					$(".agreementContainer").css({
+						backgroundColor: "#8bcb8b"
+					})
 					$("#cart-to-orderform").css({
 						pointerEvents: "all",
 						opacity: "1",
 					});
 					$(".btn-place-order-wrapper").css("cursor", "default");
 				} else {
+					$(".agreementContainer").css({
+						backgroundColor: "#ff7c7c"
+					})
 					$("#cart-to-orderform").css({
 						pointerEvents: "none",
 						opacity: "0.5",
