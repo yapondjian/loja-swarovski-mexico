@@ -476,6 +476,11 @@
                 line-height: unset !important;
                 margin: 0 !important;
             }
+
+            &[class*="black-friday"] {
+                display: inline-block;
+                opacity: 1;
+            }
             // &[class*="15-off-extra-con-el-cupon-pulseras15"]{
             //     display: inline-block;
             //     opacity: 1;
