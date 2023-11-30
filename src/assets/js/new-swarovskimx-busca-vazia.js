@@ -4,43 +4,43 @@ const mockSearches = {
   searches: [
     {
       term: "cristal",
-      count: 5588,
+      cantidad: 5588,
     },
     {
-      term: "pulseira",
-      count: 3585,
+      term: "pulsera",
+      cantidad: 3585,
     },
     {
-      term: "cordão",
-      count: 3506,
+      term: "cordón",
+      cantidad: 3506,
     },
     {
-      term: "bracelete",
-      count: 2034,
+      term: "brazalete",
+      cantidad: 2034,
     },
     {
-      term: "natal",
-      count: 1150,
+      term: "navidad",
+      cantidad: 1150,
     },
     {
-      term: "colar",
-      count: 846,
+      term: "collar",
+      cantidad: 846,
     },
     {
-      term: "brinco",
-      count: 593,
+      term: "arete",
+      cantidad: 593,
     },
     {
-      term: "relógio",
-      count: 512,
+      term: "reloj",
+      cantidad: 512,
     },
     {
       term: "black friday",
-      count: 482,
+      cantidad: 482,
     },
     {
-      term: "cristais",
-      count: 444,
+      term: "cristales",
+      cantidad: 444,
     },
   ],
 };
@@ -53,7 +53,7 @@ var newSwarovskiEmptySearch = {
 };
 
 async function topSearch() {
-  const api = `https://swarovskimexico.vtexcommercestable.com.br/api/io/_v/api/intelligent-search/top_searches`;
+  const api = `https://swarovski.vtexcommercestable.com.br/api/io/_v/api/intelligent-search/top_searches`;
   const response = await fetch(api);
   const data = await response.json();
   return data.searches;
@@ -61,7 +61,7 @@ async function topSearch() {
 
 function getTopSearchResult() {
   const searchResult = $("#searchnapcom");
-  const h5 = $("<h5>").text("Términos más buscados");
+  const h5 = $("<h5>").text("terms más buscados");
   const ul = $("<ol>").addClass("search-results");
   const div = $("<div>").addClass("search-result-container");
 
