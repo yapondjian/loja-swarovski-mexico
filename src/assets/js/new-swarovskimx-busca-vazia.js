@@ -3,43 +3,43 @@ var $win = $(window);
 const mockSearches = {
   searches: [
     {
-      term: "cristal",
+      term: "Blackfriday",
       cantidad: 5588,
     },
     {
-      term: "pulsera",
+      term: "Angelic",
       cantidad: 3585,
     },
     {
-      term: "cordón",
+      term: "Anillo",
       cantidad: 3506,
     },
     {
-      term: "brazalete",
+      term: "Skims",
       cantidad: 2034,
     },
     {
-      term: "navidad",
+      term: "Holiday",
       cantidad: 1150,
     },
     {
-      term: "collar",
+      term: "Angelics",
       cantidad: 846,
     },
     {
-      term: "arete",
+      term: "Anillos",
       cantidad: 593,
     },
     {
-      term: "reloj",
+      term: "Collar",
       cantidad: 512,
     },
     {
-      term: "black friday",
+      term: "Anillo de compromiso",
       cantidad: 482,
     },
     {
-      term: "cristales",
+      term: "Hombre",
       cantidad: 444,
     },
   ],
