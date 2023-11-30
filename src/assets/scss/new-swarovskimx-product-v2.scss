@@ -633,6 +633,7 @@ header {
                         }
                         @include mobile {
                             margin: 20px 0 0 0;
+                            overflow: scroll;
                         }
                         table {
                             width: 100%;
