@@ -3,6 +3,27 @@ header {
     position: relative;
     z-index: 1001;
 }
+.categoria,
+.departamento {
+  .sy-header {
+    box-shadow: inset 800px 250px 40px 20px rgba(240, 238, 228, 0.6);
+
+    @include mobile {
+      box-shadow: inset 0px 60px 40px 0px rgba(240, 238, 228, 0.6);
+    }
+  }
+  @include mobile {
+    #banner-testeira .wrapper {
+      text-align: start;
+    }
+
+    #banner-testeira {
+      background: #f0eee4;
+      padding: 10px 0 0 0;
+      margin-top: 250px;
+    }
+  }
+}
 .overlay {
     z-index: 999;
     position: fixed;
