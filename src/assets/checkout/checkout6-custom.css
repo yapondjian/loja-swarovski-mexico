@@ -2731,7 +2731,12 @@ a#show-gift-card-group:before {
     background-size: 25px;
     background-position: 100%;
 }
-
+.payment-group-item-text::after {
+    content: " e débito";
+}
+#payment-group-PayPalPlusPaymentGroup .payment-group-item-text {
+    background-image: url(https://io2.vtex.com/checkout-ui/v6.100.0/img/ico-credit2.png) !important;
+  }
 p.link.link-gift-card {
     width: 30%;
     left: 0px;
