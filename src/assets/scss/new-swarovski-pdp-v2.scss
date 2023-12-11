@@ -1,0 +1,280 @@
+.produto {
+  .mobile {
+    display: none;
+  }
+  .more-this-container {
+    text-align: center;
+    margin-bottom: 34px;
+
+    .more-this-title {
+      h3 {
+        font-family: "Euclid Ignited";
+        font-size: 16px;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        font-weight: 400;
+        line-height: normal;
+      }
+      h2 {
+        font-family: "ITC Novarese for Swarovski";
+        font-size: 27px;
+        font-weight: 500;
+        margin-bottom: 30px;
+      }
+    }
+    .more-this-collection {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      .more-this-collection-card {
+        .box-banner {
+          a {
+            display: flex;
+          }
+          img {
+            max-width: 305px;
+            max-height: 305px;
+            width: 100%;
+            height: 100%;
+          }
+        }
+        .more-this-link {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background: rgba(255, 255, 255, 0.5);
+          width: 100%;
+          height: 50px;
+          text-decoration: none;
+          color: #000;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+  .mostrar-junto-prateleira {
+    text-align: center;
+    margin-bottom: 34px;
+
+    .more-this-title {
+      h3 {
+        font-family: "Euclid Ignited";
+        font-size: 16px;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        font-weight: 400;
+        line-height: normal;
+      }
+      h2 {
+        font-family: "ITC Novarese for Swarovski";
+        font-size: 27px;
+        font-weight: 500;
+        margin-bottom: 30px;
+      }
+    }
+
+    .slick-slider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .slick-slide {
+        margin: 0 5px;
+        .prateleira-categoria--foto img {
+          margin: auto;
+        }
+      }
+      .slick-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        border: none;
+        width: 32px;
+        height: 40px;
+        z-index: 2;
+        font-size: 0;
+      }
+      .slick-next {
+        &::after {
+          content: "";
+          width: 20px;
+          height: 20px;
+          display: block;
+          filter: invert(75%);
+          background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz48c3ZnIHZlcnNpb249JzEuMScgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTI5IDEyOScgeG1sbnM6eGxpbms9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsnIGVuYWJsZS1iYWNrZ3JvdW5kPSduZXcgMCAwIDEyOSAxMjknPjxnPjxwYXRoIGQ9J200MC40LDEyMS4zYy0wLjgsMC44LTEuOCwxLjItMi45LDEuMnMtMi4xLTAuNC0yLjktMS4yYy0xLjYtMS42LTEuNi00LjIgMC01LjhsNTEtNTEtNTEtNTFjLTEuNi0xLjYtMS42LTQuMiAwLTUuOCAxLjYtMS42IDQuMi0xLjYgNS44LDBsNTMuOSw1My45YzEuNiwxLjYgMS42LDQuMiAwLDUuOGwtNTMuOSw1My45eicvPjwvZz48L3N2Zz4=);
+        }
+        &::before {
+          display: none;
+        }
+      }
+      .slick-prev {
+        &::after {
+          content: "";
+          width: 20px;
+          height: 20px;
+          display: block;
+          filter: invert(75%);
+          transform: rotate(180deg);
+          background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz48c3ZnIHZlcnNpb249JzEuMScgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTI5IDEyOScgeG1sbnM6eGxpbms9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsnIGVuYWJsZS1iYWNrZ3JvdW5kPSduZXcgMCAwIDEyOSAxMjknPjxnPjxwYXRoIGQ9J200MC40LDEyMS4zYy0wLjgsMC44LTEuOCwxLjItMi45LDEuMnMtMi4xLTAuNC0yLjktMS4yYy0xLjYtMS42LTEuNi00LjIgMC01LjhsNTEtNTEtNTEtNTFjLTEuNi0xLjYtMS42LTQuMiAwLTUuOCAxLjYtMS42IDQuMi0xLjYgNS44LDBsNTMuOSw1My45YzEuNiwxLjYgMS42LDQuMiAwLDUuOGwtNTMuOSw1My45eicvPjwvZz48L3N2Zz4=);
+        }
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
+  .pdp-banner-mega-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 160px;
+    .pdp-banner-mega-link {
+      background: #000000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 230px;
+      height: 40px;
+      color: #ffffff;
+      font-family: "Euclid Ignited";
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+    }
+    .pdp-banner-mega-content {
+      width: 100%;
+      .box-banner {
+        a {
+          display: flex;
+
+          img {
+            width: 100%;
+          }
+        }
+      }
+    }
+    .pdp-banner-mega-text {
+      position: absolute;
+      text-align: center;
+
+      .mobile {
+        display: none;
+      }
+      .desktop {
+        display: block;
+      }
+      .pdp-banner-mega-text-content {
+        h2 {
+          font-family: "ITC Novarese for Swarovski";
+          font-size: 61px;
+          font-weight: 500;
+          line-height: 100%;
+        }
+        h3 {
+          font-family: "Euclid Ignited";
+          font-size: 21px;
+          line-height: 140%;
+          letter-spacing: 0.525px;
+          margin-bottom: 13px;
+        }
+        p {
+          font-family: "Euclid Ignited";
+          font-size: 14px;
+          line-height: 140%;
+          letter-spacing: 0.35px;
+          margin-bottom: 34px;
+        }
+      }
+      .pdp-banner-mega-link-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        max-width: 470px;
+        flex-wrap: wrap;
+      }
+    }
+  }
+
+  .our-pop-ups-container {
+    max-width: 1450px;
+    margin: 0 auto 110px auto;
+    display: flex;
+
+    .pdp-banner-mega-link {
+      background: #000000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 230px;
+      height: 40px;
+      color: #ffffff;
+      font-family: "Euclid Ignited";
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+    }
+    .our-pop-ups-banner {
+      .box-banner {
+        width: fit-content;
+
+        a {
+          display: flex;
+        }
+      }
+    }
+    .our-pop-ups-text {
+      background: #ffffff;
+      text-align: center;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      h2 {
+        font-family: "ITC Novarese for Swarovski";
+        font-size: 27px;
+        font-weight: 500;
+        margin-bottom: 40px;
+      }
+      p {
+        font-family: "Euclid Ignited";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 160%;
+        letter-spacing: 0.4px;
+        margin-bottom: 40px;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .mobile {
+      display: block;
+    }
+    .desktop {
+      display: none;
+    }
+    .more-this-collection-card {
+      width: 170px;
+    }
+    .our-pop-ups-container {
+      flex-direction: column;
+
+      .box-banner {
+        img {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+  }
+}
