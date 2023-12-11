@@ -7,11 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
-## [1.21.0] - 2023-11-27
+## [1.21.6] - 2023-12-06
 
-### Fixed
+### Added
 
-- Nova flag Black Friday **VTEX-4007**
+- Adiciona arrows e dots banner home **AEV-210**
 
 ## [1.20.2] - 2023-11-06
 
