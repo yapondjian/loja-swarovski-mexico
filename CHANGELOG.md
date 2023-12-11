@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.3] - 2023-12-07
+
+### Added
+
+- Adiciona mais buscados a busca vazia **AEV-36**
+
 ## [1.21.0] - 2023-11-27
 
 ### Fixed
