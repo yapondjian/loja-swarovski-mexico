@@ -6,40 +6,16 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
-## [1.21.5] - 2023-12-06
-## [1.21.4] - 2023-12-06
 
-### Added
-## [1.21.3] - 2023-12-07
+## [1.21.1] - 2023-12-06
 
 ### Added
 
 - Adiciona mais buscados a busca vazia **AEV-36**
-
-## [1.21.2] - 2023-12-06
-
-### Added
-
 - Altera tabela de medidas **AEV-175**
-
-## [1.21.1] - 2023-11-09
-
-### Fixed
-
 - Altera cor do botão ao aceitar termos checkout **AEV-99**
-
-## [1.21.0] - 2023-11-27
-
 - Altera texto wishlist **AEV-154**
-
-### Added
-
 - Altera texto cartão de crédito checkout **AEV-185**
-
-## [1.21.6] - 2023-12-06
-
-### Added
-
 - Adiciona arrows e dots banner home **AEV-210**
 
 ## [1.20.2] - 2023-11-06
@@ -47,7 +23,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 - Ajuste login na home que estava em load eterno **VTEX-3690**
-
 
 ## [1.20.1] - 2023-09-28
 
