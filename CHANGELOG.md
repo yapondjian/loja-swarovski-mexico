@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [1.21.4] - 2023-12-06
 
 ### Added
+## [1.21.3] - 2023-12-07
+
+### Added
+
+- Adiciona mais buscados a busca vazia **AEV-36**
+
+## [1.21.0] - 2023-11-27
 
 - Altera texto wishlist **AEV-154**
 
