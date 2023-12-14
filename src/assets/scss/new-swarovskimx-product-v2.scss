@@ -545,18 +545,18 @@ header {
             z-index: 1000;
             height: 100vh;
             display: none;
+            width: 100%;
             @include mobile {
-                width: 100%;
                 position: fixed;
                 top: 0;
                 padding: 20px;
             }
             @include desktop {
-                @include propVw("width", 610);
                 @include propVw("padding-top", 20);
                 @include propVw("padding-right", 15);
                 @include propVw("padding-bottom", 20);
                 @include propVw("padding-left", 15);
+                max-width: 1080px;
             }
             &--button {
                 display: flex;
@@ -633,11 +633,13 @@ header {
                         }
                         @include mobile {
                             margin: 20px 0 0 0;
+                            overflow: scroll;
                         }
                         table {
                             width: 100%;
                             tr {
                                 td {
+                                    min-width: 3vw;
                                     padding: 10px 0;
                                     text-align: center;
                                     @include desktop {

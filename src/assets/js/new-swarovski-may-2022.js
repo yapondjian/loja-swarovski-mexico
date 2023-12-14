@@ -127,13 +127,20 @@ var $doc = $(document),
             $(".home-banner--principal").slick({
                 slidesToShow: 1,
                 slidesToScroll: 1,
-                arrows: !1,
+                arrows: !0,
                 autoplay: !0,
                 autoplaySpeed: 7000,
                 pauseOnFocus: !1,
                 pauseOnHover: !1,
                 dots: !1,
-                infinite: !0
+                infinite: !0,
+                responsive: [{
+                    breakpoint: 992,
+                    settings: {
+                        arrows: !1,
+                        dots: !0
+                    }
+                }]
             })
         },
         carrosselMostPopular: function () {
