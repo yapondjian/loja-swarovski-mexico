@@ -22,6 +22,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - Altera tabela de medidas **AEV-175**
 
+## [1.21.1] - 2023-11-09
+
+### Fixed
+
+- Altera cor do botão ao aceitar termos checkout **AEV-99**
+
 ## [1.21.0] - 2023-11-27
 
 - Altera texto wishlist **AEV-154**
