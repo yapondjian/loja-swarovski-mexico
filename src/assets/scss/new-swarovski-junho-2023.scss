@@ -11545,5 +11545,59 @@ section.home-headline-secound a {
     }
 
 
-
+    .productEp .home-banner--principal {
+        display: block;
+        .slick-arrow {
+          position: absolute;
+          top: 55%;
+          display: flex !important;
+          z-index: 2;
+          font-size: 0;
+          background: transparent;
+          outline: none;
+          border: none;
+          width: 30px;
+          height: 55px;
+          filter: invert(75%);
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: 200%;
+        }
+        .slick-prev {
+          left: 15px;
+          transform: rotate(180deg);
+          background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz48c3ZnIHZlcnNpb249JzEuMScgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTI5IDEyOScgeG1sbnM6eGxpbms9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsnIGVuYWJsZS1iYWNrZ3JvdW5kPSduZXcgMCAwIDEyOSAxMjknPjxnPjxwYXRoIGQ9J200MC40LDEyMS4zYy0wLjgsMC44LTEuOCwxLjItMi45LDEuMnMtMi4xLTAuNC0yLjktMS4yYy0xLjYtMS42LTEuNi00LjIgMC01LjhsNTEtNTEtNTEtNTFjLTEuNi0xLjYtMS42LTQuMiAwLTUuOCAxLjYtMS42IDQuMi0xLjYgNS44LDBsNTMuOSw1My45YzEuNiwxLjYgMS42LDQuMiAwLDUuOGwtNTMuOSw1My45eicvPjwvZz48L3N2Zz4=);
+        }
+        .slick-next {
+          right: 15px;
+          background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz48c3ZnIHZlcnNpb249JzEuMScgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTI5IDEyOScgeG1sbnM6eGxpbms9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsnIGVuYWJsZS1iYWNrZ3JvdW5kPSduZXcgMCAwIDEyOSAxMjknPjxnPjxwYXRoIGQ9J200MC40LDEyMS4zYy0wLjgsMC44LTEuOCwxLjItMi45LDEuMnMtMi4xLTAuNC0yLjktMS4yYy0xLjYtMS42LTEuNi00LjIgMC01LjhsNTEtNTEtNTEtNTFjLTEuNi0xLjYtMS42LTQuMiAwLTUuOCAxLjYtMS42IDQuMi0xLjYgNS44LDBsNTMuOSw1My45YzEuNiwxLjYgMS42LDQuMiAwLDUuOGwtNTMuOSw1My45eicvPjwvZz48L3N2Zz4=);
+        }
+        .slick-dots {
+          li {
+            list-style: none;
+      
+            button {
+              background: transparent;
+              border-radius: 99px;
+              border: 1px solid white;
+              font-size: 0;
+              line-height: 0;
+              width: 15px;
+              height: 15px;
+            }
+          }
+          .slick-active {
+            button {
+              background: #fff;
+            }
+          }
+          position: absolute;
+          bottom: 15px;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+        }
+      }
 

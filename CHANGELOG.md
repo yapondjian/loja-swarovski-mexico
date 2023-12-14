@@ -7,18 +7,22 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
-## [1.21.0] - 2023-11-27
+## [1.21.1] - 2023-12-06
 
-### Fixed
+### Added
 
-- Nova flag Black Friday **VTEX-4007**
+- Adiciona mais buscados a busca vazia **AEV-36**
+- Altera tabela de medidas **AEV-175**
+- Altera cor do botão ao aceitar termos checkout **AEV-99**
+- Altera texto wishlist **AEV-154**
+- Altera texto cartão de crédito checkout **AEV-185**
+- Adiciona arrows e dots banner home **AEV-210**
 
 ## [1.20.2] - 2023-11-06
 
 ### Fixed
 
 - Ajuste login na home que estava em load eterno **VTEX-3690**
-
 
 ## [1.20.1] - 2023-09-28
 

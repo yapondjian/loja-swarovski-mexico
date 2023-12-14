@@ -1,7 +1,7 @@
 $(document).ready(function () {
   PAGEWISHLIST.init();
 });
-
+const maxWhishItems = 48;
 var PAGEWISHLIST = {
   init: function () {
     $(document).on('wishlistPopulated', function (e) {
@@ -27,7 +27,12 @@ var PAGEWISHLIST = {
     
     // console.log("🚀 ~ file: new-swarovski-wishlist-page.js ~ line 29 ~ WISHLIST.listItems", WISHLIST.listItems)
     let emptyWishlist = document.querySelector('.wishlist__empty');
-    let skuIds = JSON.parse(WISHLIST.listItems) || [];
+    let skuIds;
+      if (JSON.parse(WISHLIST.listItems).length > maxWhishItems) {
+        skuIds = JSON.parse(WISHLIST.listItems).slice(0, maxWhishItems) || [];
+      } else {
+        skuIds = JSON.parse(WISHLIST.listItems) || [];
+      }
     // console.log("🚀 ~ file: new-swarovski-wishlist-page.js:30 ~ skuIds", skuIds)
 
     if (JSON.parse(WISHLIST.listItems).length == 0) {
@@ -73,7 +78,12 @@ var PAGEWISHLIST = {
 
   filterProductsSoldOut: () => {
     let dataSkuIdView = [];
-    let skuIds = JSON.parse(WISHLIST.listItems) || [];
+    let skuIds;
+    if (JSON.parse(WISHLIST.listItems).length > maxWhishItems) {
+      skuIds = JSON.parse(WISHLIST.listItems).slice(0, maxWhishItems) || [];
+    } else {
+      skuIds = JSON.parse(WISHLIST.listItems) || [];
+    }
     
     $(".wishlist-button").each(function() {
       var dataSkuId = $(this).data("skuid")
