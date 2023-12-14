@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - Adiciona mais buscados a busca vazia **AEV-36**
 
+## [1.21.2] - 2023-12-06
+
+### Added
+
+- Altera tabela de medidas **AEV-175**
+
 ## [1.21.0] - 2023-11-27
 
 - Altera texto wishlist **AEV-154**
