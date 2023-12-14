@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 ## [1.21.5] - 2023-12-06
+## [1.21.4] - 2023-12-06
+
+### Added
+
+- Altera texto wishlist **AEV-154**
 
 ### Added
 
