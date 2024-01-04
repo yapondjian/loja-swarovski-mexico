@@ -354,7 +354,7 @@ let newSwarovskiHeader = {
 
   },
   searchEvents: function () {
-    $('.sy-header__nav--search, .sy-header__mobile--search').on('click', function () {
+    $('.sy-header__nav--search, .sy-header__mobile--search, .search-2-input-container').on('click', function () {
       $(window).scrollTop(0);
 
       var _this = $(this);
