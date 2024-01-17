@@ -1422,7 +1422,7 @@ span.accordion-toggle.accordion-toggle-active i {
 
 span.help.error {
   color: #a30000 !important;
-  position: absolute;
+  position: initial;
 }
 @media (max-width: 500px) {
   span.help.error {
@@ -3347,7 +3347,7 @@ p.client-birth {
     width: 100%;
     left: 0;
     top: 12px;
-    padding-left: 7px;
+    /* padding-left: 7px; */
     height: 45px;
   }
 
@@ -3393,9 +3393,9 @@ p.client-birth {
 }
 
 @media only screen and (max-width: 810px) {
-  p.input.ship-complement.text {
-    margin-top: 0;
-  }
+  /* p.input.ship-complement.text {
+    margin-top: 20px;
+  } */
 
   .body-order-form .price-fixed {
     display: none;
@@ -3717,7 +3717,7 @@ p.client-birth {
 
   a#show-gift-card-group {
     color: #353535;
-    background: url(https://levlist.myvtex.com/arquivos/chek-vale.png);
+    /* background: url(https://levlist.myvtex.com/arquivos/chek-vale.png); */
     background-repeat: no-repeat;
     background-size: 25px;
     background-position: 94% 31%;
@@ -3742,9 +3742,9 @@ p.client-birth {
 }
 
 @media only screen and (max-width: 490px) {
-  [for="ship-complement"] {
+  /* [for="ship-complement"] {
     margin-top: -15px !important;
-  }
+  } */
 
   .stepemail
     .container.container-main.container-order-form
@@ -4207,9 +4207,9 @@ p.client-birth {
   }
 
   span.help.error {
-    position: absolute;
-    bottom: -12px;
-    right: 0;
+    position: initial;
+    /* bottom: -12px; */
+    /* right: 0; */
   }
 }
 
