@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.2] - 2024-01-17
+
+### Fixed
+
+- Ajuste campo de entrega "Numero Interior" e botão "Utilizar un cupón de regalo" do checkout  **VTEX-4488**
+- Ajuste tamanho área autenticação Minha Conta mobile **VTEX-4490** 
+
 ## [1.21.1] - 2023-12-06
 
 ### Added
