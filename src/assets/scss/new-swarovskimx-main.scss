@@ -1587,3 +1587,14 @@ section.home-collection-season.prateleira-one {
         }
     }
 }
+
+@media(max-width: 720px) {
+    .vtex-account {
+        height: 100%;
+        min-height: 520px
+    }
+}
+
+div#vtexIdContainer {
+    z-index: 9999999 !important;
+}
