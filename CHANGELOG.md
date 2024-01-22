@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.3] - 2024-01-22
+
+### Fixed
+
+- Corrige quebra menu mobile **VTEX-4487**
+- Ajusta quebra myaccount
+
+
 ## [1.21.2] - 2024-01-17
 
 ### Fixed

@@ -1,8 +1,8 @@
 .sy-header {
     background: $swan_white;
-    // z-index: 11;
     position: relative;
     transition: all .45s ease-in-out;
+    z-index: 9999999 !important;
 
     .brand-campaign & {
         z-index: 1001;
@@ -187,5 +187,24 @@
     .opacity0 {
         opacity: 0;
         pointer-events: none;
+    }
+}
+
+@media(max-width: 1080px) {
+
+    .sy-header.opacity0,
+    .sy-header .opacity0 {
+        opacity: 1;
+        pointer-events: all;
+        background: rgb(255, 255, 255) !important
+    }
+
+    .sy-header.opacity0 .sy-header__top-bar,
+    .sy-header.opacity0 .sy-header__mobile,
+    .sy-header.opacity0 .sy-header__logo,
+    .sy-header .opacity0 .sy-header__top-bar,
+    .sy-header .opacity0 .sy-header__mobile,
+    .sy-header .opacity0 .sy-header__logo {
+        display: none !important
     }
 }
