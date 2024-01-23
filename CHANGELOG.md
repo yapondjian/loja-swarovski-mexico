@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.4] - 2024-01-22
+
+### Added
+
+- Adiciona nova home VD Homepage **AEV-258**
+- Adiciona nova LP VD gift guide **AEV-261**
+- Adiciona nova LP gift guide **AEV-266**
+
 ## [1.21.3] - 2024-01-22
 
 ### Fixed
