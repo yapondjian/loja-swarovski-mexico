@@ -1,0 +1,55 @@
+<dialog id="home-modal-container">
+  <div class="modal-content">
+    <div class="home-modal-banner-container">
+      <img src="/arquivos/home-modal-banner.png" alt="banner modal" />
+      <button id="home-modal-closeButton">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M23.9998 0.959276L23.0405 0L11.9999 11.0407L0.959268 0L0 0.959276L11.0406 12L0 23.0407L0.959268 24L11.9999 12.9593L23.0405 24L23.9998 23.0407L12.9592 12L23.9998 0.959276Z"
+            fill="black"
+          />
+        </svg>
+      </button>
+    </div>
+    <div class="home-modal-content">
+      <div class="home-modal-text-container">
+        <h2 class="home-modal-title">Bienvenido al mundo Swarovski!</h2>
+        <p class="home-modal-subtitle">
+          Regístrate y obtén* un 10% de descuento en tu primera compra al
+          ingresar el cupón PRIMEIRACOMPRA al finalizar tu pedido.
+        </p>
+      </div>
+      <form class="home-modal-form">
+        <label for="home-modal-email" class="home-modal-email-label"></label>
+        <input
+          type="email"
+          id="home-modal-email"
+          name="home-modal-email"
+          required
+          placeholder="E-mail*"
+        />
+        <button type="submit" class="home-modal-submit-button">
+          Únete al club
+        </button>
+        <div class="home-modal-terms-container">
+          <input
+            type="checkbox"
+            name="home-modal-checkbox"
+            id="home-modal-checkbox"
+            required
+          />
+          <label for="home-modal-checkbox"
+            >Acepto recibir comunicaciones.</label
+          >
+        </div>
+      </form>
+      <p id="home-modal-msg"></p>
+    </div>
+  </div>
+</dialog>
