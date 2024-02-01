@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce"
+>
+  <head>
+    <vtex:contentPlaceHolder id="title" />
+    <vtex:contentPlaceHolder id="hrefLang" />
+    <vtex:metaTags />
+    <vtex:template id="SY-newSwarovskiMX-styles" />
+    <link
+      href="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovski-junho-2023.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <!--<link href="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovskimx-hp-January.css?v=140823" rel="stylesheet" type="text/css" />-->
+    <!--<link href="https://swarovski.vteximg.com.br/arquivos/new-swarovski-junho-2023.css?v=8457897976" rel="stylesheet" type="text/css" />-->
+    <meta
+      name="google-site-verification"
+      content="LEdktsqS1VQWpg0aLnl-29KWMT81czEHyr_lwyzLSFg"
+    />
+    <meta
+      name="google-site-verification"
+      content="hv2CSPsICkbDVqFo6-7QUqHJ8cy9kBq8Bk6zkrp1WVo"
+    />
+    <!--atualizado em 16/05/2022-->
+
+    <link
+      rel="alternate"
+      href="https://www.swarovski.com.ar"
+      hreflang="es-AR"
+    />
+    <link rel="alternate" href="https://www.swarovski.cl" hreflang="es-CL" />
+    <link
+      rel="alternate"
+      href="https://www.swarovski.com.mx"
+      hreflang="es-MX"
+    />
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://newswarovskimexico.vteximg.com.br/arquivos/lightbox.css"
+    />
+    <!--<link href="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovski-main.css" rel="stylesheet" type="text/css" />-->
+    <style>
+      .banner-principal,
+      .home-banner--principal {
+        width: 100%;
+        height: 100vh;
+      }
+
+      .home-banner--principal .slick-list {
+        width: 100%;
+        height: 100%;
+      }
+
+      .home-banner--principal .slick-track {
+        height: 100%;
+      }
+
+      .banner-principal__image {
+        position: absolute;
+        height: 100vh;
+        width: 100%;
+      }
+
+      .banner-principal__image img {
+        height: 100%;
+        width: 100%;
+      }
+
+      .banner-principal__content {
+        position: absolute;
+        display: flex;
+        height: 100%;
+        z-index: 1;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .banner-principal__title {
+        margin-left: 120px;
+        margin-top: 100px;
+      }
+
+      .banner-principal--dark h2,
+      .banner-principal--dark h3 {
+        color: #000;
+      }
+
+      .banner-principal__actions .btn--primary {
+        display: inline-block;
+        color: #fff;
+        font-family: "Noto Sans";
+        background: #000;
+        padding: 15px 30px;
+        text-decoration: none;
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .banner-principal__actions {
+        margin-left: 100px;
+      }
+
+      .banner-principal__actions .btn + .btn {
+        margin-left: 15px;
+      }
+
+      .home-collection-season prateleira-one > div {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .banner-principal p {
+        position: absolute;
+        padding-bottom: 56.25%;
+        padding-top: 25px;
+        width: 100%;
+        max-height: 100vh;
+        overflow: hidden;
+      }
+
+      .banner-principal iframe {
+        position: absolute;
+        width: 100vw;
+        height: calc(100vw / 1.77);
+        top: 0;
+        left: 0;
+      }
+
+      @media screen and (min-width: 100px) and (max-width: 1080px) {
+        .banner-principal iframe {
+          height: calc(100vh * 1.777);
+          width: calc(100vw * 5);
+          top: -60vh;
+          left: calc(-100vw * 2);
+        }
+
+        .banner-principal p,
+        .home-banner--principal {
+          height: 700px;
+        }
+      }
+
+      section.home-banner-middle img {
+        width: 100%;
+        height: auto;
+      }
+
+      section.home-banner-middle article p,
+      section.home-banner-middle article h4 {
+        text-align: left !important;
+      }
+
+      @media (max-width: 1024px) {
+        section.home-banner-middle article {
+          top: unset !important;
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .brand-stories--content--txt {
+          order: 1;
+        }
+      }
+
+      @media (min-width: 1081px) {
+        section.home-banner-middle article {
+          text-align: left !important;
+          left: 5% !important;
+          width: auto !important;
+          transform: translate(0, -50%) !important;
+        }
+
+        section.home-banner-middle article h4 {
+          text-align: left !important;
+        }
+
+        section.home-banner-middle article a {
+          margin: 30px 0 !important;
+        }
+
+        section.home-banner-middle article p {
+          text-align: justify;
+        }
+      }
+
+      @media only screen and (max-width: 600px) {
+        section.home-banner-middle article {
+          width: 80% !important;
+          left: 10%;
+        }
+
+        section.home-banner-middle article p,
+        section.home-banner-middle article h4 {
+          text-align: center !important;
+        }
+      }
+
+      @media (min-width: 1300px) {
+        #info {
+          margin-top: -69px;
+        }
+      }
+
+      .swa-product-shelf .slick-initialized {
+        display: flex;
+        align-items: center;
+      }
+
+      .slick-slide {
+        margin: 0 5px;
+      }
+
+      .slick-initialized .slick-prev {
+        /*display: none !important*/
+      }
+
+      .swa-product-shelf .slick-initialized .slick-next {
+        height: 40px;
+        background-color: black;
+        color: #fff;
+        border: 0;
+        font-size: 0px;
+        position: relative;
+        left: -15px;
+      }
+
+      .swa-product-shelf .slick-initialized .slick-prev {
+        height: 40px;
+        background-color: black;
+        color: #fff;
+        border: 0;
+        font-size: 0px;
+        position: relative;
+        left: 15px;
+        z-index: 999;
+        transform: rotate(180deg);
+        display: block !important;
+      }
+
+      .swa-product-shelf .slick-initialized .slick-prev:after {
+        content: "";
+        background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+        width: 20px;
+        height: 20px;
+        display: block;
+        filter: invert(75%);
+      }
+
+      .swa-product-shelf .slick-initialized .slick-next:after {
+        content: "";
+        background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+        width: 20px;
+        height: 20px;
+        display: block;
+        filter: invert(75%);
+      }
+
+      .slick-slide
+        .swa-product-tile-wrapper
+        .swa-product-tile
+        .prateleira-categoria--foto
+        img {
+        margin: 0 auto;
+      }
+
+      /*.slick-slide .swa-product-tile-wrapper .swa-product-tile a:last-child {
+            display: none !important
+        }*/
+
+      @media only screen and (max-width: 600px) {
+        .swa-product-shelf .slick-initialized .slick-prev {
+          height: 40px;
+          background-color: black;
+          color: #fff;
+          border: 0;
+          font-size: 0px;
+          position: relative;
+          left: 15px;
+          z-index: 999;
+          transform: rotate(180deg);
+          display: block !important;
+        }
+
+        .swa-product-shelf .slick-initialized .slick-prev:after {
+          content: "";
+          background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+          width: 20px;
+          height: 20px;
+          display: block;
+          filter: invert(75%);
+        }
+      }
+
+      .fundo-branco {
+        display: block !important;
+      }
+
+      span.swa-product-price--oldPrice.modified span {
+        display: inline-flex !important;
+        text-decoration: line-through;
+      }
+
+      span.swa-product-price--bestPrice.modified span {
+        display: inline-flex !important;
+      }
+
+      .swa-flags__labeled {
+        min-height: 28px !important;
+      }
+
+      .productEp .home-prateleira p {
+        min-height: 32px;
+      }
+
+      @media (max-width: 1024px) {
+        .banner-e-texto-com-cta div.text {
+          order: 1;
+        }
+      }
+
+      .banner-e-texto-com-cta div.box-banner img,
+      .banner-e-texto-com-cta .box-banner a {
+        width: 100% !important;
+        display: flex;
+      }
+
+      .productEp .home-prateleira .slick-dots {
+        display: none !important;
+      }
+
+      @media (min-width: 1081px) {
+        .home .sy-header {
+          top: 55px !important;
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .home .sy-header {
+          top: 47px !important;
+        }
+      }
+
+      @media (max-width: 494px) {
+        .home .sy-header {
+          top: 63px !important;
+        }
+      }
+
+      main.wrap:has(.ifc-topbar.--hidden) .sy-header {
+        top: 0 !important;
+      }
+
+      .banner-principal__content {
+        padding-top: 20vh;
+      }
+
+      .banner-principal h3 a,
+      .banner-principal h2 font {
+        color: #000 !important;
+      }
+
+      .home-top-teaser.home-top-half-teaser {
+        height: 400px;
+      }
+
+      .home-top-teaser .banner-text > div a:last-child {
+        background-color: #000 !important;
+        color: #fff !important;
+      }
+
+      .home-collection-season {
+        margin: 32px 0;
+      }
+
+      .body-jewelry-container {
+        background-color: #fff;
+      }
+
+      .body-jewelry-content {
+        display: flex;
+        align-items: center;
+      }
+
+      .body-jewelry-text {
+        padding: 100px;
+      }
+
+      .body-jewelry-text h2 {
+        color: #000;
+        font-size: 36px;
+        margin-bottom: 21px;
+      }
+
+      .body-jewelry-text p {
+        color: #000;
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 34px;
+      }
+
+      .body-jewelry-text a {
+        color: #000;
+        display: block;
+        font-size: 16px;
+        margin-bottom: 13px;
+        line-height: 1.4;
+      }
+
+      .home-prateleira h2 {
+        font-size: 27px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .home-wonders {
+        background: #fff;
+        padding: 55px 0;
+        margin-bottom: 0 !important;
+      }
+
+      .home-wonders h2 {
+        font-size: 27px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .home-headline-secound-vd-2004 {
+        background: #fff;
+      }
+
+      .home-headline-secound-vd-2004 h2 {
+        font-size: 47px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        margin-bottom: 34px;
+      }
+
+      .home-headline-secound-vd-2004 p {
+        margin-bottom: 34px;
+      }
+
+      @media (max-width: 768px) {
+        .body-jewelry-text {
+          padding: 20px;
+        }
+
+        .body-jewelry-content {
+          flex-direction: column;
+        }
+
+        .body-jewelry-content img {
+          width: 100%;
+          height: auto;
+        }
+
+        .home-top-teaser-left {
+          background-color: #fff;
+        }
+
+        .home-top-teaser-left .banner-text {
+          position: static !important;
+        }
+
+        .home-top-teaser.home-top-half-teaser {
+          height: auto;
+          flex-direction: column;
+        }
+
+        .banner-image-mobile {
+          max-height: 459px;
+        }
+
+        .banner-image-mobile img {
+          height: fit-content;
+        }
+
+        .home-top-teaser-left {
+          flex-direction: column;
+        }
+      }
+
+      section.home-collection-season.prateleira-one {
+        div {
+          p {
+            a {
+              font-size: 16px !important;
+              font-family: "Euclid Ignited" !important;
+              border: none !important;
+              text-align: start !important;
+              text-decoration: underline !important;
+              padding: 0 !important;
+              letter-spacing: 0.4px !important;
+            }
+          }
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="wrap" id="component-app">
+      <vtex.cmc:topbarNewSwarosvki />
+      <vtex:template id="SY-newSwarovskiMX-header" />
+
+      <section class="home-banner--principal">
+        <vtex:contentPlaceHolder id="banner-sale" />
+        <div class="banner-principal">
+          <vtex:contentPlaceHolder id="banner-slide" />
+        </div>
+      </section>
+      <!-- <secition class="banner-e-texto-com-cta-sale">
+            <vtex:contentPlaceHolder id="banner-e-texto-com-cta-sale" />
+        </secition> -->
+
+      <section class="banner-e-texto-com-cta --banner-d-left">
+        <vtex:contentPlaceHolder id="banner-e-texto-com-cta first" />
+      </section>
+
+      <section class="brand-headline animate fadeIn">
+        <vtex:contentPlaceHolder id="headline" />
+      </section>
+
+      <section
+        class="home-top-teaser home-top-half-teaser home-top-teaser-left animate fadeIn"
+      >
+        <div class="banner-image-desk">
+          <vtex:contentPlaceHolder id="top-teaser-2 banner-desk" />
+        </div>
+        <div class="banner-image-mobile">
+          <vtex:contentPlaceHolder id="top-teaser-2 banner-mobile" />
+        </div>
+        <div class="banner-text">
+          <vtex:contentPlaceHolder id="top-teaser-2 text" />
+        </div>
+      </section>
+
+      <section class="home-top-teaser home-top-teaser-left animate fadeIn">
+        <div class="banner-image-desk">
+          <vtex:contentPlaceHolder id="top-teaser-3 banner-desk" />
+        </div>
+        <div class="banner-image-mobile">
+          <vtex:contentPlaceHolder id="top-teaser-3 banner-mobile" />
+        </div>
+        <div class="banner-text">
+          <vtex:contentPlaceHolder id="top-teaser-3 text" />
+        </div>
+      </section>
+
+      <section
+        class="home-collection-season prateleira-one animate fadeIn"
+        style="background: #ffffff"
+      >
+        <h2 class="home-collection-titulo">
+          <vtex:contentPlaceHolder id="Titulo colecao 3-prateleira-one" />
+        </h2>
+        <div>
+          <div>
+            <vtex:contentPlaceHolder id="Season Collection 1-prateleira-one" />
+          </div>
+          <div>
+            <vtex:contentPlaceHolder id="Season Collection 2-prateleira-one" />
+          </div>
+          <div>
+            <vtex:contentPlaceHolder id="Season Collection 3-prateleira-one" />
+          </div>
+        </div>
+      </section>
+
+      <section class="home-collection-vertical">
+        <div>
+          <div>
+            <vtex:contentPlaceHolder id="Collection card 1" />
+          </div>
+          <div>
+            <vtex:contentPlaceHolder id="card 1" />
+          </div>
+        </div>
+      </section>
+
+      <section class="body-jewelry-container body-jewelry-second-container">
+        <div class="section-background">
+          <vtex:contentPlaceHolder id="body-jewelry-background-2" />
+        </div>
+        <div class="body-jewelry-content body-jewelry-second">
+          <vtex:contentPlaceHolder id="second-body-jewelry-banner" />
+          <div class="body-jewelry-text">
+            <vtex:contentPlaceHolder id="second-body-jewelry-text" />
+          </div>
+        </div>
+      </section>
+
+      <section class="home-prateleira animate fadeIn">
+        <vtex:contentPlaceHolder id="colecao-prateleira-titulo-0" />
+
+        <div>
+          <vtex:contentPlaceHolder id="colecao-prateleira-0" />
+        </div>
+      </section>
+
+      <section class="home-wonders">
+        <h2>
+          <vtex:contentPlaceHolder id="Titulo cards categoria" />
+        </h2>
+        <div>
+          <div>
+            <vtex:contentPlaceHolder id="categoria 01" />
+          </div>
+          <div>
+            <vtex:contentPlaceHolder id="categoria 02" />
+          </div>
+          <div>
+            <vtex:contentPlaceHolder id="categoria 03" />
+          </div>
+          <div>
+            <vtex:contentPlaceHolder id="categoria 04" />
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="home-headline-secound home-headline-secound-vd-2004 animate fadeIn"
+      >
+        <vtex:contentPlaceHolder id="headline-2" />
+      </section>
+
+      <!--section class="home-headline-secound animate fadeIn">
+            <vtex:contentPlaceHolder id="headline-3" />
+        </section-->
+
+      <section class="home-collection-season prateleira-one animate fadeIn">
+        <h2 class="home-collection-titulo">
+          <vtex:contentPlaceHolder id="Titulo colecao 3-prateleira-one-2" />
+        </h2>
+        <div>
+          <div>
+            <vtex:contentPlaceHolder
+              id="Season Collection 1-prateleira-one-2"
+            />
+          </div>
+          <div>
+            <vtex:contentPlaceHolder
+              id="Season Collection 2-prateleira-one-2"
+            />
+          </div>
+          <div>
+            <vtex:contentPlaceHolder
+              id="Season Collection 3-prateleira-one-2"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="adidas-club-receive">
+        <vtex:contentPlaceHolder id="text-image-club-receive" />
+      </section>
+
+      <vtex:template id="SY-newSwarovskiMX-footer" />
+    </main>
+    <!--remoção de popup para relayout-->
+    <!--<vtex:template id="sy-newsletter-popup" />-->
+  </body>
+  <vtex:template id="SY-newSwarovskiMX-scripts" />
+
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovski-popup-newsletter.js?v=3589876"
+    type="text/javascript"
+  ></script>
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/iframe_api.js"
+    type="text/javascript"
+  ></script>
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovski-may-2022.js"
+    type="text/javascript"
+  ></script>
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovskimx-home.js?v=1.14.1_29-06-2023--v2"
+    type="text/javascript"
+  ></script>
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/new-swaroviski-inserNameBox.js?v=1"
+    type="text/javascript"
+  ></script>
+  <script>
+    $(window).on("load", function () {
+      $(".swa-product-shelf ul").slick({
+        infinite: true,
+        slidesToShow: 4,
+        slidesToScroll: 4,
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 4,
+              slidesToScroll: 4,
+              infinite: true,
+              dots: true,
+            },
+          },
+          {
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2,
+            },
+          },
+          {
+            breakpoint: 480,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2,
+            },
+          },
+        ],
+      });
+      var video = document.querySelector(".videoBanner");
+      video.play();
+    });
+  </script>
+</html>
