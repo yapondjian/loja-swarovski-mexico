@@ -2,7 +2,6 @@
     background: $swan_white;
     position: relative;
     transition: all .45s ease-in-out;
-    z-index: 9999999 !important;
 
     .brand-campaign & {
         z-index: 1001;
