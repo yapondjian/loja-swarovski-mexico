@@ -7,11 +7,19 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
-## [1.21.5] - 2024-01-31
+
+## [1.21.6] - 2024-01-31
 
 ### Added
 
 - Adiciona novo modal home **AEV-157**
+
+## [1.21.5] - 2024-02-02
+
+### Fixed
+
+- Corrige imagens não carregando no carrossel da pdp **VTEX-4489**
+
 
 ## [1.21.4] - 2024-01-22
 
