@@ -5,7 +5,7 @@ var lazyObj = {
     imgHeight   : '220',
     prepareTags : function(){
         jQuery('.lazyPlaceholder').not('.lazed').each(function(){
-            var lazyProdId = jQuery(this).data('lazy');
+            var lazyProdId = jQuery(this).closest('.swa-product-tile-wrapper').attr('data-product-id');
             var ajax = new XMLHttpRequest();
             ajax.open("GET", "/api/catalog_system/pub/products/search/?fq=productId:"+lazyProdId, true);
             ajax.send();
