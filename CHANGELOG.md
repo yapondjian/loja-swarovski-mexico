@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.7] - 2024-02-15
+
+### Added
+
+- Adiciona nova home savoir **AEV-294**
+- Adiciona nova lp savoir **AEV-282**
+- Adiciona nova pagina busca vazia **AEV-213**
 
 ## [1.21.6] - 2024-01-31
 
