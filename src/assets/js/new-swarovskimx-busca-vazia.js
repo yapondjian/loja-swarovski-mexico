@@ -3,43 +3,43 @@ var $win = $(window);
 const mockSearches = {
   searches: [
     {
-      term: "Blackfriday",
+      term: "aros-pequenos",
       cantidad: 5588,
     },
     {
-      term: "Angelic",
+      term: "blackfriday",
       cantidad: 3585,
     },
     {
-      term: "Anillo",
+      term: "relojes-femeninos",
       cantidad: 3506,
     },
     {
-      term: "Skims",
+      term: "correa-de-piel",
       cantidad: 2034,
     },
     {
-      term: "Holiday",
+      term: "harry-potter",
       cantidad: 1150,
     },
     {
-      term: "Angelics",
+      term: "s-mothers-day",
       cantidad: 846,
     },
     {
-      term: "Anillos",
+      term: "Teddy",
       cantidad: 593,
     },
     {
-      term: "Collar",
+      term: "aretes",
       cantidad: 512,
     },
     {
-      term: "Anillo de compromiso",
+      term: "relojes",
       cantidad: 482,
     },
     {
-      term: "Hombre",
+      term: "Minnie",
       cantidad: 444,
     },
   ],
@@ -78,6 +78,28 @@ function getTopSearchResult() {
 
 $(".sy-header__mobile--search").on("click", getTopSearchResult);
 $(".sy-header__nav--search").on("click", getTopSearchResult);
+$(".search-2-input-container").on("click", getTopSearchResult);
+
+$(document).ready(function () {
+  $(".resultado-busca .swa-product-shelf ul").slick({
+    dots: false,
+    arrows: true,
+    infinite: false,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1,
+          infinite: true,
+        },
+      },
+    ],
+  });
+  lazyObj.prepareTags();
+});
 
 $doc.ready(function () {
   newSwarovskiEmptySearch.init();
