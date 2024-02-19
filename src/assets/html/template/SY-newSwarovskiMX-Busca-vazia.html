@@ -1,45 +1,116 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
-  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce">
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce"
+>
+  <head>
+    <vtex:contentPlaceHolder id="title" />
+    <vtex:metaTags />
+    <vtex:template id="SY-newSwarovskiMX-styles" />
+    <link
+      href="/arquivos/new-swarovskimx-busca-vazia.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+  </head>
 
-<head>
-  <vtex:contentPlaceHolder id="title" />
-  <vtex:metaTags />
-  <vtex:template id="SY-newSwarovskiMX-styles" />
-  <link href="/arquivos/new-swarovskimx-busca-vazia.css" rel="stylesheet" type="text/css"></link>
-</head>
+  <body>
+    <main class="wrap" id="component-app">
+      <vtex:template id="SY-newSwarovskiMX-header" />
 
-<body>
-  <main class="wrap" id="component-app">
-    <vtex:template id="SY-newSwarovskiMX-header" />
-
-     <section>
+      <section class="empty-search-text">
         <div class="title-category">
-            <h2>0 RESULTADOS DE LA BÚSQUEDA</h2>
+          <h2>0 resultados de búsqueda</h2>
         </div>
 
-        <div class="row">
-            <article id="main-content">
-                <div class="empty-search-container">
-                    <h3>BÚSQUEDA SIN RESULTADOS</h3>
-                    <p>Lo sentimos. Su búsqueda de <span></span> no ha obtenido ningún resultado. Inténtelo de nuevo con otro término de búsqueda o navegue por nuestras categorías de productos.</p>
-                </div>
-            </article>
+        <div class="empty-search-text-content">
+          <article id="main-content">
+            <div class="empty-search-container">
+              <h3>No hay resultados</h3>
+              <p>
+                Lo sentimos, pero su búsqueda utilizó un término no válido y no
+                produjo ningún resultado.
+              </p>
+              <p>
+                Pruebe un nuevo término de búsqueda o explore nuestras
+                categorías de productos.
+              </p>
+            </div>
+          </article>
+          <ul class="empty-search-link-list">
+            <a href="/novedades"><li>Novedades</li></a>
+            <a href="/joyas"><li>Joyas</li></a>
+            <a href="/relojes"><li>Relojes</li></a>
+            <a href="/accesorios"><li>Accesorios</li></a>
+            <a href="/decoraciones"><li>Decoraciones</li></a>
+            <a href="/regalos"><li>Regalos</li></a>
+          </ul>
+          <div class="empty-search-2">
+            <form class="search-2-form">
+              <label for="search-2">
+                En su lugar, pruebe con un nuevo término de búsqueda:
+              </label>
+              <div class="search-2-input-container">
+                <input
+                  type="text"
+                  name="search-2"
+                  id="search-2"
+                  placeholder="Buscar"
+                />
+                <button class="search-2-button">
+                  <svg
+                    width="19"
+                    height="22"
+                    viewBox="0 0 19 22"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    style="cursor: pointer"
+                  >
+                    <path
+                      d="M15.5 8.97949C15.5 13.1216 12.1421 16.4795 8 16.4795C3.85786 16.4795 0.5 13.1216 0.5 8.97949C0.5 4.83736 3.85786 1.47949 8 1.47949C12.1421 1.47949 15.5 4.83736 15.5 8.97949Z"
+                      stroke="black"
+                    ></path>
+                    <path
+                      d="M7.99961 16.3796C12.0865 16.3796 15.3996 13.0665 15.3996 8.97959C15.3996 4.89268 12.0865 1.57959 7.99961 1.57959C3.9127 1.57959 0.599609 4.89268 0.599609 8.97959C0.599609 13.0665 3.9127 16.3796 7.99961 16.3796Z"
+                      stroke="black"
+                      stroke-width="1.2"
+                    ></path>
+                    <path
+                      d="M12.5898 15.5684L17.5008 20.4794"
+                      stroke="black"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+          <a href="/" class="empty-search-back-link">Página de inicio</a>
         </div>
-    </section>
+      </section>
 
-    <section class="empty-search-prateleira">
+      <section class="empty-search-prateleira">
         <vtex:contentPlaceHolder id="colecao-prateleira-titulo-0" />
-        
-        <div>
-            <vtex:contentPlaceHolder id="colecao-prateleira-0" />
+        <div class="empty-search-prateleira-container">
+          <vtex:contentPlaceHolder id="colecao-prateleira-0" />
         </div>
-    </section>
+      </section>
 
-    <vtex:template id="SY-newSwarovskiMX-footer" />
-  </main>
-</body>
-<vtex:template id="SY-newSwarovskiMX-scripts" />
-<script src="/arquivos/new-swarovskimx-busca-vazia.js" type="text/javascript"></script>
+      <section class="empty-search-prateleira">
+        <vtex:contentPlaceHolder id="colecao-prateleira-titulo-2" />
+        <div class="empty-search-prateleira-container">
+          <vtex:contentPlaceHolder id="colecao-prateleira-2" />
+        </div>
+      </section>
 
+      <vtex:template id="SY-newSwarovskiMX-footer" />
+    </main>
+  </body>
+  <vtex:template id="SY-newSwarovskiMX-scripts" />
+  <script
+    src="/arquivos/new-swarovskimx-busca-vazia.js"
+    type="text/javascript"
+  ></script>
 </html>
