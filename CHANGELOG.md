@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.9] - 2024-02-26
+
+### Fixed
+
+- Adiciona responsivo a classe .home-collection-season-video home savoir **AEV-294**
+
 ## [1.21.8] - 2024-02-19
 
 ### Fixed
