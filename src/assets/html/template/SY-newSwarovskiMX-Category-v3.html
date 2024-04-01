@@ -1,120 +1,179 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
-  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce">
-
-<head>
-    <vtex:contentPlaceHolder id="meta e title" />
-    <vtex:contentPlaceHolder id="seo" />
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce"
+>
+  <head>
+    <vtex:contentPlaceHolder id="Title Tag" />
+    <vtex:contentPlaceHolder id="Meta Description" />
+    <vtex:contentPlaceHolder id="hrefLang" />
     <vtex:metaTags />
-    <link href="/arquivos/ion.rangeSlider.css" rel="stylesheet" type="text/css" />
-    <link href="/arquivos/ion.rangeSlider.skinHTML5.css" rel="stylesheet" type="text/css" />
-    <link href="/arquivos/nouislider.css" rel="stylesheet" type="text/css" />
-    <link href="/arquivos/new-swarovski-ar-filter-price.css" rel="stylesheet" type="text/css" />
-    <vtex:template id="SY-newSwarovski-styles" />
-    <link href="/arquivos/new-swarovski-ar-category-v3.css?v=12-07-2022" rel="stylesheet" type="text/css" />
+    <vtex.cmc:canonicalPage disable="true" />
+    <link
+      href="https://newswarovskimexico.vteximg.com.br/arquivos/ion.rangeSlider.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://newswarovskimexico.vteximg.com.br/arquivos/ion.rangeSlider.skinHTML5.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://newswarovskimexico.vteximg.com.br/arquivos/nouislider.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovskimx-filter-price.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <vtex:template id="SY-newSwarovskiMX-styles" />
+    <link
+      href="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovskimx-category-v3.css?v=01-12-2023"
+      rel="stylesheet"
+      type="text/css"
+    />
     <style>
-        .texto-seo a {color:#757982;}
+      .texto-seo a {
+        color: #757982;
+      }
+      @media (max-width: 768px) {
+        body.collection.regalos-valentines-day .categoria-filtros .filter {
+          display: flex !important;
+        }
+        body.collection.custom .categoria-filtros .filter {
+          display: flex !important;
+        }
+      }
+      span.swa-product-price--oldPrice.modified span {
+        display: inline-flex !important;
+        text-decoration: line-through;
+      }
+      span.swa-product-price--bestPrice.modified span {
+        display: inline-flex !important;
+      }
     </style>
-</head>
-
-
-<body>
+  </head>
+  <body>
     <div class="overlay"></div>
     <main class="wrap" id="component-app">
-        <vtex:template id="SY-newSwarovski-header" />
-        <div id="banner-testeira">
-            <div class="categoria-filtros--breadcrumb">
-                <vtex.cmc:breadCrumb/>
-            </div>
-            <div class="wrapper">
-                <vtex:contentPlaceHolder id="bannerTesteiraTxt" />
-                <div class="imgsBg" style="display: none;">
-                    <vtex:contentPlaceHolder id="bannerTesteiraImg" />
-                    <vtex:contentPlaceHolder id="bannerTesteiraImgMob" />
-                </div>
-            </div>
+      <vtex:template id="SY-newSwarovskiMX-header" />
+      <div id="banner-testeira">
+        <div class="categoria-filtros--breadcrumb">
+          <vtex.cmc:breadCrumb />
         </div>
+        <div class="wrapper">
+          <vtex:contentPlaceHolder id="bannerTesteiraTxt" />
+          <div class="imgsBg" style="display: none">
+            <vtex:contentPlaceHolder id="bannerTesteiraImg" />
+            <vtex:contentPlaceHolder id="bannerTesteiraImgMob" />
+          </div>
+        </div>
+      </div>
 
-        <section class="categoria-resultado">
-            <div class="categoria-resultado--filtro">
-                <div class="content content--filtro">
-                    <vtex.cmc:singleDepartmentNavigator />
-                </div>
-            </div>
-        </section>
-
-        <section class="categoria-filtros">
-            <div>
-                <div class="categoria-filtros__results"></div>
-                <div class="categoria-filtros__mobile">
-                    <div class="list-orderby">
-                        <div class="select">
-                            <a class="btn-orderby click-open">
-                                <vtex.cmc:sortby />
-                                <span class="selected">
-                                    Ordenar por <span></span>
-                                </span> 
-                            </a>
-                            <div class="hide drop field-orderby">
-                                <ul class="select-orderby"></ul>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="filter">
-                        <span>
-                            <vtex.cmc:filter />
-                        </span>
-                        <span>
-                            Filtros
-                        </span>
-                    </p>
-                </div>
-            </div>
-        </section>
-        
-        <section class="categoria-resultado">
-            <div class="content">
-            
-                <div class="texto-seo">
-                    <vtex:contentPlaceHolder id="texto-seo-topo"/>
-                </div>
-            
-                <vtex.cmc:searchResult layout="815933d8-6b1a-4070-94cb-292d5c9c1ccf" itemCount="32" columnCount="4" />
-                
-                <div class="texto-seo">
-                    <vtex:contentPlaceHolder id="texto-seo"/>
-                </div>
-                
-            </div>
-        </section>
-        
-        <div class="filtro-lateral">
+      <section class="categoria-resultado">
+        <div class="categoria-resultado--filtro">
+          <div class="content content--filtro">
             <vtex.cmc:singleDepartmentNavigator />
+          </div>
         </div>
-        
-        <div style="display: none">
-		     <vtex.cmc:searchNavigator/>
-		</div>
-		
-		<section class="categoria-seo" style="display: none;">
-            <div class="wrapper">
-                <vtex:contentPlaceHolder id="seo-image" />
-                
-                <div class="block-texto">
-                    <vtex:contentPlaceHolder id="seo-txt" />
+      </section>
+
+      <section class="categoria-filtros">
+        <div>
+          <div class="categoria-filtros__results"></div>
+          <div class="categoria-filtros__mobile">
+            <div class="list-orderby">
+              <div class="select">
+                <a class="btn-orderby click-open">
+                  <vtex.cmc:sortby />
+                  <span class="selected"> Ordenar por <span></span> </span>
+                </a>
+                <div class="hide drop field-orderby">
+                  <ul class="select-orderby"></ul>
                 </div>
+              </div>
             </div>
-        </section>
-		
-        <vtex:template id="SY-newSwarovski-footer" />
+            <p class="filter">
+              <span>
+                <vtex.cmc:filter />
+              </span>
+              <span> Filtros </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="categoria-resultado">
+        <div class="content">
+          <div class="texto-seo">
+            <vtex:contentPlaceHolder id="texto-seo-topo" />
+          </div>
+
+          <vtex.cmc:searchResult
+            layout="ff841463-47df-428c-ac2d-2cc0fe25b042"
+            itemCount="32"
+            columnCount="4"
+          />
+
+          <div class="texto-seo">
+            <vtex:contentPlaceHolder id="texto-seo" />
+          </div>
+        </div>
+      </section>
+
+      <div class="filtro-lateral">
+        <vtex.cmc:singleDepartmentNavigator />
+      </div>
+
+      <div style="display: none">
+        <vtex.cmc:searchNavigator />
+      </div>
+
+      <section class="categoria-seo" style="display: none">
+        <div class="wrapper">
+          <vtex:contentPlaceHolder id="seo-image" />
+
+          <div class="block-texto">
+            <vtex:contentPlaceHolder id="seo-txt" />
+          </div>
+        </div>
+      </section>
+
+      <vtex:template id="SY-newSwarovskiMX-footer" />
     </main>
-</body>
-<vtex:template id="SY-newSwarovski-scripts" />
-
-<script src="/arquivos/wNumb.js" type="text/javascript"></script>
-<script src="/arquivos/nouislider.js" type="text/javascript"></script>
-<script src="/arquivos/ion.rangeSlider.min.js" type="text/javascript"></script>
-<script src="/arquivos/new-swarovski-ar-filter-price.js" type="text/javascript"></script>
-<script src="/arquivos/new-swarovski-ar-category-v3.js?v=25-10-2022v2" type="text/javascript"></script>>
-
+  </body>
+  <vtex:template id="SY-newSwarovskiMX-scripts" />
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/wNumb.min.js"
+    type="text/javascript"
+  ></script>
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/nouislider.js"
+    type="text/javascript"
+  ></script>
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/ion.rangeSlider.min.js"
+    type="text/javascript"
+  ></script>
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovskimx-filter-price.js"
+    type="text/javascript"
+  ></script>
+  <script
+    src="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovskimx-category-v3.js?v=14112022"
+    type="text/javascript"
+  ></script>
+  <script>
+    $(document).ready(function () {
+      var canonicalLink = $("<link/>", {
+        rel: "canonical",
+        href: window.location.href,
+      });
+      $("head").append(canonicalLink);
+    });
+  </script>
 </html>
