@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.11] - 2024-03-01
+
+### Added
+
+- Adiciona nova home summer 2024 **AEV-366**
+- Adiciona tag canonical ao template de categoria **AEV-236**
+
 ## [1.21.10] - 2024-03-04
 
 ### Added
