@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.12] - 2024-04-22
+
+### Added
+
+- Adiciona nova home summer campain **AEV-366**
+- Adiciona nova LP collections **AEV-424**
+- Adiciona nova LP decorations **AEV-434**
+- Adiciona nova LP gift guide **AEV-428**
+- Adiciona nova LP gift guide md **AEV-442**
+- Adiciona nova home md 2024 **AEV-417**
+- Adiciona nova LP md 2024 **AEV-441**
+
 ## [1.21.11] - 2024-03-01
 
 ### Added

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce"
+>
+  <head>
+    <vtex:contentPlaceHolder id="title" />
+    <vtex:metaTags />
+    <vtex:template id="SY-newSwarovskiMX-styles" />
+    <link
+      rel="stylesheet"
+      href="/arquivos/lp-summer-decorations-2024.css"
+      type="text/css"
+    />
+    <style>
+      .banner-principal,
+      .home-banner--principal {
+        width: 100%;
+        height: 100vh;
+      }
+
+      .home-banner--principal .slick-list {
+        width: 100%;
+        height: 100%;
+      }
+
+      .home-banner--principal .slick-track {
+        height: 100%;
+      }
+
+      .banner-principal__image {
+        position: absolute;
+        height: 100vh;
+        width: 100%;
+      }
+
+      .banner-principal__image img {
+        height: 100%;
+        width: 100%;
+      }
+
+      .banner-principal__content {
+        position: absolute;
+        display: flex;
+        height: 100%;
+        z-index: 1;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .banner-principal--dark h2,
+      .banner-principal--dark h3 {
+        color: #000;
+      }
+
+      .banner-principal__actions .btn--primary {
+        display: inline-block;
+        color: #fff;
+        font-family: "Noto Sans";
+        background: #000;
+        padding: 15px 30px;
+        text-decoration: none;
+        margin: 0;
+        font-size: 16px;
+        height: fit-content !important;
+      }
+
+      .banner-principal__actions .btn + .btn {
+        margin-left: 15px;
+      }
+
+      .home-collection-season prateleira-one > div {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .banner-principal p {
+        position: absolute;
+        padding-bottom: 56.25%;
+        padding-top: 25px;
+        width: 100%;
+        max-height: 100vh;
+        overflow: hidden;
+      }
+
+      .banner-principal iframe {
+        position: absolute;
+        width: 100vw;
+        height: calc(100vw / 1.77);
+        top: 0;
+        left: 0;
+      }
+
+      @media screen and (min-width: 100px) and (max-width: 1080px) {
+        .banner-principal iframe {
+          height: calc(100vh * 1.777);
+          width: calc(100vw * 5);
+          top: -60vh;
+          left: calc(-100vw * 2);
+        }
+
+        .banner-principal p,
+        .home-banner--principal {
+          height: 700px;
+        }
+      }
+
+      section.home-banner-middle img {
+        width: 100%;
+        height: auto;
+      }
+
+      section.home-banner-middle article p,
+      section.home-banner-middle article h4 {
+        text-align: left !important;
+      }
+
+      @media (max-width: 1024px) {
+        section.home-banner-middle article {
+          top: unset !important;
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .brand-stories--content--txt {
+          order: 1;
+        }
+      }
+
+      @media (min-width: 1081px) {
+        section.home-banner-middle article {
+          text-align: left !important;
+          left: 5% !important;
+          width: auto !important;
+          transform: translate(0, -50%) !important;
+        }
+
+        section.home-banner-middle article h4 {
+          text-align: left !important;
+        }
+
+        section.home-banner-middle article a {
+          margin: 30px 0 !important;
+        }
+
+        section.home-banner-middle article p {
+          text-align: justify;
+        }
+      }
+
+      @media only screen and (max-width: 600px) {
+        section.home-banner-middle article {
+          width: 80% !important;
+          left: 10%;
+        }
+
+        section.home-banner-middle article p,
+        section.home-banner-middle article h4 {
+          text-align: center !important;
+        }
+      }
+
+      @media (min-width: 1300px) {
+        #info {
+          margin-top: -69px;
+        }
+      }
+
+      .swa-product-shelf .slick-initialized {
+        display: flex;
+        align-items: center;
+      }
+
+      .slick-slide {
+        margin: 0 5px;
+      }
+
+      .slick-initialized .slick-prev {
+        /*display: none !important*/
+      }
+
+      .swa-product-shelf .slick-initialized .slick-next {
+        height: 40px;
+        background-color: black;
+        color: #fff;
+        border: 0;
+        font-size: 0px;
+        position: relative;
+        left: -15px;
+      }
+      .swa-product-shelf .slick-initialized .slick-prev {
+        height: 40px;
+        background-color: black;
+        color: #fff;
+        border: 0;
+        font-size: 0px;
+        position: relative;
+        left: 15px;
+        z-index: 999;
+        transform: rotate(180deg);
+        display: block !important;
+      }
+      .swa-product-shelf .slick-initialized .slick-prev:after {
+        content: "";
+        background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+        width: 20px;
+        height: 20px;
+        display: block;
+        filter: invert(75%);
+      }
+
+      .swa-product-shelf .slick-initialized .slick-next:after {
+        content: "";
+        background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+        width: 20px;
+        height: 20px;
+        display: block;
+        filter: invert(75%);
+      }
+
+      .slick-slide
+        .swa-product-tile-wrapper
+        .swa-product-tile
+        .prateleira-categoria--foto
+        img {
+        margin: 0 auto;
+      }
+
+      /*.slick-slide .swa-product-tile-wrapper .swa-product-tile a:last-child {
+            display: none !important
+        }*/
+
+      @media only screen and (max-width: 600px) {
+        .swa-product-shelf .slick-initialized .slick-prev {
+          height: 40px;
+          background-color: black;
+          color: #fff;
+          border: 0;
+          font-size: 0px;
+          position: relative;
+          left: 15px;
+          z-index: 999;
+          transform: rotate(180deg);
+          display: block !important;
+        }
+
+        .swa-product-shelf .slick-initialized .slick-prev:after {
+          content: "";
+          background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 129 129' xmlns:xlink='http://www.w3.org/1999/xlink' enable-background='new 0 0 129 129'%3E%3Cg%3E%3Cpath d='m40.4,121.3c-0.8,0.8-1.8,1.2-2.9,1.2s-2.1-0.4-2.9-1.2c-1.6-1.6-1.6-4.2 0-5.8l51-51-51-51c-1.6-1.6-1.6-4.2 0-5.8 1.6-1.6 4.2-1.6 5.8,0l53.9,53.9c1.6,1.6 1.6,4.2 0,5.8l-53.9,53.9z'/%3E%3C/g%3E%3C/svg%3E");
+          width: 20px;
+          height: 20px;
+          display: block;
+          filter: invert(75%);
+        }
+      }
+      .fundo-branco {
+        display: block !important;
+      }
+      span.swa-product-price--oldPrice.modified span {
+        display: inline-flex !important;
+        text-decoration: line-through;
+      }
+
+      span.swa-product-price--bestPrice.modified span {
+        display: inline-flex !important;
+      }
+
+      .swa-flags__labeled {
+        min-height: 28px !important;
+      }
+      .productEp .home-prateleira p {
+        min-height: 32px;
+      }
+      @media (max-width: 1024px) {
+        .banner-e-texto-com-cta div.text {
+          order: 1;
+        }
+      }
+      .banner-e-texto-com-cta div.box-banner img,
+      .banner-e-texto-com-cta .box-banner a {
+        width: 100% !important;
+        display: flex;
+      }
+      .productEp .home-prateleira .slick-dots {
+        display: none !important;
+      }
+      @media (min-width: 1081px) {
+        .home .sy-header {
+          top: 55px !important;
+        }
+      }
+      @media (max-width: 1080px) {
+        .home .sy-header {
+          top: 47px !important;
+        }
+      }
+      @media (max-width: 494px) {
+        .home .sy-header {
+          top: 63px !important;
+        }
+      }
+      main.wrap:has(.ifc-topbar.--hidden) .sy-header {
+        top: 0 !important;
+      }
+      .banner-principal__content {
+        padding-top: 20vh;
+      }
+
+      .banner-principal h3 a,
+      .banner-principal h2 font {
+        color: #000 !important;
+      }
+
+      .home-top-teaser.home-top-half-teaser {
+        height: 400px;
+      }
+
+      .home-top-teaser .banner-text > div a:last-child {
+        background-color: #000 !important;
+        color: #fff !important;
+      }
+
+      .home-collection-season {
+        margin: 32px 0;
+      }
+
+      .body-jewelry-container {
+        background-color: #fff;
+      }
+
+      .body-jewelry-content {
+        display: flex;
+        align-items: center;
+      }
+
+      .body-jewelry-text {
+        padding: 100px;
+      }
+
+      .body-jewelry-text h2 {
+        color: #000;
+        font-size: 36px;
+        margin-bottom: 21px;
+      }
+
+      .body-jewelry-text p {
+        color: #000;
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 34px;
+      }
+
+      .body-jewelry-text a {
+        color: #000;
+        display: block;
+        font-size: 16px;
+        margin-bottom: 13px;
+        line-height: 1.4;
+      }
+
+      .home-prateleira h2 {
+        font-size: 27px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .home-wonders {
+        background: #fff;
+        padding: 55px 0;
+        margin-bottom: 0 !important;
+      }
+
+      .home-wonders h2 {
+        font-size: 27px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .home-headline-secound-vd-2004 {
+        background: #fff;
+      }
+
+      .home-headline-secound-vd-2004 h2 {
+        font-size: 47px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        margin-bottom: 34px;
+      }
+
+      .home-headline-secound-vd-2004 p {
+        margin-bottom: 34px;
+      }
+
+      @media (max-width: 768px) {
+        .body-jewelry-text {
+          padding: 20px;
+        }
+
+        .body-jewelry-content {
+          flex-direction: column;
+        }
+
+        .body-jewelry-content img {
+          width: 100%;
+          height: auto;
+        }
+
+        .home-top-teaser-left {
+          background-color: #fff;
+        }
+
+        .home-top-teaser-left .banner-text {
+          position: static !important;
+        }
+
+        .home-top-teaser.home-top-half-teaser {
+          height: auto;
+          flex-direction: column;
+        }
+
+        .home-collection-season-video {
+          padding: 0 13px;
+        }
+        .banner-text {
+          padding: 0 13px !important;
+        }
+        .banner-text a {
+          display: block;
+        }
+        .banners-card-list {
+          gap: 0 !important;
+        }
+      }
+      .home-collection-season-video {
+        max-width: 850px;
+        width: 100%;
+        margin: auto;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="component-app">
+      <vtex:template id="SY-newSwarovskiMX-header" />
+      <section class="hero-banner-container banner-1">
+        <div class="hero-banner-content">
+          <div class="desktop">
+            <vtex:contentPlaceHolder id="hero-banner-1" />
+          </div>
+          <vtex:contentPlaceHolder id="hero-banner-1-text" />
+          <div class="mobile">
+            <vtex:contentPlaceHolder id="hero-banner-1-mobile" />
+          </div>
+        </div>
+      </section>
+      <section class="seo-text">
+        <vtex:contentPlaceHolder id="seo-text-1" />
+      </section>
+      <section class="hero-banner-container banner-2">
+        <div class="hero-banner-content">
+          <div class="desktop">
+            <vtex:contentPlaceHolder id="hero-banner-2" />
+          </div>
+          <vtex:contentPlaceHolder id="hero-banner-2-text" />
+          <div class="mobile">
+            <vtex:contentPlaceHolder id="hero-banner-2-mobile" />
+          </div>
+        </div>
+      </section>
+      <section class="hero-banner-container banner-3">
+        <div class="hero-banner-content">
+          <div class="desktop">
+            <vtex:contentPlaceHolder id="hero-banner-3" />
+          </div>
+          <vtex:contentPlaceHolder id="hero-banner-3-text" />
+          <div class="mobile">
+            <vtex:contentPlaceHolder id="hero-banner-3-mobile" />
+          </div>
+        </div>
+      </section>
+      <section class="shelf-1-container">
+        <vtex:contentPlaceHolder id="shelf-1" />
+      </section>
+      <section class="hero-banner-container banner-4">
+        <div class="hero-banner-content">
+          <div class="desktop">
+            <vtex:contentPlaceHolder id="hero-banner-4" />
+          </div>
+          <vtex:contentPlaceHolder id="hero-banner-4-text" />
+          <div class="mobile">
+            <vtex:contentPlaceHolder id="hero-banner-4-mobile" />
+          </div>
+        </div>
+      </section>
+      <section class="banner-with-text-cta">
+        <vtex:contentPlaceHolder id="banner-with-text-cta" />
+      </section>
+      <section class="banner-with-text-cta">
+        <vtex:contentPlaceHolder id="text-cta-with-banner" />
+      </section>
+      <section class="hero-banner-container banner-5">
+        <div class="hero-banner-content">
+          <div class="desktop">
+            <vtex:contentPlaceHolder id="hero-banner-5" />
+          </div>
+          <vtex:contentPlaceHolder id="hero-banner-5-text" />
+          <div class="mobile">
+            <vtex:contentPlaceHolder id="hero-banner-5-mobile" />
+          </div>
+        </div>
+      </section>
+      <section class="video-with-text-cta">
+        <vtex:contentPlaceHolder id="video-with-text-cta" />
+      </section>
+      <section class="seo-text">
+        <vtex:contentPlaceHolder id="seo-text-2" />
+      </section>
+      <vtex:template id="SY-newSwarovskiMX-footer" />
+    </main>
+  </body>
+  <vtex:template id="SY-newSwarovskiMX-scripts" />
+  <script>
+    $(document).ready(function () {
+      $(".swa-product-shelf ul").slick({
+        dots: false,
+        arrows: true,
+        infinite: false,
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        responsive: [
+          {
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 1,
+            },
+          },
+        ],
+      });
+      lazyObj.prepareTags();
+    });
+  </script>
+</html>
