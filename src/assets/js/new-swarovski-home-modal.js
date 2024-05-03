@@ -10,14 +10,14 @@ var newSwarovskiHomeModal = {
       event.stopPropagation();
       $("#home-modal-container").hide();
       sessionStorage.setItem("home-modal-closed", "true");
-      $("body").css("overflow", "auto");
+      // $("body").css("overflow", "auto");
     });
 
     $("#home-modal-container").click(function (event) {
       if (event.target.id === "home-modal-container") {
         $(this).hide();
         sessionStorage.setItem("home-modal-closed", "true");
-        $("body").css("overflow", "auto");
+        // $("body").css("overflow", "auto");
       }
     });
   },
@@ -25,7 +25,7 @@ var newSwarovskiHomeModal = {
   CheckHomeModal: function () {
     if (!sessionStorage.getItem("home-modal-closed")) {
       $("#home-modal-container").css("display", "flex");
-      $("body").css("overflow", "hidden");
+      // $("body").css("background", "hidden");
     }
   },
 };
@@ -40,7 +40,7 @@ function HomeModalGetClient(callback) {
       if (!data || data.length === 0) {
         callback(data && data.length > 0);
       } else {
-        $("#home-modal-msg").text("Email já cadastrado.");
+        $("#home-modal-msg").text("Email ya registrado.");
       }
     },
     error: function (error) {
@@ -68,12 +68,12 @@ $(".home-modal-form").on("submit", function (e) {
         },
         success: function () {
           $(".home-modal-content").html(
-            `<p class="home-modal-msg">Obrigado por se inscrever! Agora você faz parte do Club Swarovki.</p>`
+            `<p class="home-modal-msg">Gracias por registrarte! Ahora formas parte del Club Swarovki.</p>`
           );
           sessionStorage.setItem("home-modal-closed", "true");
         },
         error: function (error) {
-          console.error("Erro na requisição:", error);
+          console.error("Erro:", error);
         },
       });
     }
