@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.13] - 2024-05-02
+
+### Added
+
+- Adiciona novo modal home **AEV-157**
+- Adiciona icones a store locator **AEV-454**
+
 ## [1.21.12] - 2024-04-22
 
 ### Added
