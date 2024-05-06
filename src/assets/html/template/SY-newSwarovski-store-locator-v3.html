@@ -1,113 +1,1367 @@
 <!DOCTYPE html>
-<html
-  xmlns="http://www.w3.org/1999/xhtml"
-  xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
-  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce"
->
-  <head>
-    <title>Swarovski</title>
-    <vtex:metaTags />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <vtex:template id="SY-newSwarovskiMX-styles" />
-    <vtex:contentPlaceHolder id="Title" />
-    <vtex:contentPlaceHolder id="Meta Description" />
-    <link
-      rel="stylesheet"
-      href="/arquivos/new-swarovski-nossas-lojas-v2.css"
-      type="text/css"
-    />
-  </head>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+  xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce">
 
-  <body>
-    <main class="wrap" id="component-app">
-      <vtex:template id="SY-newSwarovskiMX-header" />
+<head>
+  <title>Swarovski</title>
+  <vtex:metaTags />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <vtex:template id="SY-newSwarovskiMX-styles" />
+  <vtex:contentPlaceHolder id="Title"/>
+  <vtex:contentPlaceHolder id="Meta Description"/>
+  <link rel="stylesheet" href="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovskimx-nossas-lojas.css" type="text/css" />
+  <style type="text/css">
+      .institucionalPage h2.lined span{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .institucionalPage h2.lined span img{
+        width: 25px;
+        height: 25px;
+      }
+    .filtro-lojas-cidades {
+        display: flex;
+        justify-content: center;
+        padding: 14px;
+        position: relative;
+        background: white;
+        z-index: 9999;
+    }
+    p.telefone {
+        cursor: pointer;
+    }
+    .title-filter {padding: 15px; width: 120px;}
+    .filtro-lojas-cidades h3{
+        color: #000;
+        font-family: "Noto Sans", serif;
+        text-decoration: none;
+        width: 100%;
+        padding: 0 30px 0 0;
+        margin: 0;
+        background-image: url(https://swarovski.vteximg.com.br/arquivos/swa-iconArro.svg);
+        background-position: 100% 50%;
+        background-repeat: no-repeat;
+        background-size: 13px;
+        cursor: pointer;
+        font-weight: 400;
+        font-size: 15px;
+        line-height: 18px;
+        -webkit-transition: all .15s ease-in-out;
+        -o-transition: all .15s ease-in-out;
+        -moz-transition: all .15s ease-in-out;
+        transition: all .15s ease-in-out;
+    }
+    .closed-filter h3 {
+        background-image: url(https://swarovski.vteximg.com.br/arquivos/swa-iconArro--up.svg);
+        font-weight: 700;
+    }
+    .sel-ciudades ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-column-gap: 5px;
+        grid-row-gap: 5px;
+        padding: 15px 10px;
+    }
+    .sel-ciudades {
+        -webkit-transition: all .45s ease-in-out;
+        -o-transition: all .45s ease-in-out;
+        -moz-transition: all .45s ease-in-out;
+        transition: all .45s ease-in-out;
+        z-index: 99999;
+        padding: 10px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        text-transform: none;
+        color: #757575;
+        position: absolute;
+        max-height: 390px;
+        width: 550px;
+        background: #fff;
+        border-top: 0.1rem solid #e5e3d6;
+        line-height: initial;
+        overflow-y: scroll;
+        top: 85px;
+        left: 50%;
+        -webkit-transform: translateX(-50%);
+        -moz-transform: translateX(-50%);
+        -ms-transform: translateX(-50%);
+        transform: translateX(-50%);
+    }
+    
+    
+    .filtro-lojas-cidades {
+        position: relative;
+    }
+    
+    .sel-ciudades li {
+        font-size: 15px;
+        color: #757575;
+        font-family: "EuclidIgnited",sans-serif !important;
+        text-decoration: none;
+        font-weight: 400;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        margin: .73206vw 0!important;
+        text-transform: capitalize;
+    }
+    
+    .overlay {
+        z-index: 999;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0,0,0,0.6);
+        display: none;
+    }
+    
+    
+    
+    
+    @media screen and (max-width: 480px) {
+        .filtro-lojas-cidades {
+            padding: 0px;  
+        }
+        .title-filter {
+            z-index: 9999;
+            background: white;
+            width: 100%;
+        }
+        .sel-ciudades {
+            width: 100%;
+            max-height: fit-content;
+            top: 60px;
+        }
+        .sel-ciudades ul {
+            width: 100%;
+        }
+        .sel-ciudades li {
+            height: 20px;
+        }
+        .overlay {
+            top: 0;
+            height: 100vh;
+        }
+    }      
+  </style>
+</head>
 
-      <section class="pdp-banner-mega-container">
-        <div class="pdp-banner-mega-content desktop">
-          <vtex:contentPlaceHolder id="pdp-banner-mega" />
-        </div>
-        <div class="pdp-banner-mega-content mobile">
-          <vtex:contentPlaceHolder id="pdp-banner-mega-mobile" />
-        </div>
-        <div class="pdp-banner-mega-text">
-          <vtex:contentPlaceHolder id="pdp-banner-mega-text" />
-        </div>
-      </section>
+<body>
+  <main class="wrap" id="component-app">
 
-      <section class="row-fluid">
-        <div class="container-center">
-          <h2 class="stores-locator-title">Latam</h2>
-          <div class="cont-estado">
+    <vtex:template id="SY-newSwarovskiMX-header" />
+
+    <div id="content" class="row-fluid">
+      <div class="container-center">
+        <div class="institucionalPage">
+          <h1 style=" width: 100%; text-align: center; margin-bottom: 40px; "><vtex:contentPlaceHolder id="texto H1"/></h1>
+          <div class="filtro-lojas-cidades"></div>
+          <div class="cont-estado estSP">
+            <!--h1>INSTANT WONDER</h1-->
+            <!--a href="#print" title="" class="print ttip">Imprimir</a-->
             <ul class="cont-lojas-ul">
               <li class="cont-lojas-li">
-                <h2 class="endereco-titulo">NK store shopping iguatemi</h2>
-                <div class="endereco-container">
-                  <p class="endereco">
-                    Av. Brigadeiro Faria Lima, 2232, 3º andar, piso x 34 E
-                  </p>
-                  <p class="endereco">Jardim Paulistano</p>
-                  <p class="endereco">São Paulo</p>
-                  <p class="endereco">SP</p>
-                  <!--p class="endereco">01238-000</p-->
-                  <!--p class="telefone">(11)3667-3311</p-->
-                </div>
-                <!--a
-                  href="https://wa.me/551136673311?text=Olá!%20:)%20Em%20que%20podemos%20te%20ajudar?"
-                  class="btn-wpp"
-                  target="_blank"
-                >
-                  See store detail (TBC)
-                </a-->
-              </li>
-              <li class="cont-lojas-li">
-                <h2 class="endereco-titulo">BOUTIQUE ANTARA</h2>
-                <div class="endereco-container">
-                  <p class="endereco">
-                    Av Ejército Nacional No. 843-B Local A-107
-                  </p>
-                  <p class="endereco">Col. Granada, Del. Miguel Hidalgo</p>
-                  <p class="endereco">México</p>
-                  <p class="endereco">D.F</p>
-                  <!--p class="endereco">01238-000</p-->
-                  <p class="telefone">+52 (55) 5282 3718</p>
-                </div>
-                <a
-                  href="https://wa.me/5552823718?text=Olá!%20:)%20Em%20que%20podemos%20te%20ajudar?"
-                  class="btn-wpp"
-                  target="_blank"
-                >
-                  Whatsapp
-                </a>
-              </li>
-              <li class="cont-lojas-li">
-                <h2 class="endereco-titulo">Tiendas en todo el mundo</h2>
-                <!--div class="endereco-container">
-                  <p class="endereco">Av. Higienópolis, 618</p>
-                  <p class="endereco">Higienópolis</p>
-                  <p class="endereco">São Paulo</p>
-                  <p class="endereco">SP</p>
-                  <p class="endereco">01238-000</p>
-                  <p class="telefone">(11)3667-3311</p>
-                </div-->
-                <a
-                  href="https://www.swarovski.com/en-AA/s-swarovski-skims-stores"
-                  class="btn-wpp"
-                  target="_blank"
-                >
-                  Lista de tiendas
-                </a>
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE ANTARA INSTANT WONDER</span>
+                </h2>
+                <p class="status"><span>Agenda tu cita a través del link de Whatsapp</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av Ejército Nacional No. 843-B Local A-107 Col. Granada,  Del. Miguel Hidalgo, México, D.F.</span>
+                  <br />
+                </p>
+                <p class="telefone">52(55)52823718</p>
+                <a href="https://wa.me/525552823716?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
               </li>
             </ul>
           </div>
+            <div class="cont-estado estSP">
+            <h1>AGUASCALIENTES</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span>ISLA AGUASCALIENTES ALTARIA</span>
+                </h2>
+                <p class="status"><span>Abierta</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Altaria, Blvd. Zacatecas Norte 849 Int S.E. 2 M5a, Col. Trojes de Alonso,
+                    Aguascalientes, Ags. C.P. 20116.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (449) 9949089</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estSC">
+            <h1>BAJA CALIFORNIA</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE TIJUANA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Galerías Hipódromo, Blvd. Agua Caliente No. 11999 Local 243-A,
+                    Col.Hipódromo, Tijuana, Baja California Norte, C.P. 22024.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (664) 608 4281</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />Swarovski Boutique Luxury  Avenue Los Cabos</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Lázaro Cárdenas, Marina Cabo San Lucas, Baja California, Cabos San Lucas, Baja California</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">+52 (998) 881 31 50 ext 3120</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estRS">
+            <h1>CHIHUAHUA</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE PASEO CENTRAL CHIHUAHUA</span>
+                </h2>
+                <p class="status"><span>Abierta</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. De la Juventud Luis Donaldo Colosio M. 5915  Loc 37 esq. Con Calle Hacienda del Valle Chihuahua Chihuahua </span>
+                  <br />
+                </p>
+                <p class="telefone">52 (614) 438 0892 / 52 (614) 438 0890</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estRO">
+            <h1>CIUDAD DE MÉXICO</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE ANTARA</span>
+                </h2>
+                <p class="status"><span>Abierta</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av Ejército Nacional No. 843-B Local A-107 Col. Granada,  Del. Miguel Hidalgo, México, D.F.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5282 3718</p>
+                <a href="https://wa.me/525552823716?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI BOUTIQUE ANTARA SUR </span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Blvd Adolfo Ruiz Cortinez 3720, local N2-227, Col Jardinez del Pedregal, Del. Álvaro Obregón</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5929 3266</p>
+                <a href="https://wa.me/525559293266?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE LAS ANTENAS</span>
+                </h2>
+                <span class="status">la tienda de las antenas se cierra a partir del 26 de marzo 2022</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Canal de Garay 3278, La Esperanza, Ciudad de México, CP. 09910.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5161 8208</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI BOUTIQUE LINDAVISTA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Colector 13 # 280 piso 1 local 107/107 A, Colonia Magdalena de las Salinas, Alcaldia Gustavo A. Madero C.P. 07760 CDMX</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 9137 0567 / 52 (55) 9137 0568</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE OASIS COYOACÁN</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Universidad 1778 PB Local 21, Col. Romero de Terreros, Alc. Coyoacán, Ciudad de México, C.P. 04310</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5554 9670 / (55)5554 9839</p>
+                <a href="https://wa.me/525555549670?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE PARQUE DELTA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Cuauhtémoc 462  Local L-39, Col. Narvarte; Del. Benito Juárez, Ciudad de México</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5530 4909</p>
+                <a href="https://wa.me/525555304909?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE PERISUR</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Anillo Periférico Sur No. 4690 1er. Piso Local 333,  Col. Ampliación Jardínez del Pedregal,  Del.  Coyoacán México, D.F.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5528 2785 / (55)5606 2280</p>
+                <a href="https://wa.me/525555282785?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE REFORMA 222</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Paseo de la Reforma No. 222, Local L-102, Col. Juárez, Del. Cuauhtemoc </span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5533 9641 / (55)5533 9667</p>
+                <a href="https://wa.me/525555339641?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE SANTA FE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av.  Vasco de Quiroga No. 3800, Local L 358, Col. Santa Fe Cuajimalpa, Del. Cuajimalpa de Morelos, Ciudad de México</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 2167 4114 / (55)2167 8296</p>
+                <a href="https://wa.me/525521674114?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE PARQUE TEZONTLE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Canal de Tezontle 1512 PB local 30, Col. Doctor Alfonso Ortiz Tirado Del Iztapalapa, ciudad de México</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 9129 0567 / 9129 0574</p>
+                <a href="https://wa.me/525591290567?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI VÍA VALLEJO</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calzada Vallejo No. 1090 local R01,, Colonia Santa Cruz de las Salinas,Delegación Azcapotzalco,</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 9130 7517 / (55)9130 7513</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE GALERÍAS COAPA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calz. del Hueso No. 519 Local 107, Col. Residencial Acoxpa, Del. Tlalpan, México, D.F. C.P. 14300</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5677 5360</p>
+                <a href="https://wa.me/525556775360?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL INSURGENTES</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Insurgentes Sur 1310, Col. del Valle Sur, Ciudad de México, CP.
+                    03100.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5480 1300</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL LINDAVISTA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calle Colector 13 No. 280 Parque Lindavista, Ciudad de México, CP.
+                    07760.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5747 1000</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL PARQUE DELTA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Cuauhtémoc No. 462, Narvarte Poniente, Ciudad de México, CP. 03020.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5636 1100</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL PERISUR</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Periférico Sur No. 4690, Jardines del Pedregal, Ciudad de México, CP.
+                    04500.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5447 1200</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL POLANCO</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calz. Gral. Mariano Escobedo 425, Polanco, Ciudad de México, CP. 11570.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5328 6400</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL VILLACOAPA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calz. del Hueso No. 519, Coapa, Residencial Miramontes, Ciudad de México, CP.
+                    14300.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5627 9600</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO ACOXPA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Acoxpa No. 430, Col. Ex Hacienda Coapa, Delegación Tlalpan, C.P.
+                    14340.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 56845294</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined" style="display: flex; align-items: center; gap: 10px">
+                    
+                    <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO CENTRO</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Avenida 20 de Noviembre No. 3, Col. Centro, Ciudad de México, C.P.06060.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5518 3883</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+             
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO COYOACÁN</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Coyoacán No. 2000, Col. Xoco, Ciudad de México, C.P.03330.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5604 8187</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO DURANGO</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Durango No. 230, Col. Roma, Ciudad de México, C.P. 06700.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5533 0350</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO PERISUR</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Periférico Sur No. 4690, Col. Jardines del Pedregal, Ciudad de México, C.P.
+                    04500.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5424 1468</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO POLANCO</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Moliere No. 222, Col. Los Morales, Sección Palmas, Ciudad de México, C.P.
+                    11570.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5280 3922</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+               
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO SANTA FE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Vasco de Quiroga No. 3800, Col. Vista Hermosa, Ciudad de México, C.P.
+                    01509.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 2167 8083</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO SANTA FE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Vasco de Quiroga No. 3800, Col. Vista Hermosa, Ciudad de México, C.P.
+                    01509.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 2167 8083</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estRJ">
+            <h1>COAHUILA</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI GALERIAS LAGUNA TORREON</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Perif. Raul Lopez Sanchez #6000 Loc. 103, Col. El Fresno, Torreon, Coah. C.P. 27018</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (871) 169 0918</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estPR">
+            <h1>ESTADO DE MÉXICO</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE INTERLOMAS</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Vialidad de la Barranca No. 6 Local PB - 22, Col. Ex-Hacienda  Jesús del Monte, Del.Huixquilucan, Estado de México, </span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5290 3886 / (55) 9131 7314</p>
+                <a href="https://wa.me/525552903886?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE OUTLET LERMA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Carretera México-Toluca Km. 50. Local AL-07A, Col. La Isla Lerma de Villada Del. Lerma, Estado de México</span>
+                  <br />
+                </p>
+                <p class="telefone">728 284 5365 / 728 284 5298</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE OUTLET PUNTA NORTE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Hda. Sierra Vieja No. 2 Lote 14 Local 238 Col. Hda. del Parque, 54769, Cuautitlán Izcalli, Edo. de México</span>
+                  <br />
+                </p>
+                <p class="telefone">(55) 5886 1839 / (55) 5886 1834</p>
+                <a href="https://wa.me/525558861839?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE SATÉLITE</span>
+                </h2>
+                <p class="status"><span>Abierta</span>
+                </p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Cto. Centro Comercial No. 2251 Local R -310-A,  Col. Ciudad Satélite, Naucalpan de Juárez, Edo. de México.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5393 5214 / (55)5393 8605</p>
+                <a href="https://wa.me/525553935214?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE TOREO</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Boulevard Manuel Avila Camacho No. 5 Local 42, Col. Lomas de Sotelo, Municipio  Naucalpan de Juárez</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5395 6386 / (55) 5395 7001</p>
+              </li>
+              <!--li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span>BOUTIQUE TOWN SQUARE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Residencial la Providencia, Metepec, Estado de México, CP. 52177.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (722) 902 4736</p>
+              </li>-->
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL ATIZAPÁN</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Adolfo Ruiz Cortines 255, Col. Mexico Nuevo, Cd López Mateos, Estado de
+                    México, CP. 52977.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5077 1300</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL METEPEC</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Blvrd Toluca Metepec No. 400, Metepec, Estado de México, CP. 52141.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (722) 276 2700</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL SATÉLITE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Cto. Centro Comercial 2251, Cd. Satélite, Naucalpan de Juárez, Estado de
+                    México, CP. 53100.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5729 3100</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO INTERLOMAS</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Vialidad de la Barranca No. 6, Col. Ex-Hacienda Jesús del Monte
+                    Huixquilucan, Estado de México, C.P. 52787.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5247 4264</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO SATÉLITE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Cto. Centro Comercial No. 2251, Ciudad Satélite,C.P. 53100. Naucalpan de
+                    Juárez, Edo. de México.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (55) 5393 3279</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estPE">
+            <h1>GUANAJUATO</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE BAJÍO AEROPUERTO</span>
+                </h2>
+                <span class="status">Aberta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Carretera Silao-León Km 5.5 Loc 81, Col. Nuevo México, Silao, Guanajuato, C.P.
+                    36270.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (477) 6474522</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE LEÓN ALTACIAA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Altacia, Blvd. Aeropuerto 104 Local 07, Col. Cerrito de Jerez,
+                    León,Guanajuato. C.P 37530.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (477) 6882315</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE LEÓN PLAZA MAYOR</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Plaza Mayor, Blvd. Juan Alonso de Torres 2002 int 174, Col. Valle del
+                    Campestre, León, Guanajuato. C.P. 37120 .</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (477) 7730506</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estPA">
+            <h1>HIDALGO</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL PACHUCA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Camino Real de La Plata 100, Zona Plateada, Pachuca de Soto, Hidalgo, CP.
+                    42080.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (771) 717 8800</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estMT">
+            <h1>JALISCO</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI GUADALAJARA LA PERLA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Mariano Otero # 408 Local 115 A Ciudad del Sol,  Zapopan, Jalico. C.P. 45050</span>
+                  <br />
+                </p>
+                <p class="telefone">3336220493 / 3336220494</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE GALERÍAS GDL</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Rafael Sanzio No. 150 Local D-5, Col. Residencial La Estancia,  Zapopan, Jalisco. </span>
+                  <br />
+                </p>
+                <p class="telefone">3331650724 / 3331650721</p>
+                <a href="https://wa.me/523331650724?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE GRAN PLAZA GDL</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Vallarta 3959. Local C-2 , Col. Don Bosco Vallarta, Zapopan Jalisco</span>
+                  <br />
+                </p>
+                <p class="telefone">3336210718 / 3336211266</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI PUNTO SUR</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Mariano Otero # 408 Local 115 A Ciudad del Sol,  Zapopan, Jalico. C.P. 45050</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (331) 652 6187 / (331) 652 6188</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" /> DE HIERRO ANDARES</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Patria # 2085, Col Puerta de Hierro, Zapopan Jalisco, C.P 045116.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (333) 611 3743</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estMS">
+            <h1>MERIDA</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI THE HARBOR MÉRIDA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calle 60, Predio No. 1, Av. Prolongación Paseo de Montejo, local F-104 , Col. Vía Montejo, Mz. 1046, Sección Catastral 25, </span>
+                  <br />
+                </p>
+                <p class="telefone">9999211295</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estMS">
+            <h1>MICHOACÁN</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE URUPAN</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Agora, Blvd. Industrial No. 124 Isla 4, Col. Villa Uruapan, Uruapan,
+                    Michoacán, C.P. 60120.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (452) 5287219</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estMG">
+            <h1>MORELOS</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE CUERNAVACA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Mexico-Acapulco KM. 87.5, Villas del Lago, col flores magon, 62370 Cuernavaca, Mor.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (777) 202 4604 / (777)202 4608</p>
+                <a href="https://wa.me/527772024604?text=Hola!%20:)%20¿En%20que%20podemos%20ayudarte?" class="btn-wpp"
+                  target="_blank">
+                  Whatsapp </a>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estMG">
+            <h1>NUEVO LEÓN</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE MONTERREY</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av.Batallón de San Patricio No. 1000 Local 1056, Col. Residencial San Agustín, 66260 San Pedro Garza García, Nuevo León</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (818) 4860 586 / (818)4860 585</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI GALERIAS MTY </span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av insurgentes 2500 Vista Hermosa Monterrey Nuevo Leon, NL 64620</span>
+                  <br />
+                </p>
+                <p class="telefone">8110897550</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE PASEO LA FE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. Miguel Alemán  200 Local A-42, Col. Talaverna, San Nicolas de los Garza, Nuevo León.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (811) 297 5750 / (811) 297 5751</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI PUNTO VALLE</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calle Río Missouri No. 555 Primer Nivel Local K01, Col Del Valle San Pedro Garza Garcia N.L.  CP 66220</span>
+                  <br />
+                </p>
+                <p class="telefone">811 359 4314 / 811 359 4312</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" /> DE HIERRO MONTERREY</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">José Vasconcelos No. 402, Col. Del Valle, San Pedro Graza, Nuevo León, C.P.
+                    66220.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (818) 3782575</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estMA">
+            <h1>OAXACA</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE OAXACA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calzada Porfirio Díaz No. 322 Int. 4, Col. Reforma, Oaxaca de Juárez, Oaxaca.
+                    C.P. 68050.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (951) 6881479</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estMA">
+            <h1>PUEBLA</h1>
+            <ul class="cont-lojas-ul">
+              <!--li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span>BOUTIQUE PARQUES PUEBLA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calz. Ignacio Zaragoza 410, Adolfo López Mateos,Puebla, CP. 72220.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (222) 227 6775</p>
+              </li>-->
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE PUEBLA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Boulevard del Niño Poblano No. 2510 Local 232- S, Col. Concepción  de la Cruz, Puebla,  Puebla</span>
+                  <br />
+                </p>
+                <p class="telefone">2222251101</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE OUTLET PUEBLA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Autopista Mex-Pue KM 115 Local Q-4a, San Francisco Ocotlán, Municipio Coronango</span>
+                  <br />
+                </p>
+                <p class="telefone">2222106394 / 2226885950</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL PUEBLA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Calz. Ignacio Zaragoza 410, Adolfo López Mateos,Puebla, CP. 72220.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (222) 229 7500</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO PUEBLA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Boulevard del Niño Poblano No. 2510, Col. Concepción de la Cruz, Puebla,
+                    C.P.72450.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (222) 225 1509</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estGO">
+            <h1>QUERÉTARO</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE QUERÉTARO</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Carretera Queretaro San Luis Potosí No. 12401, PB Local 004, Col. Salitre, Querétaro, Qro.</span>
+                  <br />
+                </p>
+                <p class="telefone">4426881547 / 4424576648</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/liverpool_logo_pocket.png" alt="icone" width="30px" />LIVERPOOL QUERÉTARO</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Av. 5 de Febrero 99, Los Virreyes, Santiago de Querétaro, Qro., CP.
+                    76000.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (442) 196 1800</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />SWAROVSKI OUTLET QUERETARO</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Carretera Qrt. Celaya km 6.3 Stgo de Queretaro CP. 76904</span>
+                  <br />
+                  </p>
+                  <p class="telefone">1486056542</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO ANTEA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Plaza Antea, Provincia Juriquilla, Querétaro, Qro, C.P. 76127.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (442) 688 4517</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estES">
+            <h1>QUINTANA ROO</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO CANCÚN</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Boulevard Kukulkan Km. 12.5 s/n, Zona Hotelera, La Isla Shopping Village
+                    Cancún, Quinatana Roo, C.P. 77500.</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (998) 176 8335</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />Swarovski Boutique Luxury Avenue Cancún</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Blvd. Kukulcán Km13.5 Zona hotelera, Cancún, México. - Cancún - Quintana Roo</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">+52 (998) 881 31 50 ext 4650</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />Swarovski Boutique Malecon Americas</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Plaza Malecón Américas, local: B027 Av. Bonampak sm. 6 mz. 1 lt. 1, 7, 77500 Cancún, Q.R. Cancún - Quintana Roo</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">+52 (998) 881 31 50 ext 4270</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/new_swarovski_store_black.svg" alt="icone" width="30px" />Swarovski Boutique La Isla Cancún</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Blvd. Kukulcan Km. 12.5, La Isla, local: D-04, Zona Hotelera, 77500 Cancún, Q.R.Cancún - Quintana Roo</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">+52 (998) 881 31 50 ext 4371</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estES">
+            <h1>SAN LUIS POTOSÍ</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE SAN LUIS POTOSÍ</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC San Luis Potosí, Blvd. Antonio Rocha Cordero No.700 Local B-27 P.B., Lomas
+                    del Tecnológico, San Luis Potosí, C.P. 78215.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (444) 835 64 83</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estDF">
+            <h1>SINALOA</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span>ISLA CULIACÁN</span>
+                </h2>
+                <p class="status"><span>Cerrada</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Forum Culiacán, José Diego Valadez No.1676 PA, Col. Desarrollo Urbano Tres
+                    Ríos, Culiacán, Sinaloa. C.P. 80000.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">55 8848 9975</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span>ISLA MAZATLÁN</span>
+                </h2>
+                <p class="status"><span>Cerrada</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Galerías Mazatlán, Av. La Marina esquina Av. Del Delfín No. 6204 PB, Col.
+                    Desarrollo Marina, Mazatlán, Sinaloa. C.P. 82103.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">55 8848 9975</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span>ISLA LOS MOCHIS</span>
+                </h2>
+                <p class="status"><span>Cerrada</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Centro Comercial Paseo los Mochis Blvd. Centenario 805 Poniente Esquina Con
+                    Rosales, 81200, Los Mochis</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">55 8848 9975</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estCE">
+            <h1>SONORA</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE HERMOSILLO</span>
+                </h2>
+                <p class="status"><span>Abierta</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Galerías Mall Sonora, Blvd. Cultura No.55 Local C-22, Col. Proyecto Río
+                    Sonora, Hermosillo, Sonora, C.P. 83280.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (662) 213 8046</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estCE">
+            <h1>TABASCO</h1>
+            <ul class="cont-lojas-ul">
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE VILLAHERMOSA ALTABRISA</span>
+                </h2>
+                <p class="status"><span>Abierta</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Altabrisa, Carlos Pellicer Cámara No. 129 Local 45 Primer Nivel, Col.
+                    Primero de Mayo, Villahermosa, Tabasco, C.P. 86190.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (993) 253 5258</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE VILLAHERMOSA GALERÍAS</span>
+                </h2>
+                <p class="status"><span>Abierta</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">CC Galerías, Prol. Paseo Tabasco No. 1405 Local 158, Col. Tabasco 2000,
+                    Villahermosa, Tabasco, C.P. 86035.</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">52 (993) 316 5195</p>
+              </li>
+              <li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span><img src="/arquivos/PH_logo.jpg" alt="icone" width="30px" />PALACIO DE HIERRO ALTABRISA</span>
+                </h2>
+                <p class="status"><span>Abierta</span></p>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Anillo Periférico Carlos Pellicer Cámara No. 129 Col. Primero de Mayo C.P.
+                    86190 Villahermosa, Tabasco</span>
+                  <br />
+                </p>
+                <p class="telefone">52 (993) 253 5297</p>
+              </li>
+            </ul>
+          </div>
+          <div class="cont-estado estAL">
+            <!--h1>TAMAULIPAS</h1>-->
+            <ul class="cont-lojas-ul">
+              <!--li class="cont-lojas-li">
+                <h2 class="lined">
+                  <span>ISLA TAMPICO ALTAMA</span>
+                </h2>
+                <span class="status">Abierta</span>
+                <p class="endenrecoCompleto">
+                  <span class="endereco">Centro Comerical Altama fashion center Av. Ejército Mexicano #706, Colonias
+                    Primavera, 89130 Tampico, Tamaulipas</span>
+                  <br />
+                  <span class="bairro">FRANQUICIA</span>
+                </p>
+                <p class="telefone">477-729-5662</p>
+              </li>-->
+            </ul>
+            <div class="cont-estado estCE">
+              <h1>VERACRUZ</h1>
+              <ul class="cont-lojas-ul">
+                <li class="cont-lojas-li">
+                  <h2 class="lined">
+                    <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE VERACRUZ</span>
+                  </h2>
+                  <span class="status">Abierta</span>
+                  <p class="endenrecoCompleto">
+                    <span class="endereco">CC Andamar, Boulevard Adolfo Ruiz Cortinez #3500 Local 026 Col. Mocambo, Boca
+                      del Río,Veracruz, C.P. 94298.</span>
+                    <br />
+                    <span class="bairro">FRANQUICIA</span>
+                  </p>
+                  <p class="telefone">52 (229)91304011</p>
+                </li>
+                <li class="cont-lojas-li">
+                  <h2 class="lined">
+                    <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE VERACRUZ XALAPA</span>
+                  </h2>
+                  <p class="status"><span>Abierta</span></p>
+                  <p class="endenrecoCompleto">
+                    <span class="endereco">Carr. Federal Xalapa-Veracruz Km. 2.5 No. 680 Local A-17, Col. Pastoressa,
+                      Xalapa de Enríquez, Veracruz. C.P. 91193.</span>
+                    <br />
+                    <span class="bairro">FRANQUICIA</span>
+                  </p>
+                  <p class="telefone">52 (228) 9800868</p>
+                </li>
+              </ul>
+              <div class="cont-estado estCE">
+                <h1>YUCATÁN</h1>
+                <ul class="cont-lojas-ul">
+                  <li class="cont-lojas-li">
+                    <h2 class="lined">
+                      <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE MÉRIDA ALTABRISA</span>
+                    </h2>
+                    <span class="status">Abierta</span>
+                    <p class="endenrecoCompleto">
+                      <span class="endereco">CC Altabrisa, Calle 7 No. 451 Local 17, Fraccionamiento Altabrisa, Mérida,
+                        Yucatán, C.P 97133.</span>
+                      <br />
+                      <span class="bairro">FRANQUICIA</span>
+                    </p>
+                    <p class="telefone">52 (999) 3 99 06 21</p>
+                  </li>
+                  <li class="cont-lojas-li">
+                    <h2 class="lined">
+                      <span><img src="/arquivos/partner-shop-frame_solid.svg" alt="icone" width="30px" />BOUTIQUE THE HARBOUR</span>
+                    </h2>
+                    <p class="status"><span>Abierta</span></p>
+                    <p class="endenrecoCompleto">
+                      <span class="endereco">Zona Industrial, Mérida, Yucatán, CP. 97180.</span>
+                      <br />
+                    </p>
+                    <p class="telefone">52 (999) 921 1281</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <vtex:template id="SY-newSwarovskiMX-footer" />
-    </main>
-  </body>
-  <vtex:template id="SY-newSwarovskiMX-scripts" />
-  <script
-    type="text/javascript"
-    src="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovskimx-store-locator.js?v=4.2205"
-  ></script>
+    <vtex:template id="SY-newSwarovskiMX-footer" />
+  </main>
+
+</body>
+<vtex:template id="SY-newSwarovskiMX-scripts" />
+<script type="text/javascript" src="https://newswarovskimexico.vteximg.com.br/arquivos/new-swarovskimx-store-locator.js?v=4.2205"></script>
+
 </html>
