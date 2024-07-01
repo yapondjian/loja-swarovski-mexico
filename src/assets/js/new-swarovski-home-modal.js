@@ -5,25 +5,48 @@ var newSwarovskiHomeModal = {
     this.HomeModal();
     this.CheckHomeModal();
   },
+
+  criarCookie: function (nome, valor, horas) {
+    var date = new Date();
+    date.setTime(date.getTime() + (horas * 60 * 60 * 1000));
+    var expires = "; expires=" + date.toGMTString();
+    document.cookie = nome + "=" + valor + expires + "; path=/";
+  },
+
+  getCookie: function(nome) {
+    var nomeEQ = nome + "=";
+    var cookies = document.cookie.split(';');
+    for(var i = 0; i < cookies.length; i++) {
+        var cookie = cookies[i];
+        while (cookie.charAt(0) == ' ') {
+            cookie = cookie.substring(1);
+        }
+        if (cookie.indexOf(nomeEQ) == 0) {
+            return cookie.substring(nomeEQ.length, cookie.length);
+        }
+    }
+    return null;
+  },
+
   HomeModal: function () {
     $("#home-modal-closeButton").click(function (event) {
       event.stopPropagation();
       $("#home-modal-container").hide();
-      sessionStorage.setItem("home-modal-closed", "true");
+      newSwarovskiHomeModal.criarCookie("home-modal-closed", "true", 24)
       // $("body").css("overflow", "auto");
     });
 
     $("#home-modal-container").click(function (event) {
       if (event.target.id === "home-modal-container") {
         $(this).hide();
-        sessionStorage.setItem("home-modal-closed", "true");
+        newSwarovskiHomeModal.criarCookie("home-modal-closed", "true", 24)
         // $("body").css("overflow", "auto");
       }
     });
   },
 
   CheckHomeModal: function () {
-    if (!sessionStorage.getItem("home-modal-closed")) {
+    if (!newSwarovskiHomeModal.getCookie("home-modal-closed")) {
       $("#home-modal-container").css("display", "flex");
       // $("body").css("background", "hidden");
     }
@@ -70,7 +93,7 @@ $(".home-modal-form").on("submit", function (e) {
           $(".home-modal-content").html(
             `<p class="home-modal-msg">Gracias por registrarte! Ahora formas parte del Club Swarovki.</p>`
           );
-          sessionStorage.setItem("home-modal-closed", "true");
+          newSwarovskiHomeModal.criarCookie("home-modal-closed", "true", 24)
         },
         error: function (error) {
           console.error("Erro:", error);

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.21.15] - 2024-06-28
+
+### Fixed
+
+- exibe modal da home a cada 24h **AEV-544**
+
 ## [1.21.14] - 2024-05-31
 
 ### Fixed
