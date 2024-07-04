@@ -45,9 +45,12 @@ let LightboxNewsletter = {
             e : btoa($(".newsletter-client-email").val())
         })
       
-          fetch('https://apis-frontend-lamuutvmeq-rj.a.run.app/endpoints/swarovskimx/post/popup.php' , {
+          fetch('https://api.ifctech.com.br/supportvtex/apis-frontend/endpoints/swarovskimx/post/popup.php' , {
           method : 'POST',
-          body : body
+          body : body,
+					headers: {
+						'api-key': 'NTqsf8Ia2lKohu2YlcSjItmQybyHz4WC'
+					}
           })
     
           localStorage.setItem('lightbox','true');
