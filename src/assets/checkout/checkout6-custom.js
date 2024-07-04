@@ -267,9 +267,12 @@ const funcsBirthDate = {
 						'e': btoa(window._email),
 						'd': btoa(window._date)
 					}
-					fetch('https://apis-frontend-lamuutvmeq-rj.a.run.app/endpoints/swarovskimx/post/birthday.php', {
+				fetch('https://api.ifctech.com.br/supportvtex/apis-frontend/endpoints/swarovskimx/post/birthday.php', {
 					method: 'post',
-					body: JSON.stringify(data)
+					body: JSON.stringify(data),
+					headers: {
+						'api-key': 'NTqsf8Ia2lKohu2YlcSjItmQybyHz4WC'
+					}
 				}).then(response => {
 					return response.json()
 				}).then(responseJson => {
