@@ -467,6 +467,9 @@ let newSwarovskiHeader = {
       if ($(this).attr('id') === 'colecoes') {
         $(this).append(window.bannerMenuColecoes);
       }
+      if ($(this).attr('id') === 'sale') {
+        $(this).append(window.bannerMenuSale);
+      }
     })
   },
   alertTop: function() {
