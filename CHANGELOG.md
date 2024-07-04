@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.22.1] - 2024-07-04
+
+### Changed
+
+- Checkout/Home/LPCategory/popupNewsletter - Ajustando arquivo newsletter e checkout **VTEX-6855**
+
 ## [1.21.15] - 2024-06-28
 
 ### Fixed
