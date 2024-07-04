@@ -65,9 +65,12 @@ var newSwarovskilp1 = {
           e: btoa($("#email").val()),
 
         })
-        fetch("https://apis-frontend-lamuutvmeq-rj.a.run.app/endpoints/swarovskimx/post/news.php", {
+        fetch("https://api.ifctech.com.br/supportvtex/apis-frontend/endpoints/swarovskimx/post/news.php", {
           method: "POST",
-          body: body
+          body: body,
+					headers: {
+						'api-key': 'NTqsf8Ia2lKohu2YlcSjItmQybyHz4WC'
+					}
         }).then(function (response) {
           $("#newsletter-popup").hide();
           console.log(response)
