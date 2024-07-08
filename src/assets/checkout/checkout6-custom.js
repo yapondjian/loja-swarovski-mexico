@@ -1,3 +1,9 @@
+
+var PaypalCheckout=document.createElement("script");
+PaypalCheckout.type="text/javascript";
+PaypalCheckout.src="/files/checkout5-paypal-checkout.js";
+document.body.appendChild(PaypalCheckout);
+
 var $doc = $(document);
 var $win = $(window);
 
