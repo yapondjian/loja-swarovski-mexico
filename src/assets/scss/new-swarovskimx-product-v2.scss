@@ -343,7 +343,8 @@ header {
                                             flex-flow: column wrap;
                                             align-items: center;
                                             justify-content: center;
-                                            max-width: 100%;
+                                            max-width: 65px;
+                                            width: fit-content;
                                             margin-right: 10px;
                                             margin-bottom: 10px;
                                             font-weight: 500;
@@ -351,8 +352,7 @@ header {
                                             cursor: pointer;
                                             font-family: "Noto Sans";
                                             font-weight: 400;
-                                            text-align: center;
-                                            width: 55px;
+                                            text-align: center;                                            
                                             height: 55px;
                                             border: 1px solid #BAB8B6;
                                             font-size: 14px;
