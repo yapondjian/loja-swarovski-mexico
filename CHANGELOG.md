@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.23.2] - 2024-07-09
+
+### Changed
+
+- Ajuste banner da pdp **AEV-553**
+
 ## [1.23.1] - 2024-07-08
 
 ### Changed
