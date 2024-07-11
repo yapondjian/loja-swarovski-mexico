@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.24.0] - 2024-07-11
+
+### Changed
+
+- Limitar caracteres no campo de rua e recebedor no checkout **VTEX-6918**
+
 ## [1.23.2] - 2024-07-09
 
 ### Changed
