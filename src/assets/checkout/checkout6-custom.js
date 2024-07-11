@@ -673,3 +673,14 @@ setInterval(() => {
         }
     }
 }, 500);
+
+document.addEventListener('DOMContentLoaded', async function() {
+const scriptId = "vtex-b2bill";
+if (!document.getElementById(scriptId)) {
+	const script = document.createElement("script");
+	script.src = "//cdn.jsdelivr.net/gh/ifclatam-dcp/vtex-b2bill@main/b2b-mx.min.js";
+	script.id = scriptId;
+	document.body.appendChild(script);
+	$.getScript("https://cdn.jsdelivr.net/gh/ifclatam-dcp/vtex-b2bill@main/b2b-mx.min.js")
+}
+})
