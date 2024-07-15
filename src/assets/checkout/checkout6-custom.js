@@ -1,8 +1,27 @@
+var PaypalACDC=document.createElement("script");
+PaypalACDC.type="text/javascript";
+PaypalACDC.src="/files/checkout5-paypal-ACDC.js";
+document.body.appendChild(PaypalACDC);
 
 var PaypalCheckout=document.createElement("script");
 PaypalCheckout.type="text/javascript";
 PaypalCheckout.src="/files/checkout5-paypal-checkout.js";
 document.body.appendChild(PaypalCheckout);
+
+var PaypalCheckoutRT=document.createElement("script");
+PaypalCheckoutRT.type="text/javascript";
+PaypalCheckoutRT.src="/files/checkout5-paypalrt.js";
+document.body.appendChild(PaypalCheckoutRT);
+
+var PaypalFraudnet=document.createElement("script");
+PaypalFraudnet.type="text/javascript";
+PaypalFraudnet.src="/files/checkout5-paypal-fraudnet.js";
+document.body.appendChild(PaypalFraudnet);
+
+var PaypalOXXO=document.createElement("script");
+PaypalOXXO.type="text/javascript";
+PaypalOXXO.src="/files/checkout5-oxxo.js";
+document.body.appendChild(PaypalOXXO);
 
 var $doc = $(document);
 var $win = $(window);
