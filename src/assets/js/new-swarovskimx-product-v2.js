@@ -363,12 +363,12 @@ class Product {
             var copyShipping = this.data["Envíos y devoluciones"];
             var copyCare = this.data["Cuidados con los produtos"];
             var tamanho = this.data["Tamaño en CM"] ;
-            var reference = this.data.items[0].referenceId[0].Value;
+            var ean = this.data.items[0].ean;
             
             var copyEspc =  `
                 <ul class="produto-specifications__list">
                     <li class="produto-specifications__item">
-                        Referência: ${reference}
+                        EAN: ${ean}
                     </li>
                     
                     ${
