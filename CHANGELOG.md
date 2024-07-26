@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.26.2] - 2024-07-26
+### Changed
+- Possibility of filtering on the Sale page **AEV-864**
+- Ajuste nos Filtros de Depart/Categorias **AEV-889**
+
 ## [1.26.1] - 2024-07-23
 ### Changed
 - Alterado Referência da pdp para EAN **VTEX-7177**
