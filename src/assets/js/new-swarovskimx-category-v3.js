@@ -110,14 +110,37 @@ var newSwarovskiCategory = {
         <button class="box-filtro__close">x</button>
       </div>
     `
-    $(".box-filtro").each(function() {
-      var options = $(".opcoes", this).text().trim().length
-      
-      options == 0 ? $(this).hide() : null
-      if ($("ul li", this).length <= 1 && $('.ver-filtros', this).length == 0) {
-        $(this).hide()
-      }    
-    })
+    if($('body').hasClass('sale')) {
+      var filtersSale = ``
+
+      saleFilters.map(function(filter){
+        var filterOptions = '';
+        filter.children.map(function(children) {
+          filterOptions += `<li><a href="${children.link}" title="${children.name}">${children.name}</a></li>`;
+        })
+        filtersSale += `<div class="box-filtro checkbox filtro-${filter.name.replace(" ","_")}">\
+          <div class="sub-titulo">\
+            ${`<h3>${filter.name}</h3>`}
+          </div>\
+          <div class="opcoes">\
+            <ul>\
+              ${filterOptions}\
+              ${filter.link ? `<li><a href="${filter.link}" title="${filter.name}">${filter.name}</a></li>`: ""}\
+            </ul>\
+          </div>\
+        </div>`;
+      })
+      $("#admake-advanced-filter").append(filtersSale)
+    } else {
+      $(".box-filtro").each(function() {
+        var options = $(".opcoes", this).text().trim().length
+        
+        options == 0 ? $(this).hide() : null
+        if ($("ul li", this).length <= 1 && $('.ver-filtros', this).length == 0) {
+          $(this).hide()
+        }    
+      })
+    }
 
     $("#admake-advanced-filter").prepend(header)
     $(".categoria-resultado--filtro").addClass("loaded")
