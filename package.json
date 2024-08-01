@@ -11,33 +11,32 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@babel/core": "^7.25.2",
-    "@babel/preset-env": "^7.25.3",
+    "@babel/core": "^7.1.5",
+    "@babel/preset-env": "^7.1.5",
     "babel-core": "^6.26.3",
     "babel-preset-env": "^1.7.0",
     "browser-sync": "^2.23.6",
     "gulp": "^3.9.1",
-    "gulp-autoprefixer": "^7.0.1",
     "gulp-babel": "^8.0.0",
     "gulp-clean": "^0.3.2",
-    "gulp-concat": "^2.6.1",
     "gulp-copy": "^1.0.1",
-    "gulp-cssmin": "^0.2.0",
+    "gulp-concat": "^2.6.1",
     "gulp-imagemin": "^4.0.0",
     "gulp-jshint": "^2.1.0",
     "gulp-rename": "^1.4.0",
+    "gulp-autoprefixer": "^7.0.1",
     "gulp-sass": "^3.1.0",
+    "gulp-cssmin": "^0.2.0",
     "gulp-sourcemaps": "^2.6.5",
-    "gulp-terser": "^2.1.0",
     "gulp-uglify-es": "^2.0.0",
-    "gulp-vueify2": "^0.0.3",
     "jshint": "^2.9.6",
     "jshint-stylish": "^2.2.1",
-    "run-sequence": "^2.2.0"
+    "run-sequence": "^2.2.0",
+    "gulp-vueify2": "^0.0.3"
   },
   "dependencies": {
     "autoprefixer": "^6.5.4",
-    "gulp.spritesmith": "^6.13.1"
+    "gulp.spritesmith": "^6.9.0"
   },
   "engines": {
     "node": "11.5.0"
