@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.27.0] - 2024-09-01
+### Changed
+- Trocar EAN por referencia **VTEX-7498**
+
 ## [1.26.2] - 2024-07-26
 ### Changed
 - Possibility of filtering on the Sale page **AEV-864**
