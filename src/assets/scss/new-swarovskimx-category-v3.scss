@@ -339,7 +339,7 @@ body.collection{
                 opacity: 1;
                 height: auto;
                 overflow: initial;
-                z-index: 99999999;
+                z-index: 9;
             }
             @include mobile {
                 &:last-child {
