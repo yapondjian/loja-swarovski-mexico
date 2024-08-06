@@ -244,7 +244,7 @@ body.collection{
                                     display: block;
                                     white-space: nowrap;
                                     @include desktop {
-                                        @include propVw("font-size", 13);
+                                        @include propVw("font-size", 9);
                                     }
                                     @include mobile {
                                         font-size: 16px;
@@ -254,6 +254,7 @@ body.collection{
                                     &.current-order {
                                         color: $swan_black;
                                         background: url(https://swarovski.vteximg.com.br/arquivos/icon-check-sortby.svg) no-repeat right center;
+                                        background-size: 10%;
                                     }
                                 }
                             }
