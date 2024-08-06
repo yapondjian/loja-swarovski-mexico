@@ -25,7 +25,7 @@ header {
   }
 }
 .overlay {
-    z-index: 999;
+    z-index: 9;
     position: fixed;
     top: 0;
     left: 0;
@@ -70,6 +70,9 @@ body.collection{
 }
 .categoria {
     background: $swan_white;
+    #home-modal-container {
+        display: none !important;
+    }
     &-filtros {
         width: 100%;
         margin: 0 auto;
