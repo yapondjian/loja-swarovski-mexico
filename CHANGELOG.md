@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - ajuste em seletor de cidade **VTEX-7281**
 - correção icone e tamanho em ordernação **VTEX-7277**
 - Ajuste no link do qtd do icone de wishlist **VTEX-7276**
+- alinhamento em altura da shelf **VTEX-7274**
 
 ## [1.27.0] - 2024-09-01
 ### Changed
