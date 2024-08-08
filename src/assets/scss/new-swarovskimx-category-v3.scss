@@ -25,7 +25,7 @@ header {
   }
 }
 .overlay {
-    z-index: 999;
+    z-index: 9;
     position: fixed;
     top: 0;
     left: 0;
@@ -70,6 +70,9 @@ body.collection{
 }
 .categoria {
     background: $swan_white;
+    #home-modal-container {
+        display: none !important;
+    }
     &-filtros {
         width: 100%;
         margin: 0 auto;
@@ -241,7 +244,7 @@ body.collection{
                                     display: block;
                                     white-space: nowrap;
                                     @include desktop {
-                                        @include propVw("font-size", 13);
+                                        @include propVw("font-size", 9);
                                     }
                                     @include mobile {
                                         font-size: 16px;
@@ -251,6 +254,7 @@ body.collection{
                                     &.current-order {
                                         color: $swan_black;
                                         background: url(https://swarovski.vteximg.com.br/arquivos/icon-check-sortby.svg) no-repeat right center;
+                                        background-size: 10%;
                                     }
                                 }
                             }
@@ -339,7 +343,7 @@ body.collection{
                 opacity: 1;
                 height: auto;
                 overflow: initial;
-                z-index: 99999999;
+                z-index: 9;
             }
             @include mobile {
                 &:last-child {
@@ -1042,3 +1046,4 @@ a.button-filtrar {
 .categoria-resultado--filtro #admake-advanced-filter > div[class*="filtro-"]{
     display:block !important;
 }
+

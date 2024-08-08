@@ -371,7 +371,7 @@ let newSwarovskiHeader = {
 
   },
   minicartEvents: function () {
-    $('.sy-header__nav--cart, .sy-header__mobile--cart').on('click', function () {
+    $('.sy-header__nav--group > .sy-header__nav--cart, .sy-header__mobile--cart').on('click', function () {
 
       var _this = $(this);
       var _toggle = $('.cart__box, .sy-header, .overlay-minicart');

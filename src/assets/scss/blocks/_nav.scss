@@ -22,7 +22,7 @@
         width: 100%;
         max-width: 500px;
         height: 100vh;
-        z-index: 50;
+        z-index: 99999;
         margin-top: 0;
         padding: 0;
         overflow: auto;
@@ -291,7 +291,7 @@
             opacity: 0;
             visibility: hidden;
             padding: 20px 0 0;
-            z-index: 20;
+            z-index: 99999;
 
             @include mobile {
                 margin-top: 0;
