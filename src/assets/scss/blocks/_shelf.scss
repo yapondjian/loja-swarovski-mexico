@@ -523,6 +523,10 @@
         min-height: 260px;
     }
 
+    @include tablet {
+        min-height: 350px;
+    }
+
     &__model-shot {
         position: absolute;
         width: 100%;

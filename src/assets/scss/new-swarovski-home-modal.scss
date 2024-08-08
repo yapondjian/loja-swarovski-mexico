@@ -186,3 +186,7 @@
       display: none;
   }
 }
+
+.sy-header__nav--menu .menu-second-level-drop {
+  z-index: 99999 !important;
+}
