@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.28.0] - 2024-08-08
+### Changed
 - ajuste do z-index do filtro **VTEX-7496**
 - ajuste em tamanho da busca (altura) **VTEX-7289**
 - ajuste em na sobreposição do filtro + modal plp **VTEX-7283**
