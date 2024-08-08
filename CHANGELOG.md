@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 - ajuste do z-index do filtro **VTEX-7496**
+- ajuste em tamanho da busca (altura) **VTEX-7289**
 
 ## [1.27.0] - 2024-09-01
 ### Changed
