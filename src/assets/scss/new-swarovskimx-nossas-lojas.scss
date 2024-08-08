@@ -1,6 +1,10 @@
 @import "config";
 
 .store-locator {
+    #home-modal-container {
+        display: none !important;
+    }
+    
     #content {
         width: 100%;
     }
