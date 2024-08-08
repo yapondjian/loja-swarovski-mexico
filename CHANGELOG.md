@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.29.0] - 2024-08-08
+### Changed
+- Trocar o VALOR de referencia por EAN e manter o titulo como referencia  **VTEX-7735**
+
+
 ## [1.28.0] - 2024-08-08
 ### Changed
 - ajuste do z-index do filtro **VTEX-7496**
