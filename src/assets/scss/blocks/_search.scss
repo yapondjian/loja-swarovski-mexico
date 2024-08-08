@@ -55,6 +55,15 @@
         @include mobile {
             padding: 0;
         }
+
+        @media (max-height: 600px) {
+            overflow: auto;
+            height: 200px;
+
+            .features-primary {
+                margin-right: 10px;
+            }
+        }
     }
 
     .header-search--group {
