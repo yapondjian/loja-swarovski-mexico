@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.29.2] - 2024-08-13
+### Changed
+- Ajuste altura do banner para não cortar o banner **VTEX-7812**
+
 ## [1.29.1] - 2024-08-13
 ### Changed
 - Ajuste css do modal **VTEX-7825**

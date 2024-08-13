@@ -1047,3 +1047,9 @@ a.button-filtrar {
     display:block !important;
 }
 
+@media(min-width:1501px){
+    body.hotfashion header.sy-header{
+        min-height: 520px;
+        background-position: bottom right;
+    }
+}
