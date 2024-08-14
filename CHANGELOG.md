@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.27.0] - 2024-09-01
+### Changed
+- Trocar EAN por referencia **VTEX-7498**
+
+## [1.26.2] - 2024-07-26
+### Changed
+- Possibility of filtering on the Sale page **AEV-864**
+- Ajuste nos Filtros de Depart/Categorias **AEV-889**
+
+## [1.26.1] - 2024-07-23
+### Changed
+- Alterado Referência da pdp para EAN **VTEX-7177**
+
+## [1.26.0] - 2024-07-13
+### Changed
+- ACDC integração paypal, inclusão de novos meios de pagamento **VTEX-6756**
+
+## [1.25.0] - 2024-07-12
+
+### Changed
+- Implementação fatura automática **VTEX-6994**
+- ACDC integração paypal **VTEX-6756**
+
 ## [1.24.0] - 2024-07-11
 
 ### Changed
