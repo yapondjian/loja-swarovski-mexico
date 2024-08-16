@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.29.3] - 2024-08-14
+### Changed
+- botao flutuando mobile PDP **AEV-553**
+
 ## [1.29.2] - 2024-08-13
 ### Changed
 - Ajuste altura do banner para não cortar o banner **VTEX-7812**
