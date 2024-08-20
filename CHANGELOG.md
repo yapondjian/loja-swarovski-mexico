@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.29.5] - 2024-08-20
+### Changed
+- Checkout - Versiona alterações conector paypal **VTEX-8027**
+
 ## [1.29.3] - 2024-08-14
 ### Changed
 - botao flutuando mobile PDP **AEV-553**
