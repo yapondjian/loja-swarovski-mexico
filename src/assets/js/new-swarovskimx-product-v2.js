@@ -486,12 +486,17 @@ class Product {
         })
     }
     discount() {
-        $('.produto-container--info .skuListPrice').each(function() {
-            let oldPrice = +$(".skuListPrice").text().trim().replace("$ ","").replace(",","").replace(".","");
-            let newPrice = +$(".skuBestPrice").text().trim().replace("$ ","").replace(",","").replace(".","");
-            let percentage = parseFloat(((oldPrice - newPrice) / oldPrice) * 100);
-            percentage = Math.round(percentage);
-            $('<div class="percentage">-' + percentage + '% |</div>').insertBefore($(this));
+        $('.produto-container--info').each(function() {
+            $(this).find(".skuBestPrice span[style*='display: none']").remove();
+            $(this).find(".skuListPrice span[style*='display: none']").remove();
+            let oldPrice = +$(this).find(".skuListPrice").text().trim().replace("$ ","").replace(/[\.,]/g, '');
+            let newPrice = +$(this).find(".skuBestPrice").text().trim().replace("$ ","").replace(/[\.,]/g, '');
+        
+            if (oldPrice > 0 && newPrice > 0) {
+                let percentage = ((oldPrice - newPrice) / oldPrice) * 100;
+                percentage = parseFloat(percentage.toFixed(2));
+                $('<div class="percentage">-' + percentage + '% |</div>').insertBefore($(this).find(".skuListPrice"));
+            }
         });
     }
     setNameBox(){
