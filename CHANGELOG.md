@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
-## [1.29.5] - 2024-08-22
+## [1.30.0] - 2024-08-22
 ### Changed
 - Ajuste porcentagem vindo NAN na PDP **VTEX-8007**
 
