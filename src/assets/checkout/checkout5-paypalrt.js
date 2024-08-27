@@ -1,18 +1,24 @@
 //VARIABLES DE CONFIGURACION
-var paypal_rt_paymentname = "PayPal"
-var paypal_sdk_clientID = "AcaKIzOwnWKq_oWmZZ_hzvoWllocWFEfmgYA2LsU0tGDG6HaAgMoKGnhdupdYDaSsy6SPLf9J0Z_Rr"
+var paypal_rt_paymentname = "PayPal";
+var paypal_sdk_clientID = "AcaKIzOwnWKq__oWmZZ_hzvoWllocWFEfmgYA2LsU0tGDG6HaAgMoKGnhdupdYDaSsy6SPLf9J0Z_Rr_";
+//[ALERT][IMPORTANT] !!!!! please put: SANDBOX or PRODUCTION in PAYPAL_MODE constant
+const PAYPAL_MODE = "PRODUCTION";
 
-var paypalscript = document.createElement('script');
-    paypalscript.type = 'text/javascript';
-    paypalscript.src = 'https://www.paypal.com/sdk/js?client-id='+ paypal_sdk_clientID + '&vault=true&locale=es_MX';
-    document.body.appendChild(paypalscript);
 
-let current_lenguage, terminosRT
-let noRTCardsFlag = false
+var paypalscript = document.createElement("script");
+paypalscript.type = "text/javascript";
+paypalscript.src =
+  "https://www.paypal.com/sdk/js?client-id=" +
+  paypal_sdk_clientID +
+  "&vault=true&locale=es_MX&commit=false";
+document.body.appendChild(paypalscript);
 
-var PayPalRTBody
+let current_lenguage, terminosRT;
+let noRTCardsFlag = false;
 
-const stylerange = document.createRange()
+var PayPalRTBody;
+
+const stylerange = document.createRange();
 const stylefrag = stylerange.createContextualFragment(` 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
@@ -250,134 +256,189 @@ const stylefrag = stylerange.createContextualFragment(`
           font-weight: normal !important;
       }
     </style>
-`)
+`);
 
-function terminosCondicionesRT(){
-  let RTInterval
-  if(terminosRT && terminosRT != "" && terminosRT != null){
-      setTimeout(() => {
-          if($("#payment-group-PayPalRTPaymentGroup").length){
-              if($("#payment-group-PayPalRTPaymentGroup").hasClass("payment-group-item active")){
-                  $("#block-button").addClass("custom-paypal-rt");
-                  $("#payment-data-submit").addClass("custom-paypal-rt");
-                  $('[data-bind="fadeVisible: !window.router.sac.isActive() && window.paymentData.isPaymentButtonVisible(), click: submit, disable: window.checkout.disablePaymentButton"]').addClass("custom-paypal-rt");
-              }else{
-                  $("#block-button").removeClass("custom-paypal-rt");
-                  $("#payment-data-submit").removeClass("custom-paypal-rt");
-                  $('[data-bind="fadeVisible: !window.router.sac.isActive() && window.paymentData.isPaymentButtonVisible(), click: submit, disable: window.checkout.disablePaymentButton"]').removeClass("custom-paypal-rt");
-                  $(".payment-confirmation-wrap").show()
-                }
-              if(noRTCardsFlag == true){
-                setTimeout(() => {
-                  if($("#payment-group-PayPalRTPaymentGroup").hasClass("payment-group-item active")){
-                    $('.payment-confirmation-wrap').hide()
-                  }
-                }, 1000);
-              }else{
-                setTimeout(() => {
-                  if($("#payment-group-PayPalRTPaymentGroup").hasClass("payment-group-item active")){
-                    $('.payment-confirmation-wrap').show()
-                  }
-                }, 1000);
-              }
-          }
-        if(RTInterval) clearInterval(RTInterval)
-      }, 1000);
-  }else{
-    let passes = 0
-    RTInterval = setInterval(()=>{
-      if(passes >= 10){
-        clearInterval(RTInterval)
+function terminosCondicionesRT() {
+  let RTInterval;
+  if (terminosRT && terminosRT != "" && terminosRT != null) {
+    setTimeout(() => {
+      if ($("#payment-group-PayPalRTPaymentGroup").length) {
+        if (
+          $("#payment-group-PayPalRTPaymentGroup").hasClass(
+            "payment-group-item active"
+          )
+        ) {
+          $("#block-button").addClass("custom-paypal-rt");
+          $("#payment-data-submit").addClass("custom-paypal-rt");
+          $(
+            '[data-bind="fadeVisible: !window.router.sac.isActive() && window.paymentData.isPaymentButtonVisible(), click: submit, disable: window.checkout.disablePaymentButton"]'
+          ).addClass("custom-paypal-rt");
+        } else {
+          $("#block-button").removeClass("custom-paypal-rt");
+          $("#payment-data-submit").removeClass("custom-paypal-rt");
+          $(
+            '[data-bind="fadeVisible: !window.router.sac.isActive() && window.paymentData.isPaymentButtonVisible(), click: submit, disable: window.checkout.disablePaymentButton"]'
+          ).removeClass("custom-paypal-rt");
+          $(".payment-confirmation-wrap").show();
+        }
+        if (noRTCardsFlag == true) {
+          setTimeout(() => {
+            if (
+              $("#payment-group-PayPalRTPaymentGroup").hasClass(
+                "payment-group-item active"
+              )
+            ) {
+              $(".payment-confirmation-wrap").hide();
+            }
+          }, 1000);
+        } else {
+          setTimeout(() => {
+            if (
+              $("#payment-group-PayPalRTPaymentGroup").hasClass(
+                "payment-group-item active"
+              )
+            ) {
+              $(".payment-confirmation-wrap").show();
+            }
+          }, 1000);
+        }
       }
-      if($("#payment-group-PayPalRTPaymentGroup").hasClass("active")){
-        $('.payment-confirmation-wrap').hide()
-        passes ++
-      }else{
-        $('.payment-confirmation-wrap').show()
-        clearInterval(RTInterval)
+      if (RTInterval) clearInterval(RTInterval);
+    }, 1000);
+  } else {
+    let passes = 0;
+    RTInterval = setInterval(() => {
+      if (passes >= 10) {
+        clearInterval(RTInterval);
       }
-    },500)
-      return null
+      if ($("#payment-group-PayPalRTPaymentGroup").hasClass("active")) {
+        $(".payment-confirmation-wrap").hide();
+        passes++;
+      } else {
+        $(".payment-confirmation-wrap").show();
+        clearInterval(RTInterval);
+      }
+    }, 500);
+    return null;
   }
 }
 
-function is_not_loggedin(){
+function is_not_loggedin() {
   var PaypalRTNLSubtitle = document.createElement("p");
-  PaypalRTNLSubtitle.classList.add('payment-paypal-subtitle')
-  PaypalRTNLSubtitle.innerHTML = current_lenguage.message10
+  PaypalRTNLSubtitle.classList.add("payment-paypal-subtitle");
+  PaypalRTNLSubtitle.innerHTML = current_lenguage.message10;
   var PaypalRTNLUl = document.createElement("ul");
-  PaypalRTNLUl.classList.add('payment-paypal-benefits')
-  PaypalRTNLUl.classList.add('unstyled')
-  PaypalRTNLUl.classList.add('row-fluid')
-  PaypalRTNLUl.innerHTML = '<li class="payment-paypal-benefit payment-paypal-benefit-protection span4"><p class="payment-paypal-benefit-title">'+ current_lenguage.message11 +'</p><p class="payment-paypal-benefit-description">'+ current_lenguage.message12 +'</p></li><li class="payment-paypal-benefit payment-paypal-benefit-easy span4"><p class="payment-paypal-benefit-title">'+ current_lenguage.message13 +'</p><p class="payment-paypal-benefit-description">'+ current_lenguage.message14 +'</p></li><li class="payment-paypal-benefit payment-paypal-benefit-safe span4"><p class="payment-paypal-benefit-title">'+ current_lenguage.message15 +'</p><p class="payment-paypal-benefit-description">'+ current_lenguage.message16 +'</p></li>'
+  PaypalRTNLUl.classList.add("payment-paypal-benefits");
+  PaypalRTNLUl.classList.add("unstyled");
+  PaypalRTNLUl.classList.add("row-fluid");
+  PaypalRTNLUl.innerHTML =
+    '<li class="payment-paypal-benefit payment-paypal-benefit-protection span4"><p class="payment-paypal-benefit-title">' +
+    current_lenguage.message11 +
+    '</p><p class="payment-paypal-benefit-description">' +
+    current_lenguage.message12 +
+    '</p></li><li class="payment-paypal-benefit payment-paypal-benefit-easy span4"><p class="payment-paypal-benefit-title">' +
+    current_lenguage.message13 +
+    '</p><p class="payment-paypal-benefit-description">' +
+    current_lenguage.message14 +
+    '</p></li><li class="payment-paypal-benefit payment-paypal-benefit-safe span4"><p class="payment-paypal-benefit-title">' +
+    current_lenguage.message15 +
+    '</p><p class="payment-paypal-benefit-description">' +
+    current_lenguage.message16 +
+    "</p></li>";
   var PayPalRTNLFoottext = document.createElement("p");
-  PayPalRTNLFoottext.classList.add('payment-paypal-postscript')
-  PayPalRTNLFoottext.classList.add('row-fluid')
-  PayPalRTNLFoottext.style.marginTop = "25px"
-  PayPalRTNLFoottext.innerHTML = '<span class="span9">'+ current_lenguage.message17 +'</span>'
+  PayPalRTNLFoottext.classList.add("payment-paypal-postscript");
+  PayPalRTNLFoottext.classList.add("row-fluid");
+  PayPalRTNLFoottext.style.marginTop = "25px";
+  PayPalRTNLFoottext.innerHTML =
+    '<span class="span9">' + current_lenguage.message17 + "</span>";
   var PaypalRTNLHideButton = document.createElement("button");
-  PaypalRTNLHideButton.setAttribute("id", "PaypalInit")
-  PaypalRTNLHideButton.innerHTML = current_lenguage.message18
-  PaypalRTNLHideButton.classList.add('login-button')
-  PaypalRTNLHideButton.setAttribute("type","button")
+  PaypalRTNLHideButton.setAttribute("id", "PaypalInit");
+  PaypalRTNLHideButton.innerHTML = current_lenguage.message18;
+  PaypalRTNLHideButton.classList.add("login-button");
+  PaypalRTNLHideButton.setAttribute("type", "button");
   PaypalRTNLHideButton.onclick = function () {
-    vtexid.start()
+    vtexid.start();
   };
-  
-  PaypalRTNLHideButton.setAttribute("style", "display:none;")
-  $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(PaypalRTNLSubtitle);
-  $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(PaypalRTNLUl);
-  $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(PayPalRTNLFoottext);
-  $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(PaypalRTNLHideButton);
+
+  PaypalRTNLHideButton.setAttribute("style", "display:none;");
+  $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(
+    PaypalRTNLSubtitle
+  );
+  $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(
+    PaypalRTNLUl
+  );
+  $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(
+    PayPalRTNLFoottext
+  );
+  $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(
+    PaypalRTNLHideButton
+  );
 }
 
 async function buildForm() {
-  let a = await getBillingAgreements()
-  document.getElementById("table").innerHTML="";
-  if (a.hasOwnProperty('tokens') && a.tokens.length > 0 ){
-  noRTCardsFlag = false
-  terminosCondicionesRT()
-  for (let index = 0; index < a.tokens.length; index++) {
-    let trash = document.createRange()
-    let trashIcon = trash.createContextualFragment(` 
+  let a = await getBillingAgreements();
+  document.getElementById("table").innerHTML = "";
+  if (a.hasOwnProperty("tokens") && a.tokens.length > 0) {
+    noRTCardsFlag = false;
+    terminosCondicionesRT();
+    for (let index = 0; index < a.tokens.length; index++) {
+      let trash = document.createRange();
+      let trashIcon = trash.createContextualFragment(` 
       <svg fill="#90A0A0" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" width="24px" height="24px"><path d="M 10 2 L 9 3 L 4 3 L 4 5 L 5 5 L 5 20 C 5 20.522222 5.1913289 21.05461 5.5683594 21.431641 C 5.9453899 21.808671 6.4777778 22 7 22 L 17 22 C 17.522222 22 18.05461 21.808671 18.431641 21.431641 C 18.808671 21.05461 19 20.522222 19 20 L 19 5 L 20 5 L 20 3 L 15 3 L 14 2 L 10 2 z M 7 5 L 17 5 L 17 20 L 7 20 L 7 5 z M 9 7 L 9 18 L 11 18 L 11 7 L 9 7 z M 13 7 L 13 18 L 15 18 L 15 7 L 13 7 z"/></svg>
-    `)
-    let TR = document.createElement("tr");let TRSelect = document.createElement("tr");let TDSelect = document.createElement("td");let TDInput = document.createElement("td");let TDEmail = document.createElement("td");let TDToken = document.createElement("td");let TDTrash = document.createElement("td");let IN = document.createElement("input");let LA = document.createElement("label");let DI= document.createElement("div")
-    IN.type = "radio"
-    IN.name = "payment"
-    IN.id = "payment" + index
-    LA.htmlFor = "payment" + index
-    LA.innerText = a.tokens[index].email
-    LA.className = "paypal-email-text"
-    DI.setAttribute('data-email', a.tokens[index].email)
-    IN.setAttribute('data-email', a.tokens[index].email)
-    DI.setAttribute('onClick','cancelBillingAgreement(this.getAttribute("data-email"));')
-    IN.setAttribute('onClick','postFinancialOptionsWithRetry(this.getAttribute("data-email"));updateSelectedInfo(this.getAttribute("data-email")),document.getElementById("paypal-buy-container").classList.remove("no-show");')
-    DI.appendChild(trashIcon)
-    TDTrash.append(DI)
-    TDInput.appendChild(IN)
-    TDEmail.appendChild(LA)
-    TR.appendChild(TDInput)
-    TR.appendChild(TDEmail)
-    TR.appendChild(TDTrash)
-    TDSelect.id = "select" + a.tokens[index].email
-    TDSelect.className = "TRSelect"
-    TDSelect.colSpan = 3
-    TRSelect.appendChild(TDSelect)
-    document.getElementById("table").appendChild(TR)
-    document.getElementById("table").appendChild(TRSelect)
-  }
-  document.getElementById("main-paypal").classList.remove("no-show");
-  document.getElementById("paypal-loading").classList.add("no-show");
-  document.getElementById("no-contracts-paypal").classList.add("no-show")
-  document.getElementById("no-contract-text-main").classList.remove("no-show");
-  document.getElementById("select-token-text").classList.remove("no-show");
-  document.getElementById("new-contract-paypal").classList.remove("no-show");
-  document.getElementById("no-contract-paypal").classList.add("no-show");
-  createBillingAgreement()
-  check_if_selected(a)
-  }else{
-    noRTCardsFlag = true
+    `);
+      let TR = document.createElement("tr");
+      let TRSelect = document.createElement("tr");
+      let TDSelect = document.createElement("td");
+      let TDInput = document.createElement("td");
+      let TDEmail = document.createElement("td");
+      let TDToken = document.createElement("td");
+      let TDTrash = document.createElement("td");
+      let IN = document.createElement("input");
+      let LA = document.createElement("label");
+      let DI = document.createElement("div");
+      IN.type = "radio";
+      IN.name = "payment";
+      IN.id = "payment" + index;
+      LA.htmlFor = "payment" + index;
+      LA.innerText = a.tokens[index].email;
+      LA.className = "paypal-email-text";
+      DI.setAttribute("data-email", a.tokens[index].email);
+      IN.setAttribute("data-email", a.tokens[index].email);
+      DI.setAttribute(
+        "onClick",
+        'cancelBillingAgreement(this.getAttribute("data-email"));'
+      );
+      IN.setAttribute(
+        "onClick",
+        'postFinancialOptionsWithRetry(this.getAttribute("data-email"));updateSelectedInfo(this.getAttribute("data-email")),document.getElementById("paypal-buy-container").classList.remove("no-show");'
+      );
+      DI.appendChild(trashIcon);
+      TDTrash.append(DI);
+      TDInput.appendChild(IN);
+      TDEmail.appendChild(LA);
+      TR.appendChild(TDInput);
+      TR.appendChild(TDEmail);
+      TR.appendChild(TDTrash);
+      TDSelect.id = "select" + a.tokens[index].email;
+      TDSelect.className = "TRSelect";
+      TDSelect.colSpan = 3;
+      TRSelect.appendChild(TDSelect);
+      document.getElementById("table").appendChild(TR);
+      document.getElementById("table").appendChild(TRSelect);
+    }
+    document.getElementById("main-paypal").classList.remove("no-show");
+    document.getElementById("paypal-loading").classList.add("no-show");
+    document.getElementById("no-contracts-paypal").classList.add("no-show");
+    document
+      .getElementById("no-contract-text-main")
+      .classList.remove("no-show");
+    document.getElementById("select-token-text").classList.remove("no-show");
+    document.getElementById("new-contract-paypal").classList.remove("no-show");
+    document.getElementById("no-contract-paypal").classList.add("no-show");
+    createBillingAgreement();
+    check_if_selected(a);
+  } else {
+    noRTCardsFlag = true;
     document.getElementById("main-paypal").classList.remove("no-show");
     document.getElementById("no-contracts-paypal").classList.remove("no-show");
     document.getElementById("paypal-loading").classList.add("no-show");
@@ -386,67 +447,126 @@ async function buildForm() {
     document.getElementById("paypal-buy-container").classList.add("no-show");
     document.getElementById("new-contract-paypal").classList.add("no-show");
     document.getElementById("no-contract-paypal").classList.remove("no-show");
-    createBillingAgreement()
-    terminosCondicionesRT()
-    $("#payment-data-submit").hide()
+    createBillingAgreement();
+    terminosCondicionesRT();
+    $("#payment-data-submit").hide();
   }
-
 }
 
 async function getBillingAgreements() {
-  let client_email = vtexjs.checkout.orderForm.clientProfileData.email
-  billing = await fetch(`/api/io/_v/paypalstore.payment-provider/v0/payments/billingAgreement/`+client_ID+"?email="+client_email, {
+  let client_email = vtexjs.checkout.orderForm.clientProfileData.email;
+  billing = await fetch(
+    `/api/io/_v/paypalstore.payment-provider/v0/billingAgreement/` +
+    client_ID +
+    "?email=" +
+    client_email,
+    {
       method: "GET",
-      redirect: "follow"
-    })
-    .then(response => response.json())
-    .catch(error => console.log("error",error));
-    return billing
+      redirect: "follow",
+    }
+  )
+    .then((response) => response.json())
+    .catch((error) => console.log("error", error));
+  return billing;
 }
-
-function nativeVTEXPromos(){
-  if(vtexjs?.checkout?.orderForm && vtexjs?.checkout?.orderForm?.ratesAndBenefitsData?.rateAndBenefitsIdentifiers){
-    let offerings = vtexjs?.checkout?.orderForm?.ratesAndBenefitsData?.rateAndBenefitsIdentifiers
-    let offeringsArray = []
-    offerings.forEach(offer => {
-      if(offer.id){
-        offeringsArray.push({id: offer.id})
+async function getBillingAgreementsExternal() {
+  const client_email = vtexjs.checkout.orderForm.clientProfileData.email;
+  billing = await fetch(
+    `/api/io/_v/paypalstore.payment-provider/v1/billingAgreementsExternal/${client_email}`,
+    {
+      method: "GET",
+      redirect: "follow",
+    }
+  )
+    .then(async (response) => {
+      const dataBilling = await response.json();
+      return [dataBilling, false];
+    })
+    .catch((error) => [{}, true]);
+  return billing;
+}
+function nativeVTEXPromos() {
+  if (
+    vtexjs?.checkout?.orderForm &&
+    vtexjs?.checkout?.orderForm?.ratesAndBenefitsData
+      ?.rateAndBenefitsIdentifiers
+  ) {
+    let offerings =
+      vtexjs?.checkout?.orderForm?.ratesAndBenefitsData
+        ?.rateAndBenefitsIdentifiers;
+    let offeringsArray = [];
+    offerings.forEach((offer) => {
+      if (offer.id) {
+        offeringsArray.push({ id: offer.id });
       }
     });
-    return offeringsArray
-  }else{
-    return []
+    return offeringsArray;
+  } else {
+    return [];
   }
 }
 
+// Only get Token
+function getTokenByEmail(data, email) {
+  for (let i = 0; i < data.length; i++) {
+    if (data[i].email === email) {
+      return data[i].token;
+    }
+  }
+  return null; // Devuelve null si no se encuentra el email
+}
+
 async function postFinancialOptionsWithRetry(email) {
-  let native_promos = nativeVTEXPromos();
+  // let native_promos = nativeVTEXPromos();
+
+
   let price = vtexjs.checkout.orderForm.value;
   let country = vtexjs.checkout.orderForm.storePreferencesData.countryCode;
   let currency = vtexjs.checkout.orderForm.storePreferencesData.currencyCode;
-  let emailUser = vtexjs?.checkout?.orderForm?.clientProfileData?.email;
-
-  const fetchDataWithRetry = async (retryCount = 3) => {
+  const basicAuth = btoa(`${paypal_sdk_clientID}:`);
+  const fetchDataWithRetry = async (retryCount = 5) => {
     const controller = new AbortController();
 
     for (let attempt = 1; attempt <= retryCount; attempt++) {
       try {
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+        const [dataBilling, errorBilling] =
+          await getBillingAgreementsExternal();
 
-        const response = await fetch(`/api/io/_v/paypalstore.payment-provider/v0/payments/financialOptions`, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({
-            msiEmail: email,
-            clientProfileId: client_ID,
-            amount: price,
-            currency: currency,
-            country: country,
-            email: emailUser,
-            ratesAndPromotions: native_promos,
-          }),
-          signal: controller.signal,
-        });
+        const token = getTokenByEmail(dataBilling.tokens, email);
+        console.log("dataBilling ::::", token)
+        if (errorBilling) {
+          throw new Error(`HTTP error! getBillingAgreementsExternal`);
+        }
+        if (!dataBilling.tokens[0].token) {
+          throw new Error(`Doesn't exists the billingAgreementId`);
+        }
+        const PAYPAL_ENVIRONMENT =
+          PAYPAL_MODE === "PRODUCTION"
+            ? "https://api.paypal.com"
+            : "https://api.sandbox.paypal.com";
+        const response = await fetch(
+          `${PAYPAL_ENVIRONMENT}/v1/credit/calculated-financing-options`,
+          {
+            method: "POST",
+            headers: { Authorization: `Basic ${basicAuth}` },
+            redirect: "follow",
+            body: JSON.stringify({
+              financing_country_code: ISO3toISO2(country),
+              transaction_amount: {
+                value: String(price / 100),
+                currency_code: currency,
+              },
+              funding_instrument: {
+                type: "BILLING_AGREEMENT",
+                billing_agreement: {
+                  billing_agreement_id: token,
+                },
+              },
+            }),
+            signal: controller.signal,
+          }
+        );
 
         clearTimeout(timeoutId);
 
@@ -455,18 +575,28 @@ async function postFinancialOptionsWithRetry(email) {
         }
 
         const financialOp = await response.json();
+        const mappedOptions =
+          financialOp?.financing_options[0].qualifying_financing_options.map(
+            (option) => ({
+              term: option.credit_financing.term,
+              interval_duration: option.credit_financing.interval_duration,
+            })
+          );
         let ms_config_acdc = await msi_config_acdc();
-        updateOptionsMSI(email, financialOp, ms_config_acdc);
+        updateOptionsMSI(email, { options: mappedOptions }, ms_config_acdc);
         return financialOp;
       } catch (error) {
-        console.error(`Error posting financial options (attempt ${attempt}):`, error);
+        console.error(
+          `Error posting financial options (attempt ${attempt}):`,
+          error
+        );
 
         if (attempt < retryCount) {
           await new Promise((resolve) => setTimeout(resolve, 500));
         } else {
-            let ms_config_acdc = await msi_config_acdc();
-            updateOptionsMSI(email, [], ms_config_acdc);
-            return [];
+          let ms_config_acdc = await msi_config_acdc();
+          updateOptionsMSI(email, [], ms_config_acdc);
+          return [];
         }
       }
     }
@@ -474,7 +604,6 @@ async function postFinancialOptionsWithRetry(email) {
 
   return fetchDataWithRetry();
 }
-
 
 async function msi_config_acdc() {
   const fetchData = async () => {
@@ -489,7 +618,7 @@ async function msi_config_acdc() {
       };
 
       const response = await fetch(
-        "/api/io/_v/paypalstore.payment-provider/v0/payments/store-msi-config",
+        "/api/io/_v/paypalstore.payment-provider/v0/store-msi-config",
         requestOptions
       );
 
@@ -506,382 +635,442 @@ async function msi_config_acdc() {
   return msi_cards;
 }
 
-function updateOptionsMSI(email,terms,ms_config_rt){
-  $( "#msi-select" ).remove();
-  $( "#msi-text" ).remove();
-  if (
-    ms_config_rt?.data?.enablemsi != true &&
-    terms?.options?.length >= 1
-  ) {
-    let PS = document.createElement('p')
-    PS.className = "msi-text"
-    PS.id = "msi-text"
-    let SE = document.createElement('select')
-    let DOP = document.createElement('option')
-    PS.innerHTML = current_lenguage.message20
-    SE.id = "msi-select"
+function updateOptionsMSI(email, terms, ms_config_rt) {
+  $("#msi-select").remove();
+  $("#msi-text").remove();
+  if (ms_config_rt?.data?.enablemsi != true && terms?.options?.length >= 1) {
+    let PS = document.createElement("p");
+    PS.className = "msi-text";
+    PS.id = "msi-text";
+    let SE = document.createElement("select");
+    let DOP = document.createElement("option");
+    PS.innerHTML = current_lenguage.message20;
+    SE.id = "msi-select";
     DOP.value = 1;
-    DOP.innerHTML = current_lenguage.message21
-    DOP.setAttribute('data-term', terms.options[0].interval_duration)
-/*     DOP.setAttribute("hidden", "hidden");
- */    SE.setAttribute('data-email', email)
-    SE.setAttribute('data-default-term', terms.options[0].interval_duration)
-    SE.setAttribute('onChange','updateSelectedInfo(this.getAttribute("data-email"),this.value);')
+    DOP.innerHTML = current_lenguage.message21;
+    DOP.setAttribute("data-term", terms.options[0].interval_duration);
+    /*     DOP.setAttribute("hidden", "hidden");
+     */ SE.setAttribute("data-email", email);
+    SE.setAttribute("data-default-term", terms.options[0].interval_duration);
+    SE.setAttribute(
+      "onChange",
+      'updateSelectedInfo(this.getAttribute("data-email"),this.value);'
+    );
     SE.appendChild(DOP);
     const orderFormValue = vtexjs?.checkout?.orderForm?.value;
     terms.options.slice(1).forEach((option, index) => {
       if (true) {
-        let OP = document.createElement('option')
+        let OP = document.createElement("option");
         OP.value = option.term;
         OP.innerHTML = option.term + " " + current_lenguage.message22;
-        OP.setAttribute('data-term',option.interval_duration)
+        OP.setAttribute("data-term", option.interval_duration);
         SE.appendChild(OP);
-        document.getElementById("select"+email).append(PS)
-        document.getElementById("select"+email).append(SE)
+        document.getElementById("select" + email).append(PS);
+        document.getElementById("select" + email).append(SE);
       }
     });
-  } else if (ms_config_rt?.data?.enablemsi == true &&
-    terms?.options?.length >= 1) {
-    let PS = document.createElement('p')
-    PS.className = "msi-text"
-    PS.id = "msi-text"
-    let SE = document.createElement('select')
-    let DOP = document.createElement('option')
-    PS.innerHTML = current_lenguage.message20
-    SE.id = "msi-select"
+  } else if (
+    ms_config_rt?.data?.enablemsi == true &&
+    terms?.options?.length >= 1
+  ) {
+    let PS = document.createElement("p");
+    PS.className = "msi-text";
+    PS.id = "msi-text";
+    let SE = document.createElement("select");
+    let DOP = document.createElement("option");
+    PS.innerHTML = current_lenguage.message20;
+    SE.id = "msi-select";
     DOP.value = 1;
-    DOP.innerHTML = current_lenguage.message21
-    DOP.setAttribute('data-term', terms.options[0].interval_duration)
+    DOP.innerHTML = current_lenguage.message21;
+    DOP.setAttribute("data-term", terms.options[0].interval_duration);
     /* DOP.setAttribute("hidden", "hidden"); */
-    SE.setAttribute('data-email', email)
-    SE.setAttribute('data-default-term', terms.options[0].interval_duration)
-    SE.setAttribute('onChange','updateSelectedInfo(this.getAttribute("data-email"),this.value);')
+    SE.setAttribute("data-email", email);
+    SE.setAttribute("data-default-term", terms.options[0].interval_duration);
+    SE.setAttribute(
+      "onChange",
+      'updateSelectedInfo(this.getAttribute("data-email"),this.value);'
+    );
     SE.appendChild(DOP);
     const orderFormValue = vtexjs?.checkout?.orderForm?.value;
     terms.options.slice(1).forEach((option, index) => {
       const configMatch = ms_config_rt.data.config.some((config) => {
-        return option.term === config.term && orderFormValue > (config.amount*100);
+        return (
+          option.term === config.term && orderFormValue > config.amount * 100
+        );
       });
       if (configMatch) {
-        let OP = document.createElement('option')
+        let OP = document.createElement("option");
         OP.value = option.term;
         OP.innerHTML = option.term + " " + current_lenguage.message22;
-        OP.setAttribute('data-term',option.interval_duration)
+        OP.setAttribute("data-term", option.interval_duration);
         SE.appendChild(OP);
-        document.getElementById("select"+email).append(PS)
-        document.getElementById("select"+email).append(SE)
+        document.getElementById("select" + email).append(PS);
+        document.getElementById("select" + email).append(SE);
       }
     });
-  }else{
-    let PS = document.createElement('p')
-        PS.className = "msi-text"
-        PS.id = "msi-text"
-        PS.innerHTML = current_lenguage.message19
-        document.getElementById("select"+email).append(PS)
+  } else {
+    let PS = document.createElement("p");
+    PS.className = "msi-text";
+    PS.id = "msi-text";
+    PS.innerHTML = current_lenguage.message19;
+    document.getElementById("select" + email).append(PS);
   }
 }
 
 async function cancelBillingAgreement(email) {
   document.getElementById("main-paypal").classList.add("no-show");
   document.getElementById("paypal-loading").classList.remove("no-show");
-  cancelAgreement = await fetch(`/api/io/_v/paypalstore.payment-provider/v0/payments/billingAgreement/` + client_ID + '/cancelAgreement/' + email, {
+  cancelAgreement = await fetch(
+    `/api/io/_v/paypalstore.payment-provider/v0/billingAgreement/` +
+    client_ID +
+    "/cancelAgreement/" +
+    email,
+    {
       method: "POST",
       redirect: "follow",
-    })
-    .then(response => response.json())
-    .catch(error => console.log("error",error));
-    buildForm()
+    }
+  )
+    .then((response) => response.json())
+    .catch((error) => console.log("error", error));
+  buildForm();
 }
 
 async function updateSelectedInfo(email) {
-  var data
-  if($('#msi-select').val()){
-    let select = document.getElementById("msi-select")
-    let interval_duration = parseInt($('#msi-select').val())
-    let term = select.querySelector(':checked').getAttribute("data-term")
+  var data;
+  if ($("#msi-select").val()) {
+    let select = document.getElementById("msi-select");
+    let interval_duration = parseInt($("#msi-select").val());
+    let term = select.querySelector(":checked").getAttribute("data-term");
     data = JSON.stringify({
-      "emailToken": email,
-      "msi": {
-          "interval_duration": interval_duration,
-          "term": term
-        }
+      emailToken: email,
+      msi: {
+        interval_duration: interval_duration,
+        term: term,
+      },
     });
-  }else{
+  } else {
     data = JSON.stringify({
-      "emailToken": email,
+      emailToken: email,
     });
   }
-  selectedInfo = await fetch(`/api/io/_v/paypalstore.payment-provider/v0/payments/billingAgreement/setSelectedTokenAndMSI/` + client_ID, {
+  selectedInfo = await fetch(
+    `/api/io/_v/paypalstore.payment-provider/v0/billingAgreement/setSelectedTokenAndMSI/` +
+    client_ID,
+    {
       method: "PUT",
       redirect: "follow",
-      body: data
-    })
-    .then(response => response.json())
-    .catch(error => console.log("error", error));
+      body: data,
+    }
+  )
+    .then((response) => response.json())
+    .catch((error) => console.log("error", error));
 }
 
 async function createBillingAgreement() {
-  let client_email = vtexjs.checkout.orderForm.clientProfileData.email
-  createInfo = await fetch(`/api/io/_v/paypalstore.payment-provider/v0/payments/billingAgreement`, {
+  let client_email = vtexjs.checkout.orderForm.clientProfileData.email;
+  createInfo = await fetch(
+    `/api/io/_v/paypalstore.payment-provider/v0/billingAgreement`,
+    {
       method: "POST",
       redirect: "follow",
-      body:JSON.stringify({
-        "clientProfileId": client_ID,
-        "email": client_email,
-      })
-    })
-    .then(response => response.json())
-    .catch(error => console.log("error", error));
-    $( "#paypal-button-container" ).empty();
-    document.getElementById("paypal-button-container").classList.remove("no-show")
-    if(createInfo.status == 500){
-      vtex.checkout.MessageUtils.showPaymentUnauthorizedMessage({
-        text: createInfo.stack,
-      })
-    }else{
-      renderButtonPaypal(createInfo.token)
+      body: JSON.stringify({
+        clientProfileId: client_ID,
+        email: client_email,
+      }),
     }
+  )
+    .then((response) => response.json())
+    .catch((error) => console.log("error", error));
+  $("#paypal-button-container").empty();
+  document
+    .getElementById("paypal-button-container")
+    .classList.remove("no-show");
+  if (createInfo.status == 500) {
+    vtex.checkout.MessageUtils.showPaymentUnauthorizedMessage({
+      text: createInfo.stack,
+    });
+  } else {
+    renderButtonPaypal(createInfo.token);
+  }
 }
 
 async function activateBillingAgreement(token) {
-  activate = await fetch(`/api/io/_v/paypalstore.payment-provider/v0/payments/billingAgreement/activate?ba_token=` + token, {
+  activate = await fetch(
+    `/api/io/_v/paypalstore.payment-provider/v0/billingAgreement/activate?ba_token=` +
+    token,
+    {
       method: "POST",
       redirect: "follow",
-    })
-    .then(response => response.json())
-    .catch(error => console.log("error", error));
-    buildForm()
+    }
+  )
+    .then((response) => response.json())
+    .catch((error) => console.log("error", error));
+  buildForm();
 }
 
-function renderButtonPaypal(token){
+function renderButtonPaypal(token) {
   let FUNDING_SOURCES = [paypal.FUNDING.PAYPAL];
   FUNDING_SOURCES.forEach((fundingSource) => {
     const button = paypal.Buttons({
       style: {
-        color:   'white',
-        shape:   'rect',
-        label:   'paypal'
+        color: "white",
+        shape: "rect",
+        label: "paypal",
       },
       fundingSource: fundingSource,
-      createBillingAgreement: function(data, actions) {
+      createBillingAgreement: function (data, actions) {
         document.getElementById("main-paypal").classList.add("no-show");
         document.getElementById("paypal-loading").classList.remove("no-show");
         return token;
-    },
+      },
       onCancel: () => {
-      document.getElementById("main-paypal").classList.remove("no-show");
-      document.getElementById("paypal-loading").classList.add("no-show");
-        },
+        document.getElementById("main-paypal").classList.remove("no-show");
+        document.getElementById("paypal-loading").classList.add("no-show");
+      },
       onApprove: (data) => {
-        activateBillingAgreement(token)
-        $( "#paypal-button-container" ).empty();
+        activateBillingAgreement(token);
+        $("#paypal-button-container").empty();
       },
     });
     const button_new = paypal.Buttons({
       style: {
-        layout: 'vertical',
-        color:   'gold',
-        shape:   'pill',
-        label:   'pay',
-        size: 'medium'
+        layout: "vertical",
+        color: "gold",
+        shape: "pill",
+        label: "pay",
+        size: "medium",
       },
       fundingSource: fundingSource,
-      createBillingAgreement: function(data, actions) {
+      createBillingAgreement: function (data, actions) {
         document.getElementById("main-paypal").classList.add("no-show");
         document.getElementById("paypal-loading").classList.remove("no-show");
         return token;
-    },
+      },
       onCancel: () => {
-         document.getElementById("main-paypal").classList.remove("no-show");
-         document.getElementById("paypal-loading").classList.add("no-show");
-        },
+        document.getElementById("main-paypal").classList.remove("no-show");
+        document.getElementById("paypal-loading").classList.add("no-show");
+      },
       onApprove: (data) => {
-        activateBillingAgreement(token)
-        $( "#paypal-button-no-contract" ).empty();
+        activateBillingAgreement(token);
+        $("#paypal-button-no-contract").empty();
       },
     });
-    $( "#paypal-button-container" ).empty();
-    $( "#paypal-button-no-contract" ).empty();
+    $("#paypal-button-container").empty();
+    $("#paypal-button-no-contract").empty();
     button.render("#paypal-button-container");
     button_new.render("#paypal-button-no-contract");
   });
 }
 
 function check_if_selected(response) {
-  if(response.selectedToken.hasOwnProperty('email')){
-  $('input[data-email="'+ response.selectedToken.email + '"]').prop( "checked", true );
-  $('input[data-email="'+ response.selectedToken.email + '"]').trigger('onclick');
-  document.getElementById("paypal-buy-container").classList.remove("no-show");
-  }else{
+  if (response.selectedToken.hasOwnProperty("email")) {
+    $('input[data-email="' + response.selectedToken.email + '"]').prop(
+      "checked",
+      true
+    );
+    $('input[data-email="' + response.selectedToken.email + '"]').trigger(
+      "onclick"
+    );
+    document.getElementById("paypal-buy-container").classList.remove("no-show");
+  } else {
     document.getElementById("paypal-buy-container").classList.add("no-show");
   }
 }
 
 let client_ID;
 
-function initPaypalRT(){
-  setTimeout(async function(){
-    await getLocale()
-    $('.box-payment-group2.box-payment-option.PayPalRTPaymentGroup').empty();
-    $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(PayPalRTBody);
+function initPaypalRT() {
+  console.log("Paypal RT version 2.0.2");
+  setTimeout(async function () {
+    await getLocale();
+    $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").empty();
+    $(".box-payment-group2.box-payment-option.PayPalRTPaymentGroup").append(
+      PayPalRTBody
+    );
     $("head").append(stylefrag);
-              if(vtexjs.checkout.orderForm.loggedIn == true){
-                  client_ID = vtexjs.checkout.orderForm.userProfileId
-        		  setTimeout(function(){
-                    if($("#main-paypal").length){
-                          buildForm()
-                    }else{
-                      initPaypalRT()
-                    }
-        		  },1000);
-              }else if(vtexjs.checkout.orderForm.loggedIn == false){
-                  if($("#main-paypal").length){
-                    document.getElementById("paypal-loading").classList.add("no-show");
-                    document.getElementById("no-contract-text-main").classList.add("no-show");
-                    is_not_loggedin()
-                    if($("#payment-group-PayPalRTPaymentGroup").hasClass("active")){
-                    vtexid.start()
-                      setTimeout(function(){
-                         $("#PaypalInit").show()
-                       },1000);
-                    }
-                    document.getElementById("payment-group-PayPalRTPaymentGroup").addEventListener("click",function() {
-                      if($("#payment-group-PayPalRTPaymentGroup").hasClass("active") && document.getElementById("main-paypal") && vtexjs.checkout.orderForm.loggedIn == false){
-                        vtexid.start()
-                        setTimeout(function(){
-                         $("#PaypalInit").show()
-                       },1000);
-                      }
-                    });
-                  }else{
-                    initPaypalRT()
-                  }
-                      }else{
-                          console.error("PayPal RT Service - VtexJS Error")
-                  }
-          },2000);
+    if (vtexjs.checkout.orderForm.loggedIn == true) {
+      client_ID = vtexjs.checkout.orderForm.userProfileId;
+      setTimeout(function () {
+        if ($("#main-paypal").length) {
+          buildForm();
+        } else {
+          initPaypalRT();
+        }
+      }, 1000);
+    } else if (vtexjs.checkout.orderForm.loggedIn == false) {
+      if ($("#main-paypal").length) {
+        document.getElementById("paypal-loading").classList.add("no-show");
+        document
+          .getElementById("no-contract-text-main")
+          .classList.add("no-show");
+        is_not_loggedin();
+        if ($("#payment-group-PayPalRTPaymentGroup").hasClass("active")) {
+          vtexid.start();
+          setTimeout(function () {
+            $("#PaypalInit").show();
+          }, 1000);
+        }
+        document
+          .getElementById("payment-group-PayPalRTPaymentGroup")
+          .addEventListener("click", function () {
+            if (
+              $("#payment-group-PayPalRTPaymentGroup").hasClass("active") &&
+              document.getElementById("main-paypal") &&
+              vtexjs.checkout.orderForm.loggedIn == false
+            ) {
+              vtexid.start();
+              setTimeout(function () {
+                $("#PaypalInit").show();
+              }, 1000);
+            }
+          });
+      } else {
+        initPaypalRT();
+      }
+    } else {
+      console.error("PayPal RT Service - VtexJS Error");
+    }
+  }, 2000);
 }
 
+$(document).ready(function () {
+  if (window.location.hash.indexOf("payment") != -1) {
+    initPaypalRT();
+  }
+  window.addEventListener("hashchange", function () {
+    if (window.location.hash.indexOf("payment") != -1) {
+      initPaypalRT();
+    }
+  });
+});
 
 $(document).ready(function () {
-  if(window.location.hash.indexOf('payment')!=-1){
-    initPaypalRT()
+  if (window.location.hash.indexOf("payment") != -1) {
+    setTimeout(function () {
+      $("#payment-group-PayPalRTPaymentGroup span").text("");
+      $("#payment-group-PayPalRTPaymentGroup span").text(paypal_rt_paymentname);
+    }, 800);
   }
-  window.addEventListener("hashchange", function() {
-    if(window.location.hash.indexOf('payment')!=-1){
-      initPaypalRT()
-    }
-  }) 
-});
-        
-$(document).ready(function() {
-    if(window.location.hash.indexOf('payment')!=-1){
-        setTimeout(function(){
-            $('#payment-group-PayPalRTPaymentGroup span').text('');
-			$('#payment-group-PayPalRTPaymentGroup span').text(paypal_rt_paymentname);
-        },800);
-    }
 
-  window.addEventListener("hashchange", function() {
-    if(window.location.hash.indexOf('payment')!=-1){
-        $('#payment-group-PayPalRTPaymentGroup span').text('');
-		    $('#payment-group-PayPalRTPaymentGroup span').text(paypal_rt_paymentname);
+  window.addEventListener("hashchange", function () {
+    if (window.location.hash.indexOf("payment") != -1) {
+      $("#payment-group-PayPalRTPaymentGroup span").text("");
+      $("#payment-group-PayPalRTPaymentGroup span").text(paypal_rt_paymentname);
     }
-  }) 
+  });
 });
 
-$(window).on('orderFormUpdated.vtex', function(evt, orderForm) {
-  if(window.location.hash.indexOf('payment')!=-1){
-    terminosCondicionesRT()
-    if(!$("#main-paypal").length){
-      initPaypalRT()
+$(window).on("orderFormUpdated.vtex", function (evt, orderForm) {
+  if (window.location.hash.indexOf("payment") != -1) {
+    terminosCondicionesRT();
+    if (!$("#main-paypal").length) {
+      initPaypalRT();
     }
-    $('#payment-group-PayPalRTPaymentGroup span').text('');
-    $('#payment-group-PayPalRTPaymentGroup span').text(paypal_rt_paymentname);
+    $("#payment-group-PayPalRTPaymentGroup span").text("");
+    $("#payment-group-PayPalRTPaymentGroup span").text(paypal_rt_paymentname);
   }
-  terminosCondicionesRT()
+  terminosCondicionesRT();
 });
 
-  async function getLocale(){
+async function getLocale() {
+  const fetchData = async () => {
+    try {
+      var myHeaders = new Headers();
+      myHeaders.append("Content-Type", "application/json");
 
-    const fetchData = async () => {
-      try {
-        var myHeaders = new Headers();
-        myHeaders.append("Content-Type", "application/json");
-  
-        var requestOptions = {
-          method: "GET",
-          headers: myHeaders,
-          redirect: "follow",
-        };
-  
-        const response = await fetch(
-          "/api/io/_v/paypalstore.payment-provider/v0/payments/key/public",
-          requestOptions
-        );
-  
-        const jsonData = await response.json();
-        return jsonData;
-      } catch (error) {
-        console.error("Error fetching data:", error);
-        return false;
-      }
-    };
+      var requestOptions = {
+        method: "GET",
+        headers: myHeaders,
+        redirect: "follow",
+      };
 
-    let data = await fetchData()
+      const response = await fetch(
+        "/api/io/_v/paypalstore.payment-provider/v0/key/public",
+        requestOptions
+      );
 
-    if(data && data.language){
-      if(data.language == "ES"){
-        current_lenguage = paypal_lenguage_spanish
-      }else if(data.language == "EN"){
-        current_lenguage = paypal_lenguage_english
-      }else if(data.language == "PT"){
-      current_lenguage = paypal_lenguage_portuguese
-      }else{
-        current_lenguage = paypal_lenguage_english
-      }
-    }else{
-      current_lenguage = paypal_lenguage_english
+      const jsonData = await response.json();
+      return jsonData;
+    } catch (error) {
+      console.error("Error fetching data:", error);
+      return false;
     }
+  };
 
-    if(data && data?.tcCheckboxIdentifier){
-      terminosRT = data.tcCheckboxIdentifier
-    }else{
-      $('.payment-confirmation-wrap').hide()
+  let data = await fetchData();
+
+  if (data && data.language) {
+    if (data.language == "ES") {
+      current_lenguage = paypal_lenguage_spanish;
+    } else if (data.language == "EN") {
+      current_lenguage = paypal_lenguage_english;
+    } else if (data.language == "PT") {
+      current_lenguage = paypal_lenguage_portuguese;
+    } else {
+      current_lenguage = paypal_lenguage_english;
     }
+  } else {
+    current_lenguage = paypal_lenguage_english;
+  }
 
-    if(current_lenguage && (!terminosRT || terminosRT == "" || terminosRT == null)){
-      PayPalRTBody = `
+  if (data && data?.tcCheckboxIdentifier) {
+    terminosRT = data.tcCheckboxIdentifier;
+  } else {
+    $(".payment-confirmation-wrap").hide();
+  }
+
+  if (
+    current_lenguage &&
+    (!terminosRT || terminosRT == "" || terminosRT == null)
+  ) {
+    PayPalRTBody =
+      `
         <div id="paypal-loading" style="width: 100%;height: auto;margin: auto;display: flex; flex-direction: column; justify-content: space-around;">
           <div id="loader"></div>
         </div> 
         
         <div id="main-paypal" class="no-show" style="width: 100%;height: auto;margin: auto;display: flex; flex-direction: column; justify-content: space-around;">
           
-          <p id="select-token-text" class="paypal-email-text no-show"><p class="payment-paypal-subtitle">`+ current_lenguage.message1 +`</p></p>
+          <p id="select-token-text" class="paypal-email-text no-show"><p class="payment-paypal-subtitle">` +
+      current_lenguage.message1 +
+      `</p></p>
           <form id="form-p" action="" style="display: flex; align-items: center;">
           <table style="width: 100%;">
               <tbody id="table"></tbody>
           </table>
           </form>
-          <ul id="no-contracts-paypal" class="payment-paypal-benefits unstyled row-fluid"><li class="payment-paypal-benefit payment-paypal-benefit-protection span4"><p class="payment-paypal-benefit-title">`+ current_lenguage.message2 +`</p></li><li class="payment-paypal-benefit payment-paypal-benefit-easy span4"><p class="payment-paypal-benefit-title">`+ current_lenguage.message3 +`</p></li><li class="payment-paypal-benefit payment-paypal-benefit-safe span4"><p class="payment-paypal-benefit-title">`+ current_lenguage.message4 +`</p></li></ul>
+          <ul id="no-contracts-paypal" class="payment-paypal-benefits unstyled row-fluid"><li class="payment-paypal-benefit payment-paypal-benefit-protection span4"><p class="payment-paypal-benefit-title">` +
+      current_lenguage.message2 +
+      `</p></li><li class="payment-paypal-benefit payment-paypal-benefit-easy span4"><p class="payment-paypal-benefit-title">` +
+      current_lenguage.message3 +
+      `</p></li><li class="payment-paypal-benefit payment-paypal-benefit-safe span4"><p class="payment-paypal-benefit-title">` +
+      current_lenguage.message4 +
+      `</p></li></ul>
           <p id="no-contracts-paypal" class="payment-paypal-help"><span class="payment-paypal-help-text"></p>
 
           <div id="paypal-buy-container" class="no-show" style="display: flex; flex-direction: column; padding-left: 10px; padding-right: 10px;margin-top: 10px;width:100%;">
-              <p id="no-contract-text-main" class="no-contract-text-button-main"><strong>`+ current_lenguage.message5 +`</strong></p>
-              <button style="background-color: #ffc43a;padding: 0.5rem;border: none;border-radius: 5rem;text-align: center;cursor: pointer; margin: auto;width:250px; font-family: 'Inter', sans-serif;">`+ current_lenguage.message6 +`<img style="height: 1rem; margin-left: 10px;" src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"></img></button>
+              <p id="no-contract-text-main" class="no-contract-text-button-main"><strong>` +
+      current_lenguage.message5 +
+      `</strong></p>
+              <button style="background-color: #ffc43a;padding: 0.5rem;border: none;border-radius: 5rem;text-align: center;cursor: pointer; margin: auto;width:250px; font-family: 'Inter', sans-serif;">` +
+      current_lenguage.message6 +
+      `<img style="height: 1rem; margin-left: 10px;" src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"></img></button>
           </div>
 
           <div id="new-contract-paypal"  class="no-show" style="display:flex;flex-direction: column;">
               <div id="paypal-buy-container" style="display: flex; padding-left: 10px; padding-right: 10px;margin-top: 30px;">
-              <p class="no-contract-text-button-main">`+ current_lenguage.message7 +`</p>
+              <p class="no-contract-text-button-main">` +
+      current_lenguage.message7 +
+      `</p>
               <div id="paypal-button-container" class="no-show"></div>
               </div>
           </div>
 
           <div id="no-contract-paypal" class="no-show" style="display:flex;flex-direction: column;">
               <div id="paypal-buy-container" style="display: flex; flex-direction: column; padding-left: 10px; padding-right: 10px;margin-top: 30px; margin: auto;width: 250px;">
-                  <p class="no-contract-text-button-main">`+ current_lenguage.message8 +`</p>
+                  <p class="no-contract-text-button-main">` +
+      current_lenguage.message8 +
+      `</p>
                   <div id="paypal-button-no-contract"></div>
               </div>
           </div>
@@ -889,41 +1078,65 @@ $(window).on('orderFormUpdated.vtex', function(evt, orderForm) {
         </div>
         
         <div id="not-logged-in-paypal" class="no-show" style="width: 100%;height: auto;margin: auto;display: flex; flex-direction: column; justify-content: space-around;">
-          <p class="not-logged-text">`+ current_lenguage.message9 +`</p>
+          <p class="not-logged-text">` +
+      current_lenguage.message9 +
+      `</p>
         </div>
+      `;
+  } else if (
+    current_lenguage &&
+    terminosRT &&
+    terminosRT != "" &&
+    terminosRT != null
+  ) {
+    PayPalRTBody =
       `
-    }else if(current_lenguage && terminosRT && terminosRT != "" && terminosRT != null){
-      PayPalRTBody = `
       <div id="paypal-loading" style="width: 100%;height: auto;margin: auto;display: flex; flex-direction: column; justify-content: space-around;">
         <div id="loader"></div>
       </div> 
       
       <div id="main-paypal" class="no-show" style="width: 100%;height: auto;margin: auto;display: flex; flex-direction: column; justify-content: space-around;">
         
-        <p id="select-token-text" class="paypal-email-text no-show"><p class="payment-paypal-subtitle">`+ current_lenguage.message1 +`</p></p>
+        <p id="select-token-text" class="paypal-email-text no-show"><p class="payment-paypal-subtitle">` +
+      current_lenguage.message1 +
+      `</p></p>
         <form id="form-p" action="" style="display: flex; align-items: center;">
         <table style="width: 100%;">
             <tbody id="table"></tbody>
         </table>
         </form>
-        <ul id="no-contracts-paypal" class="payment-paypal-benefits unstyled row-fluid"><li class="payment-paypal-benefit payment-paypal-benefit-protection span4"><p class="payment-paypal-benefit-title">`+ current_lenguage.message2 +`</p></li><li class="payment-paypal-benefit payment-paypal-benefit-easy span4"><p class="payment-paypal-benefit-title">`+ current_lenguage.message3 +`</p></li><li class="payment-paypal-benefit payment-paypal-benefit-safe span4"><p class="payment-paypal-benefit-title">`+ current_lenguage.message4 +`</p></li></ul>
+        <ul id="no-contracts-paypal" class="payment-paypal-benefits unstyled row-fluid"><li class="payment-paypal-benefit payment-paypal-benefit-protection span4"><p class="payment-paypal-benefit-title">` +
+      current_lenguage.message2 +
+      `</p></li><li class="payment-paypal-benefit payment-paypal-benefit-easy span4"><p class="payment-paypal-benefit-title">` +
+      current_lenguage.message3 +
+      `</p></li><li class="payment-paypal-benefit payment-paypal-benefit-safe span4"><p class="payment-paypal-benefit-title">` +
+      current_lenguage.message4 +
+      `</p></li></ul>
         <p id="no-contracts-paypal" class="payment-paypal-help"><span class="payment-paypal-help-text"></p>
 
         <div id="paypal-buy-container" class="no-show" style="display: none; flex-direction: column; padding-left: 10px; padding-right: 10px;margin-top: 10px;width:100%;">
-            <p id="no-contract-text-main" class="no-contract-text-button-main"><strong>`+ current_lenguage.message5 +`</strong></p>
-            <button style="background-color: #ffc43a;padding: 0.5rem;border: none;border-radius: 5rem;text-align: center;cursor: pointer; margin: auto;width:250px; font-family: 'Inter', sans-serif;">`+ current_lenguage.message6 +`<img style="height: 1rem; margin-left: 10px;" src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"></img></button>
+            <p id="no-contract-text-main" class="no-contract-text-button-main"><strong>` +
+      current_lenguage.message5 +
+      `</strong></p>
+            <button style="background-color: #ffc43a;padding: 0.5rem;border: none;border-radius: 5rem;text-align: center;cursor: pointer; margin: auto;width:250px; font-family: 'Inter', sans-serif;">` +
+      current_lenguage.message6 +
+      `<img style="height: 1rem; margin-left: 10px;" src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"></img></button>
         </div>
 
         <div id="new-contract-paypal"  class="no-show" style="display:flex;flex-direction: column;">
             <div id="paypal-buy-container" style="display: flex; padding-left: 10px; padding-right: 10px;margin-top: 30px;">
-            <p class="no-contract-text-button-main">`+ current_lenguage.message7 +`</p>
+            <p class="no-contract-text-button-main">` +
+      current_lenguage.message7 +
+      `</p>
             <div id="paypal-button-container" class="no-show"></div>
             </div>
         </div>
 
         <div id="no-contract-paypal" class="no-show" style="display:flex;flex-direction: column;">
             <div id="paypal-buy-container" style="display: flex; flex-direction: column; padding-left: 10px; padding-right: 10px;margin-top: 30px; margin: auto;width: 250px;">
-                <p class="no-contract-text-button-main">`+ current_lenguage.message8 +`</p>
+                <p class="no-contract-text-button-main">` +
+      current_lenguage.message8 +
+      `</p>
                 <div id="paypal-button-no-contract"></div>
             </div>
         </div>
@@ -931,84 +1144,342 @@ $(window).on('orderFormUpdated.vtex', function(evt, orderForm) {
       </div>
       
       <div id="not-logged-in-paypal" class="no-show" style="width: 100%;height: auto;margin: auto;display: flex; flex-direction: column; justify-content: space-around;">
-        <p class="not-logged-text">`+ current_lenguage.message9 +`</p>
+        <p class="not-logged-text">` +
+      current_lenguage.message9 +
+      `</p>
       </div>
-    `
-    }
+    `;
   }
+}
 
-  let paypal_lenguage_spanish = {
-    message1: "Paga con PayPal",
-    message2: "Protección al Comprador",
-    message3: "Fácil y cómodo",
-    message4: "Más seguro",
-    message5: "Finaliza tu compra",
-    message6: "Pagar con",
-    message7: "o haz clic en el botón blanco para pagar con otra cuenta PayPal",
-    message8: "Finaliza tu compra",
-    message9: "Para poder continuar, es necesario que te identifiques.",
-    message10: "¿Por qué comprar con PayPal?",
-    message11: "Protección al Comprador",
-    message12: "Tus compras están protegidas por 180 días*",
-    message13: "Fácil y rápido",
-    message14: "Usa tu e-mail y contraseña para pagar",
-    message15: "Más seguro",
-    message16: "Tus datos financieros no serán compartidos",
-    message17: "Sujeto al cumplimiento de los requisitos del Programa de protección del comprador",
-    message18: "INICIAR SESIÓN",
-    message19: "Meses sin intereses no disponibles",
-    message20: "Puedes diferir tu pago a meses",
-    message21: "Elige un plazo",
-    message22: "Meses sin Intereses"
+let paypal_lenguage_spanish = {
+  message1: "Paga con PayPal",
+  message2: "Protección al Comprador",
+  message3: "Fácil y cómodo",
+  message4: "Más seguro",
+  message5: "Finaliza tu compra",
+  message6: "Pagar con",
+  message7: "o haz clic en el botón blanco para pagar con otra cuenta PayPal",
+  message8: "Finaliza tu compra",
+  message9: "Para poder continuar, es necesario que te identifiques.",
+  message10: "¿Por qué comprar con PayPal?",
+  message11: "Protección al Comprador",
+  message12: "Tus compras están protegidas por 180 días*",
+  message13: "Fácil y rápido",
+  message14: "Usa tu e-mail y contraseña para pagar",
+  message15: "Más seguro",
+  message16: "Tus datos financieros no serán compartidos",
+  message17:
+    "Sujeto al cumplimiento de los requisitos del Programa de protección del comprador",
+  message18: "INICIAR SESIÓN",
+  message19: "Meses sin intereses no disponibles",
+  message20: "Puedes diferir tu pago a meses",
+  message21: "Elige un plazo",
+  message22: "Meses sin Intereses",
+};
 
+let paypal_lenguage_english = {
+  message1: "Pay with PayPal",
+  message2: "Buyer Protection",
+  message3: "Easy and comfortable ",
+  message4: "Safer",
+  message5: "Complete your purchase",
+  message6: "Pay with",
+  message7: "or click on the white button to pay with another PayPal account",
+  message8: "Complete your purchase",
+  message9: "To continue, identification is required.",
+  message10: "Why buy with PayPal?",
+  message11: "Buyer Protection",
+  message12: "Your purchases are protected for 180 days*",
+  message13: "Easy and fast",
+  message14: "Use your email and password to pay",
+  message15: "Safer",
+  message16: "Your financial information will not be shared",
+  message17:
+    "Subject to meeting compliance Buyer Protection Program requirements",
+  message18: "LOG IN",
+  message19: "Installments not available",
+  message20: "You can defer your payment in installments",
+  message21: "Installments",
+  message22: "Installments",
+};
+
+let paypal_lenguage_portuguese = {
+  message1: "Pague com o PayPal",
+  message2: "Proteção ao Comprador",
+  message3: "Fácil e conveniente",
+  message4: "Mais seguro",
+  message5: "Finalize a sua compra",
+  message6: "Pagar com",
+  message7: "ou clique no botão branco para pagar com outra conta do PayPal",
+  message8: "Finalize a sua compra",
+  message9: "Para continuar, é necessário que você se identifique.",
+  message10: "Por que comprar com o PayPal?",
+  message11: "Proteção ao Comprador",
+  message12: "As suas compras estão protegidas por 180 dias*",
+  message13: "Fácil e rápido",
+  message14: "Use o seu e-mail e senha para pagar",
+  message15: "Mais seguro",
+  message16: "Os seus dados financeiros não serão compartilhados",
+  message17:
+    "Sujeito ao cumprimento dos requisitos do Programa de Proteção ao Comprador",
+  message18: "INICIAR SESSÃO",
+  message19: "Parcelas não disponíveis",
+  message20: "Você pode parcelar o seu pagamento em meses",
+  message21: "Parcelas",
+  message22: "Parcelas",
+};
+
+function ISO3toISO2(countryCodeISO3) {
+  const countryISOMapping = {
+    ABW: "AW",
+    AFG: "AF",
+    AGO: "AO",
+    AIA: "AI",
+    ALA: "AX",
+    ALB: "AL",
+    AND: "AD",
+    ANT: "AN",
+    ARE: "AE",
+    ARG: "AR",
+    ARM: "AM",
+    ASM: "AS",
+    ATA: "AQ",
+    ATF: "TF",
+    ATG: "AG",
+    AUS: "AU",
+    AUT: "AT",
+    AZE: "AZ",
+    BDI: "BI",
+    BEL: "BE",
+    BEN: "BJ",
+    BFA: "BF",
+    BGD: "BD",
+    BGR: "BG",
+    BHR: "BH",
+    BHS: "BS",
+    BIH: "BA",
+    BLM: "BL",
+    BLR: "BY",
+    BLZ: "BZ",
+    BMU: "BM",
+    BOL: "BO",
+    BRA: "BR",
+    BRB: "BB",
+    BRN: "BN",
+    BTN: "BT",
+    BVT: "BV",
+    BWA: "BW",
+    CAF: "CF",
+    CAN: "CA",
+    CCK: "CC",
+    CHE: "CH",
+    CHL: "CL",
+    CHN: "CN",
+    CIV: "CI",
+    CMR: "CM",
+    COD: "CD",
+    COG: "CG",
+    COK: "CK",
+    COL: "CO",
+    COM: "KM",
+    CPV: "CV",
+    CRI: "CR",
+    CUB: "CU",
+    CXR: "CX",
+    CYM: "KY",
+    CYP: "CY",
+    CZE: "CZ",
+    DEU: "DE",
+    DJI: "DJ",
+    DMA: "DM",
+    DNK: "DK",
+    DOM: "DO",
+    DZA: "DZ",
+    ECU: "EC",
+    EGY: "EG",
+    ERI: "ER",
+    ESH: "EH",
+    ESP: "ES",
+    EST: "EE",
+    ETH: "ET",
+    FIN: "FI",
+    FJI: "FJ",
+    FLK: "FK",
+    FRA: "FR",
+    FRO: "FO",
+    FSM: "FM",
+    GAB: "GA",
+    GBR: "GB",
+    GEO: "GE",
+    GGY: "GG",
+    GHA: "GH",
+    GIB: "GI",
+    GIN: "GN",
+    GLP: "GP",
+    GMB: "GM",
+    GNB: "GW",
+    GNQ: "GQ",
+    GRC: "GR",
+    GRD: "GD",
+    GRL: "GL",
+    GTM: "GT",
+    GUF: "GF",
+    GUM: "GU",
+    GUY: "GY",
+    HKG: "HK",
+    HMD: "HM",
+    HND: "HN",
+    HRV: "HR",
+    HTI: "HT",
+    HUN: "HU",
+    IDN: "ID",
+    IMN: "IM",
+    IND: "IN",
+    IOT: "IO",
+    IRL: "IE",
+    IRN: "IR",
+    IRQ: "IQ",
+    ISL: "IS",
+    ISR: "IL",
+    ITA: "IT",
+    JAM: "JM",
+    JEY: "JE",
+    JOR: "JO",
+    JPN: "JP",
+    KAZ: "KZ",
+    KEN: "KE",
+    KGZ: "KG",
+    KHM: "KH",
+    KIR: "KI",
+    KNA: "KN",
+    KOR: "KR",
+    KWT: "KW",
+    LAO: "LA",
+    LBN: "LB",
+    LBR: "LR",
+    LBY: "LY",
+    LCA: "LC",
+    LIE: "LI",
+    LKA: "LK",
+    LSO: "LS",
+    LTU: "LT",
+    LUX: "LU",
+    LVA: "LV",
+    MAC: "MO",
+    MAF: "MF",
+    MAR: "MA",
+    MCO: "MC",
+    MDA: "MD",
+    MDG: "MG",
+    MDV: "MV",
+    MEX: "MX",
+    MHL: "MH",
+    MKD: "MK",
+    MLI: "ML",
+    MLT: "MT",
+    MMR: "MM",
+    MNE: "ME",
+    MNG: "MN",
+    MNP: "MP",
+    MOZ: "MZ",
+    MRT: "MR",
+    MSR: "MS",
+    MTQ: "MQ",
+    MUS: "MU",
+    MWI: "MW",
+    MYS: "MY",
+    MYT: "YT",
+    NAM: "NA",
+    NCL: "NC",
+    NER: "NE",
+    NFK: "NF",
+    NGA: "NG",
+    NIC: "NI",
+    NIU: "NU",
+    NLD: "NL",
+    NOR: "NO",
+    NPL: "NP",
+    NRU: "NR",
+    NZL: "NZ",
+    OMN: "OM",
+    PAK: "PK",
+    PAN: "PA",
+    PCN: "PN",
+    PER: "PE",
+    PHL: "PH",
+    PLW: "PW",
+    PNG: "PG",
+    POL: "PL",
+    PRI: "PR",
+    PRK: "KP",
+    PRT: "PT",
+    PRY: "PY",
+    PSE: "PS",
+    PYF: "PF",
+    QAT: "QA",
+    REU: "RE",
+    ROU: "RO",
+    RUS: "RU",
+    RWA: "RW",
+    SAU: "SA",
+    SDN: "SD",
+    SEN: "SN",
+    SGP: "SG",
+    SGS: "GS",
+    SHN: "SH",
+    SJM: "SJ",
+    SLB: "SB",
+    SLE: "SL",
+    SLV: "SV",
+    SMR: "SM",
+    SOM: "SO",
+    SPM: "PM",
+    SRB: "RS",
+    SSD: "SS",
+    STP: "ST",
+    SUR: "SR",
+    SVK: "SK",
+    SVN: "SI",
+    SWE: "SE",
+    SWZ: "SZ",
+    SYC: "SC",
+    SYR: "SY",
+    TCA: "TC",
+    TCD: "TD",
+    TGO: "TG",
+    THA: "TH",
+    TJK: "TJ",
+    TKL: "TK",
+    TKM: "TM",
+    TLS: "TL",
+    TON: "TO",
+    TTO: "TT",
+    TUN: "TN",
+    TUR: "TR",
+    TUV: "TV",
+    TWN: "TW",
+    TZA: "TZ",
+    UGA: "UG",
+    UKR: "UA",
+    UMI: "UM",
+    URY: "UY",
+    USA: "US",
+    UZB: "UZ",
+    VAT: "VA",
+    VCT: "VC",
+    VEN: "VE",
+    VGB: "VG",
+    VIR: "VI",
+    VNM: "VN",
+    VUT: "VU",
+    WLF: "WF",
+    WSM: "WS",
+    XKX: "XK",
+    YEM: "YE",
+    ZAF: "ZA",
+    ZMB: "ZM",
+    ZWE: "ZW",
   };
-  
-  let paypal_lenguage_english = {
-    message1: "Pay with PayPal",
-    message2: "Buyer Protection",
-    message3: "Easy and comfortable ",
-    message4: "Safer",
-    message5: "Complete your purchase",
-    message6: "Pay with",
-    message7: "or click on the white button to pay with another PayPal account",
-    message8: "Complete your purchase",
-    message9: "To continue, identification is required.",
-    message10: "Why buy with PayPal?",
-    message11: "Buyer Protection",
-    message12: "Your purchases are protected for 180 days*",
-    message13: "Easy and fast",
-    message14: "Use your email and password to pay",
-    message15: "Safer",
-    message16: "Your financial information will not be shared",
-    message17: "Subject to meeting compliance Buyer Protection Program requirements",
-    message18: "LOG IN",
-    message19: "Installments not available",
-    message20: "You can defer your payment in installments",
-    message21: "Installments",
-    message22: "Installments"
-  };
-  
-  let paypal_lenguage_portuguese = {
-    message1: "Pague com o PayPal",
-    message2: "Proteção ao Comprador",
-    message3: "Fácil e conveniente",
-    message4: "Mais seguro",
-    message5: "Finalize a sua compra",
-    message6: "Pagar com",
-    message7: "ou clique no botão branco para pagar com outra conta do PayPal",
-    message8: "Finalize a sua compra",
-    message9: "Para continuar, é necessário que você se identifique.",
-    message10: "Por que comprar com o PayPal?",
-    message11: "Proteção ao Comprador",
-    message12: "As suas compras estão protegidas por 180 dias*",
-    message13: "Fácil e rápido",
-    message14: "Use o seu e-mail e senha para pagar",
-    message15: "Mais seguro",
-    message16: "Os seus dados financeiros não serão compartilhados",
-    message17: "Sujeito ao cumprimento dos requisitos do Programa de Proteção ao Comprador",
-    message18: "INICIAR SESSÃO",
-    message19: "Parcelas não disponíveis",
-    message20: "Você pode parcelar o seu pagamento em meses",
-    message21: "Parcelas",
-    message22: "Parcelas"
-  };
+  return countryISOMapping[countryCodeISO3];
+}

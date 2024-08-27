@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.30.1] - 2024-08-27
+### Merge
+- Ajuste de merge
+
 ## [1.30.0] - 2024-08-22
 ### Changed
 - Ajuste porcentagem vindo NAN na PDP **VTEX-8007**
+
+## [1.29.5] - 2024-08-20
+### Changed
+- Checkout - Versiona alterações conector paypal **VTEX-8027**
 
 ## [1.29.3] - 2024-08-14
 ### Changed

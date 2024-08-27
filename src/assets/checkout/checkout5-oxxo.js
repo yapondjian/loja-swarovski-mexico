@@ -231,7 +231,7 @@ async function getOxxoLocale(){
       };
 
       const response = await fetch(
-        "/api/io/_v/paypalstore.payment-provider/v0/payments/key/public",
+        "/api/io/_v/paypalstore.payment-provider/v0/key/public",
         requestOptions
       );
 
